@@ -1,0 +1,27 @@
+<map id="engine.h" name="engine.h">
+<area shape="rect" id="Node000001" title="Graphics engine main include file." alt="" coords="507,5,577,32"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,80,74,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="504,24,331,45,213,62,89,82,88,77,212,56,331,40,509,23"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="98,80,152,107"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="504,24,362,46,267,62,167,82,166,77,266,57,361,41,509,23"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="176,80,234,107"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="509,26,396,50,249,82,248,77,395,44,504,26"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="257,80,350,107"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="509,30,360,78,359,72,504,31"/>
+<area shape="rect" id="Node000006" href="$object_8h.html" title="Base class of every engine object." alt="" coords="374,80,441,107"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="521,32,445,75,444,70,516,33"/>
+<area shape="rect" id="Node000007" href="$node_8h.html" title="Scene graph node." alt="" coords="465,80,526,107"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="536,31,513,69,510,65,532,34"/>
+<area shape="rect" id="Node000008" href="$material_8h.html" title="Material (emission, ambient, diffuse, specular, shininess)." alt="" coords="550,80,628,107"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="552,30,575,68,570,66,549,35"/>
+<area shape="rect" id="Node000009" href="$texture_8h.html" title="2D texture (material painted with an image)" alt="" coords="653,80,725,107"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="568,30,652,73,647,72,567,35"/>
+<area shape="rect" id="Node000010" href="$mesh_8h.html" title="Mesh made of triangles (vertex list + face list)." alt="" coords="749,80,813,107"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="578,28,736,78,731,78,577,33"/>
+<area shape="rect" id="Node000011" href="$light_8h.html" title="Light source (directional, omnidirectional or spot)." alt="" coords="837,80,893,107"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="578,24,684,45,824,79,819,79,683,50,577,29"/>
+<area shape="rect" id="Node000012" href="$camera_8h.html" title="Camera (perspective or orthographic, chosen by the user)." alt="" coords="916,80,992,107"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="578,22,716,43,904,79,898,79,715,49,578,28"/>
+<area shape="rect" id="Node000013" href="$list_8h.html" title="List of the nodes to render." alt="" coords="1016,80,1066,107"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="578,20,756,37,876,54,1003,80,998,80,875,59,756,42,578,25"/>
+</map>
