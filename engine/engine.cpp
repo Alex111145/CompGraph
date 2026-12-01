@@ -148,9 +148,12 @@ Eng::Material *Eng::Base::Reserved::loadMaterial(const aiMaterial *fileMaterial,
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
  * Converts a light of the file into an engine light. Directional, point and spot lights are supported; any other type
- * (ambient, area or unknown) is loaded as an omni light, the fallback type, with a warning. The diffuse and
- * specular colors are scaled so that the brightest component is at most 1 (a file can store colors multiplied by an
- * intensity). The ambient color stays black: glTF lights have no ambient term (the scene ambient is the global one of OpenGL).
+ * (ambient, area or unknown) is loaded as an omni light, the fallback type, with a warning. The file stores the colors
+ * multiplied by the intensity: they are divided by their brightest component (scale, at least 1), so that they stay
+ * between 0 and 1. For omni and spot lights the attenuation factors of the file (constant, linear, quadratic; no
+ * attenuation if they are all 0) are divided by the same scale: color / (attenuation) does not change, so the intensity
+ * of the file is kept.
+ * The ambient color stays black: glTF lights have no ambient term (the scene ambient is the global one of OpenGL).
  * @param fileLight light read by Assimp
  * @return new light
  */
@@ -173,11 +176,18 @@ Eng::Light *Eng::Base::Reserved::loadLight(const aiLight *fileLight)
 
    glm::vec3 diffuse(fileLight->mColorDiffuse.r, fileLight->mColorDiffuse.g, fileLight->mColorDiffuse.b);
    glm::vec3 specular(fileLight->mColorSpecular.r, fileLight->mColorSpecular.g, fileLight->mColorSpecular.b);
-   light->setDiffuse(glm::vec4(diffuse / std::max({ diffuse.r, diffuse.g, diffuse.b, 1.0f }), 1.0f));
-   light->setSpecular(glm::vec4(specular / std::max({ specular.r, specular.g, specular.b, 1.0f }), 1.0f));
+   float scale = std::max({ diffuse.r, diffuse.g, diffuse.b, specular.r, specular.g, specular.b, 1.0f });
+   light->setDiffuse(glm::vec4(diffuse / scale, 1.0f));
+   light->setSpecular(glm::vec4(specular / scale, 1.0f));
 
    if (type == Light::Type::SPOT)
       light->setCutoff(glm::degrees(fileLight->mAngleOuterCone));
+
+   glm::vec3 attenuation(fileLight->mAttenuationConstant, fileLight->mAttenuationLinear, fileLight->mAttenuationQuadratic);
+   if (attenuation.x + attenuation.y + attenuation.z <= 0.0f)
+      attenuation = glm::vec3(1.0f, 0.0f, 0.0f);
+   if (type != Light::Type::DIRECTIONAL)
+      light->setAttenuation(attenuation.x / scale, attenuation.y / scale, attenuation.z / scale);
 
    return light;
 }

@@ -182,7 +182,7 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Constructor: creates and configures the texture, without an image (<a class="el" href="#a0f3188c0e009a3dce3784fad1af1faca">load()</a> puts the image into it). <a class="el" href="class_eng_1_1_texture.html" title="Material painted with a 2D image. The image is read from a file with FreeImage and loaded only once i...">Texture</a> coordinates outside [0, 1] repeat the image; linear filtering is used both when the image is enlarged and when it is reduced. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Constructor: creates and configures the texture, without an image (<a class="el" href="#a0f3188c0e009a3dce3784fad1af1faca">load()</a> puts the image into it). <a class="el" href="class_eng_1_1_texture.html" title="Material painted with a 2D image. The image is read from a file with FreeImage and loaded only once i...">Texture</a> coordinates outside [0, 1] repeat the image. Filtering: linear when the image is enlarged, trilinear (mipmaps) when it is reduced. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">name</td><td>texture name </td></tr>
   </table>
@@ -224,7 +224,7 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Reads an image from a file with FreeImage (PNG, JPEG, TGA, BMP, DDS, ...) and loads it into the texture. This is done only once: the image stays in the memory of the graphics card and <a class="el" href="#a4638bb580c1d070c28a59457398eed82">render()</a> only binds it again. 24-bit images are loaded as RGB, 32-bit images as RGBA; images with another depth are converted to 32 bits first. FreeImage stores the pixels in BGR(A) order. DDS images are stored upside down, so they are flipped vertically first. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Reads an image from a file with FreeImage (PNG, JPEG, TGA, BMP, DDS, ...) and loads it into the texture. This is done only once: the image stays in the memory of the graphics card and <a class="el" href="#a4638bb580c1d070c28a59457398eed82">render()</a> only binds it again. 24-bit images are loaded as RGB, 32-bit images as RGBA; images with another depth are converted to 32 bits first. FreeImage stores the pixels in BGR(A) order. DDS images are stored upside down, so they are flipped vertically first. The mipmaps (the same image at smaller and smaller sizes, used for the trilinear filtering) are built by gluBuild2DMipmaps(). </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">fileName</td><td>name of the image file </td></tr>
   </table>

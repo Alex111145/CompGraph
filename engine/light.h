@@ -48,6 +48,7 @@ public: //
    void setDiffuse(const glm::vec4 &diffuse);
    void setSpecular(const glm::vec4 &specular);
    bool setCutoff(float cutoff);
+   void setAttenuation(float constant, float linear, float quadratic);
    void setEnabled(bool enabled);
    bool isEnabled() const;
 
@@ -65,6 +66,7 @@ private: //
    glm::vec4 diffuse;                 ///< Diffuse color (RGBA)
    glm::vec4 specular;                ///< Specular color (RGBA)
    float cutoff;                      ///< Half angle of the cone, in degrees (spot light only)
+   glm::vec3 attenuation;             ///< Constant, linear and quadratic attenuation factors (omni and spot lights only)
    bool enabled;                      ///< True when the light is switched on
    static int nextLightNumber;        ///< OpenGL light given to the next light created
 };

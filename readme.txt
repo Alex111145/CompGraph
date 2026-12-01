@@ -8,6 +8,7 @@ from a file and renders it with OpenGL 1.1 (fixed pipeline) through FreeGLUT.
 Dependencies
 ------------
 - FreeGLUT   window, OpenGL context, keyboard and text
+- GLU        mipmaps of the textures (gluBuild2DMipmaps), part of every OpenGL installation
 - GLM        math (dependencies/glm, header only)
 - Assimp     3D scene file (glTF): nodes, meshes, materials, lights
 - FreeImage  texture images (PNG, JPEG, TGA, BMP, DDS, ...), 24 and 32 bit
@@ -40,6 +41,13 @@ I J K L U O       move the dynamic light (the glowing sphere): I K forward / bac
                   J L left / right, U O up / down
 1 2               lamp light, sphere light on / off
 
+Lights and textures
+-------------------
+Directional, point (omni) and spot lights are read from the file, with their colors, intensity and attenuation.
+Any other type of light (e.g. ambient or area) is loaded as an omni light (fallback type), with a warning.
+Textures: RGB and RGBA images through FreeImage, linear filtering when enlarged and trilinear filtering
+(mipmaps) when reduced.
+
 Shadows
 -------
 The sphere light casts planar shadows of the furniture on the floor (projected shadow matrix
@@ -52,7 +60,7 @@ The output goes to x64/Debug or x64/Release, with the DLLs and the scene next to
 
 Build on Linux (Ubuntu)
 -----------------------
-sudo apt install g++ make freeglut3-dev libassimp-dev libfreeimage-dev
+sudo apt install g++ make freeglut3-dev libglu1-mesa-dev libassimp-dev libfreeimage-dev
 make
 cd client/bin/Release && LD_LIBRARY_PATH=../../../engine/bin/Release ./client
 (Code::Blocks: open baseline.workspace)
@@ -62,7 +70,7 @@ Ready-made executables
 executable/windows/client.exe   (all DLLs included, Visual C++ runtime too)
                                 from the command line: cd executable\windows
                                                        client.exe bedroom_furniture_set_-_game_ready.gltf
-executable/linux/run.sh         (Ubuntu 24.04: sudo apt install libglut3.12 libassimp5 libfreeimage3)
+executable/linux/run.sh         (Ubuntu 24.04: sudo apt install libglut3.12 libglu1-mesa libassimp5 libfreeimage3)
 
 Folders
 -------

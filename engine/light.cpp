@@ -35,13 +35,14 @@ int Eng::Light::nextLightNumber = 0;
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
  * Constructor. Takes the next free OpenGL light (at most 8: GL_LIGHT0 to GL_LIGHT7).
- * Default colors: ambient black, diffuse and specular white; spot cutoff 30 degrees; switched on.
+ * Default colors: ambient black, diffuse and specular white; spot cutoff 30 degrees; no attenuation (constant 1,
+ * linear 0, quadratic 0, as in OpenGL); switched on.
  * @param name light name
  * @param type type of light
  */
 ENG_API Eng::Light::Light(const std::string &name, Type type) : Node(name), type{ type }, lightNumber{ -1 },
    ambient{ glm::vec4(0.0f, 0.0f, 0.0f, 1.0f) }, diffuse{ glm::vec4(1.0f) }, specular{ glm::vec4(1.0f) }, cutoff{ 30.0f },
-   enabled{ true }
+   attenuation{ glm::vec3(1.0f, 0.0f, 0.0f) }, enabled{ true }
 {
    if (nextLightNumber >= 8)
    {
@@ -107,6 +108,20 @@ bool ENG_API Eng::Light::setCutoff(float cutoff)
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
+ * Sets how the light gets weaker with the distance d from the light: the light is divided by
+ * constant + linear * d + quadratic * d^2 (OpenGL ignores it for a directional light).
+ * @param constant constant factor (default 1)
+ * @param linear linear factor (default 0)
+ * @param quadratic quadratic factor (default 0)
+ */
+void ENG_API Eng::Light::setAttenuation(float constant, float linear, float quadratic)
+{
+   attenuation = glm::vec3(constant, linear, quadratic);
+}
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
  * Switches the light on or off. The change is applied by render(), at the next frame.
  * @param enabled true to switch the light on, false to switch it off
  */
@@ -158,5 +173,8 @@ void ENG_API Eng::Light::render(const glm::mat4 &modelViewMatrix) const
    glLightfv(light, GL_POSITION, glm::value_ptr(position));
    glLightfv(light, GL_SPOT_DIRECTION, glm::value_ptr(direction));
    glLightf(light, GL_SPOT_CUTOFF, lightCutoff);
+   glLightf(light, GL_CONSTANT_ATTENUATION, attenuation.x);
+   glLightf(light, GL_LINEAR_ATTENUATION, attenuation.y);
+   glLightf(light, GL_QUADRATIC_ATTENUATION, attenuation.z);
    glEnable(light);
 }

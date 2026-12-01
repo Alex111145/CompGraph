@@ -230,7 +230,7 @@ template&lt;typename T&gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Converts a light of the file into an engine light. Directional, point and spot lights are supported; any other type (ambient, area or unknown) is loaded as an omni light, the fallback type, with a warning. The diffuse and specular colors are scaled so that the brightest component is at most 1 (a file can store colors multiplied by an intensity). The ambient color stays black: glTF lights have no ambient term (the scene ambient is the global one of OpenGL). </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Converts a light of the file into an engine light. Directional, point and spot lights are supported; any other type (ambient, area or unknown) is loaded as an omni light, the fallback type, with a warning. The file stores the colors multiplied by the intensity: they are divided by their brightest component (scale, at least 1), so that they stay between 0 and 1. For omni and spot lights the attenuation factors of the file (constant, linear, quadratic; no attenuation if they are all 0) are divided by the same scale: color / (attenuation) does not change, so the intensity of the file is kept. The ambient color stays black: glTF lights have no ambient term (the scene ambient is the global one of OpenGL). </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">fileLight</td><td>light read by Assimp </td></tr>
   </table>

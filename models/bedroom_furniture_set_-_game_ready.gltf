@@ -835,7 +835,7 @@
       0.72,
       0.42
      ],
-     "intensity": 1.0
+     "intensity": 1.5
     },
     {
      "name": "CeilingLight",
@@ -845,7 +845,7 @@
       0.82,
       1.0
      ],
-     "intensity": 1.0
+     "intensity": 5.0
     }
    ]
   }
