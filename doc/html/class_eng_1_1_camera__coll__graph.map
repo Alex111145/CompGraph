@@ -3,6 +3,6 @@
 <area shape="rect" id="Node000002" href="$class_eng_1_1_node.html" title="Scene graph node: has its own matrix (relative to the parent), one parent and a list of children...." alt="" coords="13,81,96,108"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="57,121,57,158,52,156,52,125"/>
 <area shape="poly" id="edge3_Node000002_Node000002" title=" " alt="" coords="112,86,123,95,114,102,98,104,96,99,112,97,118,95,112,92"/>
-<area shape="rect" id="Node000003" href="$class_eng_1_1_object.html" title="Abstract base class: gives every object a unique id and a name, and declares the render method." alt="" coords="9,5,100,32"/>
+<area shape="rect" id="Node000003" href="$class_eng_1_1_object.html" title="Abstract base class: gives every object a name, and declares the render method." alt="" coords="9,5,100,32"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="55,45,57,81,52,81,54,50"/>
 </map>

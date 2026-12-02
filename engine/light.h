@@ -44,7 +44,6 @@ public: //
    Light(const std::string &name, Type type);
 
    // Properties:
-   void setAmbient(const glm::vec4 &ambient);
    void setDiffuse(const glm::vec4 &diffuse);
    void setSpecular(const glm::vec4 &specular);
    bool setCutoff(float cutoff);
@@ -62,7 +61,6 @@ private: //
 
    Type type;                         ///< Type of light
    int lightNumber;                   ///< OpenGL light used, from 0 to 7 (-1 = no light left)
-   glm::vec4 ambient;                 ///< Ambient color (RGBA)
    glm::vec4 diffuse;                 ///< Diffuse color (RGBA)
    glm::vec4 specular;                ///< Specular color (RGBA)
    float cutoff;                      ///< Half angle of the cone, in degrees (spot light only)

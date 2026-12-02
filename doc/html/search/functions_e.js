@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['setambient_0',['setAmbient',['../class_eng_1_1_light.html#a6f862b2261017e0ce75e6d72af9afd25',1,'Eng::Light::setAmbient()'],['../class_eng_1_1_material.html#a54246bad1062faa1a2ab7082cc67dd94',1,'Eng::Material::setAmbient()']]],
+  ['setambient_0',['setAmbient',['../class_eng_1_1_material.html#a54246bad1062faa1a2ab7082cc67dd94',1,'Eng::Material']]],
   ['setattenuation_1',['setAttenuation',['../class_eng_1_1_light.html#a2aa6bbefdcc648baa7abc001f5a72325',1,'Eng::Light']]],
   ['setbackgroundcolor_2',['setBackgroundColor',['../class_eng_1_1_base.html#a361085daf50c493d1239b8a5f6f14bc1',1,'Eng::Base']]],
   ['setcutoff_3',['setCutoff',['../class_eng_1_1_light.html#a0ab014b2f307486c85ac63fefab7a0ff',1,'Eng::Light']]],
@@ -14,14 +14,16 @@ var searchData=
   ['setmousebuttoncallback_11',['setMouseButtonCallback',['../class_eng_1_1_base.html#a385edecee246c10d8510c0a658c1ba0c',1,'Eng::Base']]],
   ['setmousemotioncallback_12',['setMouseMotionCallback',['../class_eng_1_1_base.html#a8a2d116d790ee2d0ef58166314b68351',1,'Eng::Base']]],
   ['setmousewheelcallback_13',['setMouseWheelCallback',['../class_eng_1_1_base.html#a8362c3a81743adfd17f8013e114e1cdc',1,'Eng::Base']]],
-  ['setname_14',['setName',['../class_eng_1_1_object.html#af4fb1ce627a02ecac63827998a55aedf',1,'Eng::Object']]],
-  ['setprojectionmatrix_15',['setProjectionMatrix',['../class_eng_1_1_camera.html#ab04fd0f8fbff1cec2facf58194323c9d',1,'Eng::Camera']]],
-  ['setshadowlight_16',['setShadowLight',['../class_eng_1_1_base.html#a9637d841ff4805a0a4054bf8cbffd398',1,'Eng::Base']]],
-  ['setshininess_17',['setShininess',['../class_eng_1_1_material.html#a93dda2c158171da6a0353d935fc5c9f8',1,'Eng::Material']]],
-  ['setsmoothshading_18',['setSmoothShading',['../class_eng_1_1_base.html#a196225e974118daef97b8a7c1c831ebe',1,'Eng::Base']]],
-  ['setspecialkeycallback_19',['setSpecialKeyCallback',['../class_eng_1_1_base.html#acb582bed19ee40a806b76d0ef8d74ed1',1,'Eng::Base']]],
-  ['setspecialkeyupcallback_20',['setSpecialKeyUpCallback',['../class_eng_1_1_base.html#ab8188a63ffa520dd09703622369c9e88',1,'Eng::Base']]],
-  ['setspecular_21',['setSpecular',['../class_eng_1_1_light.html#a9a5d79a948f9a64cac385a53443c0fd6',1,'Eng::Light::setSpecular()'],['../class_eng_1_1_material.html#a7119e44aac21d101c0e507e0eea7480c',1,'Eng::Material::setSpecular()']]],
-  ['setwireframe_22',['setWireframe',['../class_eng_1_1_base.html#a4589b5975200d4f5994e4a4e5e9f7fa3',1,'Eng::Base']]],
-  ['swapbuffers_23',['swapBuffers',['../class_eng_1_1_base.html#a97a4fd8cd48e6222fbd5f8921ad2cb8f',1,'Eng::Base']]]
+  ['setprojectionmatrix_14',['setProjectionMatrix',['../class_eng_1_1_camera.html#ab04fd0f8fbff1cec2facf58194323c9d',1,'Eng::Camera']]],
+  ['setshadowlight_15',['setShadowLight',['../class_eng_1_1_base.html#a9637d841ff4805a0a4054bf8cbffd398',1,'Eng::Base']]],
+  ['setshininess_16',['setShininess',['../class_eng_1_1_material.html#a93dda2c158171da6a0353d935fc5c9f8',1,'Eng::Material']]],
+  ['setsmoothshading_17',['setSmoothShading',['../class_eng_1_1_base.html#a196225e974118daef97b8a7c1c831ebe',1,'Eng::Base']]],
+  ['setspecialkeycallback_18',['setSpecialKeyCallback',['../class_eng_1_1_base.html#acb582bed19ee40a806b76d0ef8d74ed1',1,'Eng::Base']]],
+  ['setspecialkeyupcallback_19',['setSpecialKeyUpCallback',['../class_eng_1_1_base.html#ab8188a63ffa520dd09703622369c9e88',1,'Eng::Base']]],
+  ['setspecular_20',['setSpecular',['../class_eng_1_1_light.html#a9a5d79a948f9a64cac385a53443c0fd6',1,'Eng::Light::setSpecular()'],['../class_eng_1_1_material.html#a7119e44aac21d101c0e507e0eea7480c',1,'Eng::Material::setSpecular()']]],
+  ['setwireframe_21',['setWireframe',['../class_eng_1_1_base.html#a4589b5975200d4f5994e4a4e5e9f7fa3',1,'Eng::Base']]],
+  ['specialkeycallback_22',['specialKeyCallback',['../main_8cpp.html#a00c942e7aeee5359ac51b21c4d443502',1,'main.cpp']]],
+  ['specialkeyupcallback_23',['specialKeyUpCallback',['../main_8cpp.html#af1c44d6debc27b8f11bc9748248ff73b',1,'main.cpp']]],
+  ['swapbuffers_24',['swapBuffers',['../class_eng_1_1_base.html#a97a4fd8cd48e6222fbd5f8921ad2cb8f',1,'Eng::Base']]],
+  ['switchlight_25',['switchLight',['../main_8cpp.html#a212d88eaf4f82e918e3c091dfe4c266f',1,'main.cpp']]]
 ];

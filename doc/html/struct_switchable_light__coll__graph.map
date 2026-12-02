@@ -1,0 +1,10 @@
+<map id="SwitchableLight" name="SwitchableLight">
+<area shape="rect" id="Node000001" title="Light of the 3D file that the user switches on and off, with the meshes that glow around it (bulb and..." alt="" coords="5,256,119,283"/>
+<area shape="rect" id="Node000002" href="$class_eng_1_1_light.html" title="Scene graph node that emits light. Its position and direction come from its matrix: the light sits at..." alt="" coords="22,157,102,184"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="64,198,65,256,59,255,60,201"/>
+<area shape="rect" id="Node000003" href="$class_eng_1_1_node.html" title="Scene graph node: has its own matrix (relative to the parent), one parent and a list of children...." alt="" coords="20,81,104,108"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="63,121,65,157,59,157,61,126"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="119,86,130,95,122,102,106,104,103,99,120,97,125,95,120,92"/>
+<area shape="rect" id="Node000004" href="$class_eng_1_1_object.html" title="Abstract base class: gives every object a name, and declares the render method." alt="" coords="17,5,107,32"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="62,44,65,81,59,81,62,50"/>
+</map>

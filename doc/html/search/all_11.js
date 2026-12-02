@@ -6,6 +6,7 @@ var searchData=
   ['texture_2ecpp_3',['texture.cpp',['../texture_8cpp.html',1,'']]],
   ['texture_2eh_4',['texture.h',['../texture_8h.html',1,'']]],
   ['turn_5',['turn',['../class_eng_1_1_camera.html#ab1080a54eb198567c8a582e3f37e496b',1,'Eng::Camera']]],
-  ['type_6',['Type',['../class_eng_1_1_light.html#a029d03895708c558eca12e62ff452be8',1,'Eng::Light']]],
-  ['type_7',['type',['../class_eng_1_1_light.html#a1fd30de233b43f7e17a159a491915164',1,'Eng::Light']]]
+  ['turnspeed_6',['turnSpeed',['../main_8cpp.html#a81907dff98ebe30913be0ca3664b828d',1,'main.cpp']]],
+  ['type_7',['Type',['../class_eng_1_1_light.html#a029d03895708c558eca12e62ff452be8',1,'Eng::Light']]],
+  ['type_8',['type',['../class_eng_1_1_light.html#a1fd30de233b43f7e17a159a491915164',1,'Eng::Light']]]
 ];

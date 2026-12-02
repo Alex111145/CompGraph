@@ -5,5 +5,6 @@ var searchData=
   ['rendergeometry_2',['renderGeometry',['../class_eng_1_1_mesh.html#a18f4f0a2c15fe7fb9137f6737d1d845e',1,'Eng::Mesh']]],
   ['rendershadows_3',['renderShadows',['../class_eng_1_1_list.html#a32115a961be7ad9df2d50ac8a60cbd52',1,'Eng::List']]],
   ['reserved_4',['Reserved',['../struct_eng_1_1_base_1_1_reserved.html#a23a63ad2e2bb27c78351c21dd08e6ae1',1,'Eng::Base::Reserved']]],
-  ['reshapecallback_5',['reshapeCallback',['../class_eng_1_1_base.html#a926d11bf0da5398db5dcfec36d43049d',1,'Eng::Base']]]
+  ['resetview_5',['resetView',['../main_8cpp.html#a0ca9011af09843d4bcfb7b68c0530101',1,'main.cpp']]],
+  ['reshapecallback_6',['reshapeCallback',['../class_eng_1_1_base.html#a926d11bf0da5398db5dcfec36d43049d',1,'Eng::Base']]]
 ];

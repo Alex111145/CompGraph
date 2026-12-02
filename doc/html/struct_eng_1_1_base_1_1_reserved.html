@@ -118,7 +118,7 @@ Collaboration diagram for Eng::Base::Reserved:</div>
 <area shape="rect" href="class_eng_1_1_node.html" title="Scene graph node: has its own matrix (relative to the parent), one parent and a list of children...." alt="" coords="37,81,120,108"/>
 <area shape="poly" title=" " alt="" coords="79,121,81,157,76,156,78,126"/>
 <area shape="poly" title=" " alt="" coords="135,86,147,95,138,102,122,104,120,99,136,97,142,95,136,92"/>
-<area shape="rect" href="class_eng_1_1_object.html" title="Abstract base class: gives every object a unique id and a name, and declares the render method." alt="" coords="33,5,124,32"/>
+<area shape="rect" href="class_eng_1_1_object.html" title="Abstract base class: gives every object a name, and declares the render method." alt="" coords="33,5,124,32"/>
 <area shape="poly" title=" " alt="" coords="79,44,81,81,76,81,78,50"/>
 </map>
 <center><span class="legend">[<a href="graph_legend.html">legend</a>]</span></center></div>
@@ -230,7 +230,7 @@ template&lt;typename T&gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Converts a light of the file into an engine light. Directional, point and spot lights are supported; any other type (ambient, area or unknown) is loaded as an omni light, the fallback type, with a warning. The file stores the colors multiplied by the intensity: they are divided by their brightest component (scale, at least 1), so that they stay between 0 and 1. For omni and spot lights the attenuation factors of the file (constant, linear, quadratic; no attenuation if they are all 0) are divided by the same scale: color / (attenuation) does not change, so the intensity of the file is kept. The ambient color stays black: glTF lights have no ambient term (the scene ambient is the global one of OpenGL). </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Converts a light of the file into an engine light. Directional, point and spot lights are supported; any other type (ambient, area or unknown) is loaded as an omni light, the fallback type, with a warning. The file stores the colors multiplied by the intensity: they are divided by their brightest component (scale, at least 1), so that they stay between 0 and 1. For omni and spot lights the attenuation factors of the file (constant, linear, quadratic; no attenuation if they are all 0) are divided by the same scale: color / (attenuation) does not change, so the intensity of the file is kept. No ambient color is set: glTF lights have no ambient term, so the OpenGL default (black) stays and the scene ambient is the global one of OpenGL. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">fileLight</td><td>light read by Assimp </td></tr>
   </table>

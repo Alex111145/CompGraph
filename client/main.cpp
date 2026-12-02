@@ -80,7 +80,7 @@
    const float turnSpeed = 45.0f;   ///< Camera turning speed while an arrow key is held down, in degrees per second
    const float zoomStep = 1.25f;   ///< Zoom factor of one step (key 8 or 9 or mouse wheel)
    bool heldKeys[256] = {};   ///< True for each key held down (index = lowercase key)
-   bool heldSpecialKeys[256] = {};   ///< True for each special key held down (index = Eng::Base::KEY_LEFT, KEY_RIGHT, ...)
+   bool heldSpecialKeys[256] = {};   ///< True for each special key held down (index = Eng::Base::KEY_LEFT, KEY_RIGHT)
    const std::string legend = "F = wireframe / solid\nG = smooth / flat shading\nC = next camera (free, top, front, left)\nR = reset the view\nW, A, S, D, E, Q = move the free camera\nLEFT, RIGHT arrows or mouse drag = look around\n8, 9 or mouse wheel = zoom in / out\nI, J, K, L, U, O = move the dynamic light (sphere)\n1, 2 = lamp light, sphere light on / off";   ///< Mini legend of the keys, drawn in the window
 
 
@@ -233,8 +233,8 @@ void specialKeyUpCallback(int key, int mouseX, int mouseY)
 
 /**
  * Mouse button callback: while the left button is held down, moving the mouse makes the free camera look around.
- * @param button mouse button (Eng::Base::MOUSE_LEFT, MOUSE_RIGHT, ...)
- * @param state Eng::Base::MOUSE_DOWN when pressed, MOUSE_UP when released
+ * @param button mouse button (Eng::Base::MOUSE_LEFT for the left one)
+ * @param state Eng::Base::MOUSE_DOWN when pressed
  * @param mouseX mouse x position, in pixels
  * @param mouseY mouse y position, in pixels
  */

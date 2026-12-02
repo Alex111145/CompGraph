@@ -21,7 +21,7 @@ namespace Eng {
 //////////////////
 
 /**
- * @brief Abstract base class: gives every object a unique id and a name, and declares the render method.
+ * @brief Abstract base class: gives every object a name, and declares the render method.
  */
 class ENG_API Object
 {
@@ -36,10 +36,8 @@ public: //
    // Operators:
    Object &operator=(const Object &) = delete;
 
-   // Get/set:
-   unsigned int getId() const;
+   // Get:
    const std::string &getName() const;
-   void setName(const std::string &name);
 
    // Rendering:
    /**
@@ -61,9 +59,7 @@ protected: //
 private: //
 ///////////
 
-   unsigned int id;              ///< Unique id
    std::string name;             ///< Name
-   static unsigned int nextId;   ///< Id given to the next object created
 };
 
 }; // end of namespace Eng::

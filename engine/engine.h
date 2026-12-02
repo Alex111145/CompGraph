@@ -101,15 +101,11 @@ public: //
 
    // Special keys (values received by the special key callbacks):
    static constexpr int KEY_LEFT = 100;    ///< Left arrow
-   static constexpr int KEY_UP = 101;      ///< Up arrow
    static constexpr int KEY_RIGHT = 102;   ///< Right arrow
-   static constexpr int KEY_DOWN = 103;    ///< Down arrow
 
-   // Mouse buttons and button states (values received by the mouse button callback):
+   // Mouse button and button state (values received by the mouse button callback):
    static constexpr int MOUSE_LEFT = 0;    ///< Left button
-   static constexpr int MOUSE_RIGHT = 2;   ///< Right button
    static constexpr int MOUSE_DOWN = 0;    ///< Button pressed
-   static constexpr int MOUSE_UP = 1;      ///< Button released
 
    // Init/free:
    bool init(const std::string &title, int width, int height);

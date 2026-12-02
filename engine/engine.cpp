@@ -153,7 +153,8 @@ Eng::Material *Eng::Base::Reserved::loadMaterial(const aiMaterial *fileMaterial,
  * between 0 and 1. For omni and spot lights the attenuation factors of the file (constant, linear, quadratic; no
  * attenuation if they are all 0) are divided by the same scale: color / (attenuation) does not change, so the intensity
  * of the file is kept.
- * The ambient color stays black: glTF lights have no ambient term (the scene ambient is the global one of OpenGL).
+ * No ambient color is set: glTF lights have no ambient term, so the OpenGL default (black) stays and the scene ambient
+ * is the global one of OpenGL.
  * @param fileLight light read by Assimp
  * @return new light
  */
@@ -435,7 +436,7 @@ void ENG_API Eng::Base::setKeyboardUpCallback(void (*callback)(unsigned char key
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
- * Sets the function called when a special key (e.g. an arrow: KEY_LEFT, KEY_UP, KEY_RIGHT, KEY_DOWN) is pressed.
+ * Sets the function called when a special key (e.g. an arrow: KEY_LEFT, KEY_RIGHT) is pressed.
  * Using it is optional.
  * @param callback function receiving the key and the mouse position, in pixels (nullptr = no special key callback)
  */
@@ -447,7 +448,7 @@ void ENG_API Eng::Base::setSpecialKeyCallback(void (*callback)(int key, int mous
       return;
    }
 
-   static_assert(KEY_LEFT == GLUT_KEY_LEFT && KEY_UP == GLUT_KEY_UP && KEY_RIGHT == GLUT_KEY_RIGHT && KEY_DOWN == GLUT_KEY_DOWN);
+   static_assert(KEY_LEFT == GLUT_KEY_LEFT && KEY_RIGHT == GLUT_KEY_RIGHT);
    glutSpecialFunc(callback);
 }
 
@@ -472,7 +473,7 @@ void ENG_API Eng::Base::setSpecialKeyUpCallback(void (*callback)(int key, int mo
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
  * Sets the function called when a mouse button is pressed or released. Using it is optional.
- * @param callback function receiving the button (MOUSE_LEFT, MOUSE_RIGHT, ...), its state (MOUSE_DOWN or MOUSE_UP)
+ * @param callback function receiving the button (e.g. MOUSE_LEFT), its state (e.g. MOUSE_DOWN)
  * and the mouse position, in pixels (nullptr = no mouse button callback)
  */
 void ENG_API Eng::Base::setMouseButtonCallback(void (*callback)(int button, int state, int mouseX, int mouseY))
@@ -483,7 +484,7 @@ void ENG_API Eng::Base::setMouseButtonCallback(void (*callback)(int button, int 
       return;
    }
 
-   static_assert(MOUSE_LEFT == GLUT_LEFT_BUTTON && MOUSE_RIGHT == GLUT_RIGHT_BUTTON && MOUSE_DOWN == GLUT_DOWN && MOUSE_UP == GLUT_UP);
+   static_assert(MOUSE_LEFT == GLUT_LEFT_BUTTON && MOUSE_DOWN == GLUT_DOWN);
    glutMouseFunc(callback);
 }
 

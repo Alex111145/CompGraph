@@ -35,13 +35,13 @@ int Eng::Light::nextLightNumber = 0;
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
  * Constructor. Takes the next free OpenGL light (at most 8: GL_LIGHT0 to GL_LIGHT7).
- * Default colors: ambient black, diffuse and specular white; spot cutoff 30 degrees; no attenuation (constant 1,
- * linear 0, quadratic 0, as in OpenGL); switched on.
+ * Default colors: diffuse and specular white (the ambient color is the OpenGL default, black); spot cutoff 30 degrees;
+ * no attenuation (constant 1, linear 0, quadratic 0, as in OpenGL); switched on.
  * @param name light name
  * @param type type of light
  */
 ENG_API Eng::Light::Light(const std::string &name, Type type) : Node(name), type{ type }, lightNumber{ -1 },
-   ambient{ glm::vec4(0.0f, 0.0f, 0.0f, 1.0f) }, diffuse{ glm::vec4(1.0f) }, specular{ glm::vec4(1.0f) }, cutoff{ 30.0f },
+   diffuse{ glm::vec4(1.0f) }, specular{ glm::vec4(1.0f) }, cutoff{ 30.0f },
    attenuation{ glm::vec3(1.0f, 0.0f, 0.0f) }, enabled{ true }
 {
    if (nextLightNumber >= 8)
@@ -51,17 +51,6 @@ ENG_API Eng::Light::Light(const std::string &name, Type type) : Node(name), type
    }
 
    lightNumber = nextLightNumber++;
-}
-
-
-/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-/**
- * Sets the ambient color.
- * @param ambient RGBA color, each component between 0 and 1
- */
-void ENG_API Eng::Light::setAmbient(const glm::vec4 &ambient)
-{
-   this->ambient = glm::clamp(ambient, 0.0f, 1.0f);
 }
 
 
@@ -167,7 +156,6 @@ void ENG_API Eng::Light::render(const glm::mat4 &modelViewMatrix) const
    glm::vec3 direction(0.0f, 0.0f, -1.0f);
    float lightCutoff = type == Type::SPOT ? cutoff : 180.0f;
 
-   glLightfv(light, GL_AMBIENT, glm::value_ptr(ambient));
    glLightfv(light, GL_DIFFUSE, glm::value_ptr(diffuse));
    glLightfv(light, GL_SPECULAR, glm::value_ptr(specular));
    glLightfv(light, GL_POSITION, glm::value_ptr(position));
