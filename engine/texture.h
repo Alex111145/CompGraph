@@ -32,7 +32,7 @@ public: //
 //////////
 
    // Const/dest:
-   Texture(const std::string &name);
+   explicit Texture(const std::string &name);
    ~Texture();
 
    // Image:

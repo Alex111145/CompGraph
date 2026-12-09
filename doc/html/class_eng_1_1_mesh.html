@@ -181,7 +181,7 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:acc42ee289ae041c9feee851a85853973" id="r_acc42ee289ae041c9feee851a85853973"><td class="memItemLeft">std::vector&lt; glm::uvec3 &gt;&#160;</td><td class="memItemRight"><a class="el" href="#acc42ee289ae041c9feee851a85853973">faces</a></td></tr>
 <tr class="memdesc:acc42ee289ae041c9feee851a85853973"><td class="mdescLeft">&#160;</td><td class="mdescRight">Face list: each face is a triangle, given by the indices of its 3 vertices.  <br /></td></tr>
 <tr class="memitem:a7ea7c935ec5f86f6eaf072fecdf1c697" id="r_a7ea7c935ec5f86f6eaf072fecdf1c697"><td class="memItemLeft">const <a class="el" href="class_eng_1_1_material.html">Material</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a7ea7c935ec5f86f6eaf072fecdf1c697">material</a></td></tr>
-<tr class="memdesc:a7ea7c935ec5f86f6eaf072fecdf1c697"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="class_eng_1_1_material.html" title="Material properties of the lighting model, passed to OpenGL when a mesh is drawn.">Material</a> used, also a <a class="el" href="class_eng_1_1_texture.html" title="Material painted with a 2D image. The image is read from a file with FreeImage and loaded only once i...">Texture</a> (nullptr = OpenGL default material).  <br /></td></tr>
+<tr class="memdesc:a7ea7c935ec5f86f6eaf072fecdf1c697"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="class_eng_1_1_material.html" title="Material properties of the lighting model, passed to OpenGL when a mesh is drawn.">Material</a> used, also a <a class="el" href="class_eng_1_1_texture.html" title="Material painted with a 2D image. The image is read from a file with FreeImage and loaded only once i...">Texture</a> (nullptr = default <a class="el" href="class_eng_1_1_material.html" title="Material properties of the lighting model, passed to OpenGL when a mesh is drawn.">Material</a>).  <br /></td></tr>
 <tr class="memitem:a0b090ee9fffb92b6d4acb91795614a8d" id="r_a0b090ee9fffb92b6d4acb91795614a8d"><td class="memItemLeft">glm::vec3&#160;</td><td class="memItemRight"><a class="el" href="#a0b090ee9fffb92b6d4acb91795614a8d">boxMinimum</a></td></tr>
 <tr class="memdesc:a0b090ee9fffb92b6d4acb91795614a8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Smallest x, y and z of the vertices (bounding box), in object coordinates.  <br /></td></tr>
 <tr class="memitem:a71dd09334591aea0e602755c981338de" id="r_a71dd09334591aea0e602755c981338de"><td class="memItemLeft">glm::vec3&#160;</td><td class="memItemRight"><a class="el" href="#a71dd09334591aea0e602755c981338de">boxMaximum</a></td></tr>
@@ -346,7 +346,7 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Gets the material. </p><dl class="section return"><dt>Returns</dt><dd>material used to draw the mesh (nullptr = OpenGL default material) </dd></dl>
+<p>Gets the material. </p><dl class="section return"><dt>Returns</dt><dd>material used to draw the mesh (nullptr = default <a class="el" href="class_eng_1_1_material.html" title="Material properties of the lighting model, passed to OpenGL when a mesh is drawn.">Material</a>) </dd></dl>
 
 </div>
 </div>
@@ -372,7 +372,7 @@ Additional Inherited Members</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Loads the modelview matrix, applies the material and draws the faces. Starting from the vertex list and the face list, the coordinates of each face are rebuilt inside one glBegin(GL_TRIANGLES) / glEnd() block: for each corner of the face, its normal, its texture coordinates and its position are taken from the vertex list through the index stored in the face. Without a material, texture mapping and the alpha test are disabled. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Loads the modelview matrix, applies the material and draws the faces. Starting from the vertex list and the face list, the coordinates of each face are rebuilt inside one glBegin(GL_TRIANGLES) / glEnd() block: for each corner of the face, its normal, its texture coordinates and its position are taken from the vertex list through the index stored in the face. Without a material, a default <a class="el" href="class_eng_1_1_material.html" title="Material properties of the lighting model, passed to OpenGL when a mesh is drawn.">Material</a> (the default values of the <a class="el" href="class_eng_1_1_material.html" title="Material properties of the lighting model, passed to OpenGL when a mesh is drawn.">Material</a> constructor) is applied, so the mesh does not keep the material of the mesh drawn before it (OpenGL keeps the last material set). </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">modelViewMatrix</td><td>matrix that brings the object coordinates into eye coordinates </td></tr>
   </table>
@@ -422,7 +422,7 @@ Additional Inherited Members</h2></td></tr>
 </div><div class="memdoc">
 <p>Sets the material. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">material</td><td>material used to draw the mesh, also a <a class="el" href="class_eng_1_1_texture.html" title="Material painted with a 2D image. The image is read from a file with FreeImage and loaded only once i...">Texture</a> (nullptr = OpenGL default material) </td></tr>
+    <tr><td class="paramname">material</td><td>material used to draw the mesh, also a <a class="el" href="class_eng_1_1_texture.html" title="Material painted with a 2D image. The image is read from a file with FreeImage and loaded only once i...">Texture</a> (nullptr = default <a class="el" href="class_eng_1_1_material.html" title="Material properties of the lighting model, passed to OpenGL when a mesh is drawn.">Material</a>) </td></tr>
   </table>
   </dd>
 </dl>
@@ -522,7 +522,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p><a class="el" href="class_eng_1_1_material.html" title="Material properties of the lighting model, passed to OpenGL when a mesh is drawn.">Material</a> used, also a <a class="el" href="class_eng_1_1_texture.html" title="Material painted with a 2D image. The image is read from a file with FreeImage and loaded only once i...">Texture</a> (nullptr = OpenGL default material). </p>
+<p><a class="el" href="class_eng_1_1_material.html" title="Material properties of the lighting model, passed to OpenGL when a mesh is drawn.">Material</a> used, also a <a class="el" href="class_eng_1_1_texture.html" title="Material painted with a 2D image. The image is read from a file with FreeImage and loaded only once i...">Texture</a> (nullptr = default <a class="el" href="class_eng_1_1_material.html" title="Material properties of the lighting model, passed to OpenGL when a mesh is drawn.">Material</a>). </p>
 
 </div>
 </div>

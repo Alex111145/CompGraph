@@ -29,13 +29,15 @@
 // BODY OF CLASS Light //
 /////////////////////////
 
-int Eng::Light::nextLightNumber = 0;
+bool Eng::Light::lightNumberUsed[Eng::Light::MAX_LIGHTS] = {};
 
 
 // Const/dest:
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
- * Constructor. Takes the next free OpenGL light (at most 8: GL_LIGHT0 to GL_LIGHT7).
+ * Constructor. Takes the first free OpenGL light: the fixed pipeline has 8 of them (GL_LIGHT0 to GL_LIGHT7), so at most
+ * 8 lights can exist at the same time (the scene of the viewer has 2). The destructor gives the OpenGL light back, so a
+ * light created later can use it again. If all 8 are taken, the light is created but not used.
  * Default colors: diffuse and specular white (the ambient color is the OpenGL default, black); spot cutoff 30 degrees;
  * no attenuation (constant 1, linear 0, quadratic 0, as in OpenGL); switched on.
  * @param name light name
@@ -45,13 +47,29 @@ ENG_API Eng::Light::Light(const std::string &name, Type type) : Node(name), type
    diffuse{ glm::vec4(1.0f) }, specular{ glm::vec4(1.0f) }, cutoff{ 30.0f },
    attenuation{ glm::vec3(1.0f, 0.0f, 0.0f) }, enabled{ true }
 {
-   if (nextLightNumber >= 8)
-   {
-      std::cout << "ERROR: too many lights, light " << name << " will not be used" << std::endl;
-      return;
-   }
+   for (int number = 0; number < MAX_LIGHTS && lightNumber < 0; number++)
+      if (!lightNumberUsed[number])
+      {
+         lightNumberUsed[number] = true;
+         lightNumber = number;
+      }
 
-   lightNumber = nextLightNumber++;
+   if (lightNumber < 0)
+      std::cout << "ERROR: too many lights (at most " << MAX_LIGHTS << " at the same time), light " << name << " will not be used" << std::endl;
+}
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
+ * Destructor: switches the OpenGL light off and gives it back, so that a light created later can use it.
+ */
+ENG_API Eng::Light::~Light()
+{
+   if (lightNumber < 0)
+      return;
+
+   glDisable(GL_LIGHT0 + lightNumber);
+   lightNumberUsed[lightNumber] = false;
 }
 
 

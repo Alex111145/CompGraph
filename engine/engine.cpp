@@ -218,7 +218,8 @@ Eng::Light *Eng::Base::Reserved::loadLight(const aiLight *fileLight)
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
  * Converts a mesh of the file into an engine mesh: copies the vertex list (positions, normals and texture coordinates)
- * and the face list. Only faces with 3 indices (triangles) are copied. A mesh without texture coordinates gets (0, 0).
+ * and the face list. Only faces with 3 indices (triangles) are copied. A mesh without texture coordinates gets (0, 0),
+ * a mesh without normals (only possible if Assimp could not compute them) gets (0, 0, 1).
  * @param fileMesh mesh read by Assimp
  * @param name name of the new mesh
  * @param materials engine materials, in the same order as in the file
@@ -233,8 +234,10 @@ Eng::Mesh *Eng::Base::Reserved::loadMesh(const aiMesh *fileMesh, const std::stri
       glm::vec2 texCoord(0.0f);
       if (fileMesh->HasTextureCoords(0))
          texCoord = glm::vec2(fileMesh->mTextureCoords[0][i].x, fileMesh->mTextureCoords[0][i].y);
-      mesh->addVertex(glm::vec3(fileMesh->mVertices[i].x, fileMesh->mVertices[i].y, fileMesh->mVertices[i].z),
-                      glm::vec3(fileMesh->mNormals[i].x, fileMesh->mNormals[i].y, fileMesh->mNormals[i].z), texCoord);
+      glm::vec3 normal(0.0f, 0.0f, 1.0f);
+      if (fileMesh->HasNormals())
+         normal = glm::vec3(fileMesh->mNormals[i].x, fileMesh->mNormals[i].y, fileMesh->mNormals[i].z);
+      mesh->addVertex(glm::vec3(fileMesh->mVertices[i].x, fileMesh->mVertices[i].y, fileMesh->mVertices[i].z), normal, texCoord);
    }
 
    for (unsigned int i = 0; i < fileMesh->mNumFaces; i++)
@@ -317,10 +320,14 @@ ENG_API Eng::Base::Base() : reserved(std::make_unique<Eng::Base::Reserved>())
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
- * Destructor.
+ * Destructor. If the client did not call free(), it is called here, so that the objects created by load() are deleted
+ * and FreeImage and FreeGLUT are released anyway.
  */
 ENG_API Eng::Base::~Base()
 {
+   if (reserved->initFlag)
+      free();
+
 #ifdef _DEBUG
    std::cout << "[-] " << std::source_location::current().function_name() << " invoked" << std::endl;
 #endif

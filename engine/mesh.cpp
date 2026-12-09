@@ -86,7 +86,7 @@ bool ENG_API Eng::Mesh::addFace(unsigned int vertex0, unsigned int vertex1, unsi
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
  * Sets the material.
- * @param material material used to draw the mesh, also a Texture (nullptr = OpenGL default material)
+ * @param material material used to draw the mesh, also a Texture (nullptr = default Material)
  */
 void ENG_API Eng::Mesh::setMaterial(const Material *material)
 {
@@ -97,7 +97,7 @@ void ENG_API Eng::Mesh::setMaterial(const Material *material)
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
  * Gets the material.
- * @return material used to draw the mesh (nullptr = OpenGL default material)
+ * @return material used to draw the mesh (nullptr = default Material)
  */
 const Eng::Material ENG_API *Eng::Mesh::getMaterial() const
 {
@@ -134,20 +134,19 @@ const glm::vec3 ENG_API &Eng::Mesh::getBoxMaximum() const
  * Loads the modelview matrix, applies the material and draws the faces. Starting from the vertex list and the face list,
  * the coordinates of each face are rebuilt inside one glBegin(GL_TRIANGLES) / glEnd() block: for each corner of the face,
  * its normal, its texture coordinates and its position are taken from the vertex list through the index stored in the face.
- * Without a material, texture mapping and the alpha test are disabled.
+ * Without a material, a default Material (the default values of the Material constructor) is applied, so the mesh does
+ * not keep the material of the mesh drawn before it (OpenGL keeps the last material set).
  * @param modelViewMatrix matrix that brings the object coordinates into eye coordinates
  */
 void ENG_API Eng::Mesh::render(const glm::mat4 &modelViewMatrix) const
 {
    Node::render(modelViewMatrix);
 
+   static const Material defaultMaterial("default material");
    if (material != nullptr)
       material->render(modelViewMatrix);
    else
-   {
-      glDisable(GL_TEXTURE_2D);
-      glDisable(GL_ALPHA_TEST);
-   }
+      defaultMaterial.render(modelViewMatrix);
 
    glBegin(GL_TRIANGLES);
    for (const glm::uvec3 &face : faces)

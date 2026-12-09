@@ -62,7 +62,7 @@ private: //
    std::vector<glm::uvec3> faces;      ///< Face list: each face is a triangle, given by the indices of its 3 vertices
 
    // Material:
-   const Material *material;           ///< Material used, also a Texture (nullptr = OpenGL default material)
+   const Material *material;           ///< Material used, also a Texture (nullptr = default Material)
 
    // Bounding box:
    glm::vec3 boxMinimum;               ///< Smallest x, y and z of the vertices (bounding box), in object coordinates

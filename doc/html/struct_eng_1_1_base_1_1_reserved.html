@@ -292,7 +292,7 @@ template&lt;typename T&gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Converts a mesh of the file into an engine mesh: copies the vertex list (positions, normals and texture coordinates) and the face list. Only faces with 3 indices (triangles) are copied. A mesh without texture coordinates gets (0, 0). </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Converts a mesh of the file into an engine mesh: copies the vertex list (positions, normals and texture coordinates) and the face list. Only faces with 3 indices (triangles) are copied. A mesh without texture coordinates gets (0, 0), a mesh without normals (only possible if Assimp could not compute them) gets (0, 0, 1). </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">fileMesh</td><td>mesh read by Assimp </td></tr>
     <tr><td class="paramname">name</td><td>name of the new mesh </td></tr>

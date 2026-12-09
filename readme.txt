@@ -46,6 +46,8 @@ Lights and textures
 -------------------
 Directional, point (omni) and spot lights are read from the file, with their colors, intensity and attenuation.
 Any other type of light (e.g. ambient or area) is loaded as an omni light (fallback type), with a warning.
+At most 8 lights can exist at the same time (the OpenGL lights GL_LIGHT0 to GL_LIGHT7); the scene has 2. A deleted light
+gives its OpenGL light back.
 Textures: RGB and RGBA images through FreeImage, linear filtering when enlarged and trilinear filtering
 (mipmaps) when reduced. The transparent pixels of RGBA images are not drawn (alpha test).
 

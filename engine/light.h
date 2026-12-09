@@ -42,6 +42,7 @@ public: //
 
    // Const/dest:
    Light(const std::string &name, Type type);
+   ~Light() override;
 
    // Properties:
    void setDiffuse(const glm::vec4 &diffuse);
@@ -69,7 +70,8 @@ private: //
    bool enabled;                      ///< True when the light is switched on
 
    // OpenGL lights:
-   static int nextLightNumber;        ///< OpenGL light given to the next light created
+   static constexpr int MAX_LIGHTS = 8;       ///< OpenGL lights of the fixed pipeline (GL_LIGHT0 to GL_LIGHT7)
+   static bool lightNumberUsed[MAX_LIGHTS];   ///< True for each OpenGL light taken by an existing light
 };
 
 }; // end of namespace Eng::

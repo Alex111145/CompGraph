@@ -148,6 +148,7 @@ Public Types</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ac8108a24cd1001d3584982c722bba3cd" id="r_ac8108a24cd1001d3584982c722bba3cd"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac8108a24cd1001d3584982c722bba3cd">Light</a> (const std::string &amp;name, <a class="el" href="#a029d03895708c558eca12e62ff452be8">Type</a> type)</td></tr>
+<tr class="memitem:ae310c0e469e32ac2c44faaf7d75c5bb7" id="r_ae310c0e469e32ac2c44faaf7d75c5bb7"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae310c0e469e32ac2c44faaf7d75c5bb7">~Light</a> () override</td></tr>
 <tr class="memitem:abb08ac1af276bc26a1a1588deebe489a" id="r_abb08ac1af276bc26a1a1588deebe489a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#abb08ac1af276bc26a1a1588deebe489a">setDiffuse</a> (const glm::vec4 &amp;diffuse)</td></tr>
 <tr class="memitem:a9a5d79a948f9a64cac385a53443c0fd6" id="r_a9a5d79a948f9a64cac385a53443c0fd6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9a5d79a948f9a64cac385a53443c0fd6">setSpecular</a> (const glm::vec4 &amp;specular)</td></tr>
 <tr class="memitem:a0ab014b2f307486c85ac63fefab7a0ff" id="r_a0ab014b2f307486c85ac63fefab7a0ff"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a0ab014b2f307486c85ac63fefab7a0ff">setCutoff</a> (float cutoff)</td></tr>
@@ -195,8 +196,10 @@ Private Attributes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-static-attribs" class="groupheader"><a id="pri-static-attribs" name="pri-static-attribs"></a>
 Static Private Attributes</h2></td></tr>
-<tr class="memitem:aa817a03ab8a7c6637578668edb49d9ac" id="r_aa817a03ab8a7c6637578668edb49d9ac"><td class="memItemLeft">static int&#160;</td><td class="memItemRight"><a class="el" href="#aa817a03ab8a7c6637578668edb49d9ac">nextLightNumber</a> = 0</td></tr>
-<tr class="memdesc:aa817a03ab8a7c6637578668edb49d9ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">OpenGL light given to the next light created.  <br /></td></tr>
+<tr class="memitem:aa862e05f0a9c7cb41601515d760c2380" id="r_aa862e05f0a9c7cb41601515d760c2380"><td class="memItemLeft">static constexpr int&#160;</td><td class="memItemRight"><a class="el" href="#aa862e05f0a9c7cb41601515d760c2380">MAX_LIGHTS</a> = 8</td></tr>
+<tr class="memdesc:aa862e05f0a9c7cb41601515d760c2380"><td class="mdescLeft">&#160;</td><td class="mdescRight">OpenGL lights of the fixed pipeline (GL_LIGHT0 to GL_LIGHT7).  <br /></td></tr>
+<tr class="memitem:aae7d60b0f68248dbd4cfb0e394bd1864" id="r_aae7d60b0f68248dbd4cfb0e394bd1864"><td class="memItemLeft">static bool&#160;</td><td class="memItemRight"><a class="el" href="#aae7d60b0f68248dbd4cfb0e394bd1864">lightNumberUsed</a> [<a class="el" href="#aa862e05f0a9c7cb41601515d760c2380">MAX_LIGHTS</a>] = {}</td></tr>
+<tr class="memdesc:aae7d60b0f68248dbd4cfb0e394bd1864"><td class="mdescLeft">&#160;</td><td class="mdescRight">True for each OpenGL light taken by an existing light.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
@@ -257,13 +260,39 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Constructor. Takes the next free OpenGL light (at most 8: GL_LIGHT0 to GL_LIGHT7). Default colors: diffuse and specular white (the ambient color is the OpenGL default, black); spot cutoff 30 degrees; no attenuation (constant 1, linear 0, quadratic 0, as in OpenGL); switched on. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Constructor. Takes the first free OpenGL light: the fixed pipeline has 8 of them (GL_LIGHT0 to GL_LIGHT7), so at most 8 lights can exist at the same time (the scene of the viewer has 2). The destructor gives the OpenGL light back, so a light created later can use it again. If all 8 are taken, the light is created but not used. Default colors: diffuse and specular white (the ambient color is the OpenGL default, black); spot cutoff 30 degrees; no attenuation (constant 1, linear 0, quadratic 0, as in OpenGL); switched on. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">name</td><td>light name </td></tr>
     <tr><td class="paramname">type</td><td>type of light </td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="ae310c0e469e32ac2c44faaf7d75c5bb7" name="ae310c0e469e32ac2c44faaf7d75c5bb7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae310c0e469e32ac2c44faaf7d75c5bb7">&#9670;&#160;</a></span>~Light()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="engine_8h.html#a2ef14742296b6d1fdaf5e70dfdd60996">ENG_API</a> Eng::Light::~Light </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Destructor: switches the OpenGL light off and gives it back, so that a light created later can use it. </p>
 
 </div>
 </div>
@@ -567,8 +596,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="aa817a03ab8a7c6637578668edb49d9ac" name="aa817a03ab8a7c6637578668edb49d9ac"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa817a03ab8a7c6637578668edb49d9ac">&#9670;&#160;</a></span>nextLightNumber</h2>
+<a id="aae7d60b0f68248dbd4cfb0e394bd1864" name="aae7d60b0f68248dbd4cfb0e394bd1864"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae7d60b0f68248dbd4cfb0e394bd1864">&#9670;&#160;</a></span>lightNumberUsed</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -577,7 +606,7 @@ Additional Inherited Members</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">int Eng::Light::nextLightNumber = 0</td>
+          <td class="memname">bool Eng::Light::lightNumberUsed = {}</td>
         </tr>
       </table>
   </td>
@@ -587,7 +616,31 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>OpenGL light given to the next light created. </p>
+<p>True for each OpenGL light taken by an existing light. </p>
+
+</div>
+</div>
+<a id="aa862e05f0a9c7cb41601515d760c2380" name="aa862e05f0a9c7cb41601515d760c2380"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa862e05f0a9c7cb41601515d760c2380">&#9670;&#160;</a></span>MAX_LIGHTS</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int Eng::Light::MAX_LIGHTS = 8</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>OpenGL lights of the fixed pipeline (GL_LIGHT0 to GL_LIGHT7). </p>
 
 </div>
 </div>
