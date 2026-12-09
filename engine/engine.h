@@ -133,6 +133,8 @@ public: //
    // Rendering:
    void setWireframe(bool enabled);
    bool isWireframe() const;
+   void setSmoothShading(bool enabled);
+   bool isSmoothShading() const;
    void setShadowLight(const Light *light);
    void render(const Camera &camera, const List &list);
    void drawText(const std::string &text, int x, int y, const glm::vec3 &color);

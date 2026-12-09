@@ -30,6 +30,7 @@ The frame rate is not limited: V-Sync is switched off (unless the graphics drive
 Keys and mouse
 --------------
 F                 wireframe / solid
+G                 smooth (Gouraud) / flat shading
 C                 next camera: free (perspective), top, front, left (orthographic)
 R                 reset the view (free camera position and zoom)
 W A S D           move the free camera forward, left, back, right

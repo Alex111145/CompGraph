@@ -94,7 +94,7 @@
    const float mouseSensitivity = 0.25f;   ///< Rotation of the free camera for each pixel moved by the mouse, in degrees
 
    // Legend:
-   const std::string legend = "F = wireframe / solid\nC = next camera (free, top, front, left)\nR = reset the view\nW, A, S, D, E, Q = move the free camera\nLEFT, RIGHT arrows or mouse drag = look around\n8, 9 = zoom in / out\nI, J, K, L, U, O = move the dynamic light (sphere)\n1, 2 = lamp light, sphere light on / off";   ///< Mini legend of the keys, drawn in the window
+   const std::string legend = "F = wireframe / solid\nG = smooth / flat shading\nC = next camera (free, top, front, left)\nR = reset the view\nW, A, S, D, E, Q = move the free camera\nLEFT, RIGHT arrows or mouse drag = look around\n8, 9 = zoom in / out\nI, J, K, L, U, O = move the dynamic light (sphere)\n1, 2 = lamp light, sphere light on / off";   ///< Mini legend of the keys, drawn in the window
 
 
 
@@ -237,8 +237,8 @@ void resetView()
 // Keyboard and mouse callbacks:
 
 /**
- * Keyboard callback: F switches between wireframe and solid mode, C selects the next camera,
- * R resets the view, 8 zooms in and 9 zooms out, 1 and 2 switch the lamp light and the sphere light on and off.
+ * Keyboard callback: F switches between wireframe and solid mode, G between smooth and flat shading, C selects the next
+ * camera, R resets the view, 8 zooms in and 9 zooms out, 1 and 2 switch the lamp light and the sphere light on and off.
  * W, A, S, D, E, Q (free camera) and I, J, K, L, U, O (dynamic light) start a movement that lasts while the key is held down.
  * @param key pressed key
  * @param mouseX mouse x position, in pixels
@@ -250,6 +250,8 @@ void keyboardCallback(unsigned char key, int mouseX, int mouseY)
    int lowerKey = std::tolower(key);
    if (lowerKey == 'f')
       eng.setWireframe(!eng.isWireframe());
+   if (lowerKey == 'g')
+      eng.setSmoothShading(!eng.isSmoothShading());
    if (lowerKey == 'c')
       currentCamera = (currentCamera + 1) % viewCameras.size();
    if (lowerKey == 'r')
@@ -463,7 +465,7 @@ int main(int argc, char *argv[])
 
       eng.clearWindow();
       eng.render(*view.camera, list);
-      eng.drawText(legend + "\n\ncamera: " + view.name, 10, 20, glm::vec3(1.0f, 1.0f, 1.0f));
+      eng.drawText(legend + "\n\ncamera: " + view.name + (eng.isSmoothShading() ? "   shading: smooth" : "   shading: flat"), 10, 20, glm::vec3(1.0f, 1.0f, 1.0f));
       eng.drawText(fpsText, eng.getWindowWidth() - 10 - 8 * static_cast<int>(fpsText.size()), 20, glm::vec3(1.0f, 1.0f, 0.0f));
       eng.swapBuffers();
    }

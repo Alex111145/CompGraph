@@ -142,6 +142,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a5cd6c6a85479e8dd3433281b4b7e7737" id="r_a5cd6c6a85479e8dd3433281b4b7e7737"><td class="memItemLeft"><a class="el" href="class_eng_1_1_node.html">Node</a> *&#160;</td><td class="memItemRight"><a class="el" href="#a5cd6c6a85479e8dd3433281b4b7e7737">load</a> (const std::string &amp;fileName)</td></tr>
 <tr class="memitem:a4589b5975200d4f5994e4a4e5e9f7fa3" id="r_a4589b5975200d4f5994e4a4e5e9f7fa3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4589b5975200d4f5994e4a4e5e9f7fa3">setWireframe</a> (bool enabled)</td></tr>
 <tr class="memitem:a0161b3227601a96867528fc126fcd5c8" id="r_a0161b3227601a96867528fc126fcd5c8"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a0161b3227601a96867528fc126fcd5c8">isWireframe</a> () const</td></tr>
+<tr class="memitem:a196225e974118daef97b8a7c1c831ebe" id="r_a196225e974118daef97b8a7c1c831ebe"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a196225e974118daef97b8a7c1c831ebe">setSmoothShading</a> (bool enabled)</td></tr>
+<tr class="memitem:afdeee355bf997618deb528d1b244c7ef" id="r_afdeee355bf997618deb528d1b244c7ef"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#afdeee355bf997618deb528d1b244c7ef">isSmoothShading</a> () const</td></tr>
 <tr class="memitem:a9637d841ff4805a0a4054bf8cbffd398" id="r_a9637d841ff4805a0a4054bf8cbffd398"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9637d841ff4805a0a4054bf8cbffd398">setShadowLight</a> (const <a class="el" href="class_eng_1_1_light.html">Light</a> *light)</td></tr>
 <tr class="memitem:a1dce6b6e19ae98c455322e6cba3be884" id="r_a1dce6b6e19ae98c455322e6cba3be884"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1dce6b6e19ae98c455322e6cba3be884">render</a> (const <a class="el" href="class_eng_1_1_camera.html">Camera</a> &amp;camera, const <a class="el" href="class_eng_1_1_list.html">List</a> &amp;list)</td></tr>
 <tr class="memitem:ad2ad6927afad970ffc3a096be2a18dd6" id="r_ad2ad6927afad970ffc3a096be2a18dd6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad2ad6927afad970ffc3a096be2a18dd6">drawText</a> (const std::string &amp;text, int x, int y, const glm::vec3 &amp;color)</td></tr>
@@ -491,6 +493,24 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="afdeee355bf997618deb528d1b244c7ef" name="afdeee355bf997618deb528d1b244c7ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afdeee355bf997618deb528d1b244c7ef">&#9670;&#160;</a></span>isSmoothShading()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="engine_8h.html#a2ef14742296b6d1fdaf5e70dfdd60996">ENG_API</a> Eng::Base::isSmoothShading </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Tells whether Gouraud shading is active. </p><dl class="section return"><dt>Returns</dt><dd>TF (false = flat shading) </dd></dl>
+
+</div>
+</div>
 <a id="a0161b3227601a96867528fc126fcd5c8" name="a0161b3227601a96867528fc126fcd5c8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0161b3227601a96867528fc126fcd5c8">&#9670;&#160;</a></span>isWireframe()</h2>
 
@@ -754,6 +774,29 @@ Private Attributes</h2></td></tr>
 <p>Chooses the light that casts the shadows of the scene on the floor (see <a class="el" href="class_eng_1_1_list.html#a32115a961be7ad9df2d50ac8a60cbd52">List::renderShadows()</a>). </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">light</td><td>light that casts the shadows (nullptr = no shadows) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a196225e974118daef97b8a7c1c831ebe" name="a196225e974118daef97b8a7c1c831ebe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a196225e974118daef97b8a7c1c831ebe">&#9670;&#160;</a></span>setSmoothShading()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="engine_8h.html#a2ef14742296b6d1fdaf5e70dfdd60996">ENG_API</a> Eng::Base::setSmoothShading </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>enabled</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Switches between Gouraud shading (the colors computed at the vertices are interpolated across each face) and flat shading (each face has one color). </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">enabled</td><td>true for Gouraud shading (GL_SMOOTH), false for flat shading (GL_FLAT) </td></tr>
   </table>
   </dd>
 </dl>

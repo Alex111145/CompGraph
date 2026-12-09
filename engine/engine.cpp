@@ -56,6 +56,7 @@ struct Eng::Base::Reserved
    bool initFlag;    ///< True between init() and free()
    bool running;     ///< True until the window is closed
    bool wireframe;   ///< True when polygons are drawn as lines
+   bool smoothShading;   ///< True for Gouraud shading (GL_SMOOTH), false for flat shading (GL_FLAT)
 
    // Shadows:
    const Light *shadowLight;   ///< Light that casts the shadows on the floor (nullptr = no shadows)
@@ -72,7 +73,7 @@ struct Eng::Base::Reserved
    /**
     * Constructor.
     */
-   Reserved() : initFlag{ false }, running{ false }, wireframe{ false }, shadowLight{ nullptr },
+   Reserved() : initFlag{ false }, running{ false }, wireframe{ false }, smoothShading{ true }, shadowLight{ nullptr },
       width{ 0 }, height{ 1 }
    {}
 
@@ -698,6 +699,33 @@ void ENG_API Eng::Base::setWireframe(bool enabled)
 bool ENG_API Eng::Base::isWireframe() const
 {
    return reserved->wireframe;
+}
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
+ * Switches between Gouraud shading (the colors computed at the vertices are interpolated across each face) and flat
+ * shading (each face has one color).
+ * @param enabled true for Gouraud shading (GL_SMOOTH), false for flat shading (GL_FLAT)
+ */
+void ENG_API Eng::Base::setSmoothShading(bool enabled)
+{
+   if (!reserved->running)
+      return;
+
+   glShadeModel(enabled ? GL_SMOOTH : GL_FLAT);
+   reserved->smoothShading = enabled;
+}
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
+ * Tells whether Gouraud shading is active.
+ * @return TF (false = flat shading)
+ */
+bool ENG_API Eng::Base::isSmoothShading() const
+{
+   return reserved->smoothShading;
 }
 
 

@@ -241,7 +241,7 @@ Variables</h2></td></tr>
 <tr class="memdesc:ac2f8c3e4d684eb70ff04d48977f771a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mouse y position at the previous mouse event, in pixels.  <br /></td></tr>
 <tr class="memitem:ae020bfd2e0bf0e7e74a399db2acc8e98" id="r_ae020bfd2e0bf0e7e74a399db2acc8e98"><td class="memItemLeft">const float&#160;</td><td class="memItemRight"><a class="el" href="#ae020bfd2e0bf0e7e74a399db2acc8e98">mouseSensitivity</a> = 0.25f</td></tr>
 <tr class="memdesc:ae020bfd2e0bf0e7e74a399db2acc8e98"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rotation of the free camera for each pixel moved by the mouse, in degrees.  <br /></td></tr>
-<tr class="memitem:a5b6996fa17b3505a5c918827fc976af8" id="r_a5b6996fa17b3505a5c918827fc976af8"><td class="memItemLeft">const std::string&#160;</td><td class="memItemRight"><a class="el" href="#a5b6996fa17b3505a5c918827fc976af8">legend</a> = &quot;F = wireframe / solid\nC = next camera (free, top, front, left)\nR = reset the view\nW, A, S, D, E, Q = move the free camera\nLEFT, RIGHT arrows or mouse drag = look around\n8, 9 = zoom in / out\nI, J, K, L, U, O = move the dynamic light (sphere)\n1, 2 = lamp light, sphere light on / off&quot;</td></tr>
+<tr class="memitem:a5b6996fa17b3505a5c918827fc976af8" id="r_a5b6996fa17b3505a5c918827fc976af8"><td class="memItemLeft">const std::string&#160;</td><td class="memItemRight"><a class="el" href="#a5b6996fa17b3505a5c918827fc976af8">legend</a> = &quot;F = wireframe / solid\nG = smooth / flat shading\nC = next camera (free, top, front, left)\nR = reset the view\nW, A, S, D, E, Q = move the free camera\nLEFT, RIGHT arrows or mouse drag = look around\n8, 9 = zoom in / out\nI, J, K, L, U, O = move the dynamic light (sphere)\n1, 2 = lamp light, sphere light on / off&quot;</td></tr>
 <tr class="memdesc:a5b6996fa17b3505a5c918827fc976af8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mini legend of the keys, drawn in the window.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
@@ -359,7 +359,7 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Keyboard callback: F switches between wireframe and solid mode, C selects the next camera, R resets the view, 8 zooms in and 9 zooms out, 1 and 2 switch the lamp light and the sphere light on and off. W, A, S, D, E, Q (free camera) and I, J, K, L, U, O (dynamic light) start a movement that lasts while the key is held down. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Keyboard callback: F switches between wireframe and solid mode, G between smooth and flat shading, C selects the next camera, R resets the view, 8 zooms in and 9 zooms out, 1 and 2 switch the lamp light and the sphere light on and off. W, A, S, D, E, Q (free camera) and I, J, K, L, U, O (dynamic light) start a movement that lasts while the key is held down. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">key</td><td>pressed key </td></tr>
     <tr><td class="paramname">mouseX</td><td>mouse x position, in pixels </td></tr>
@@ -859,7 +859,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const std::string legend = &quot;F = wireframe / solid\nC = next camera (free, top, front, left)\nR = reset the view\nW, A, S, D, E, Q = move the free camera\nLEFT, RIGHT arrows or mouse drag = look around\n8, 9 = zoom in / out\nI, J, K, L, U, O = move the dynamic light (sphere)\n1, 2 = lamp light, sphere light on / off&quot;</td>
+          <td class="memname">const std::string legend = &quot;F = wireframe / solid\nG = smooth / flat shading\nC = next camera (free, top, front, left)\nR = reset the view\nW, A, S, D, E, Q = move the free camera\nLEFT, RIGHT arrows or mouse drag = look around\n8, 9 = zoom in / out\nI, J, K, L, U, O = move the dynamic light (sphere)\n1, 2 = lamp light, sphere light on / off&quot;</td>
         </tr>
       </table>
 </div><div class="memdoc">
