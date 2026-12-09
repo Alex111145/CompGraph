@@ -17,6 +17,12 @@
    // FreeGLUT:
    #include <GL/freeglut.h>
 
+   // GLX (Linux, to switch V-Sync off):
+   #ifndef _WIN32
+      #include <GL/glx.h>
+      #include <cstring>
+   #endif
+
    // FreeImage:
    #include <FreeImage.h>
 
@@ -338,6 +344,9 @@ Eng::Base ENG_API &Eng::Base::getInstance()
 /**
  * Init internal components: creates the window and the OpenGL context (with a stencil buffer, used by the shadows),
  * registers the callbacks and enables depth test, face culling, lighting and normalization of normals. The lights are switched on by the Light class.
+ * Switches V-Sync off (swap interval 0, through the WGL_EXT_swap_control extension on Windows and GLX_EXT_swap_control
+ * on Linux), so the frame rate is not limited to the refresh rate of the monitor (e.g. 60 FPS): the driver settings can
+ * still force it on.
  * Initializes FreeImage (static library): only once, here, because init() fails when the engine is already initialized.
  * @param title window title
  * @param width window width, in pixels
@@ -377,6 +386,23 @@ bool ENG_API Eng::Base::init(const std::string &title, int width, int height)
    glEnable(GL_LIGHTING);
    glEnable(GL_NORMALIZE);
    glLightModelf(GL_LIGHT_MODEL_LOCAL_VIEWER, 1.0f);
+
+#ifdef _WIN32
+   using SwapIntervalFunction = BOOL (WINAPI *)(int interval);
+   SwapIntervalFunction swapInterval = reinterpret_cast<SwapIntervalFunction>(wglGetProcAddress("wglSwapIntervalEXT"));
+   if (swapInterval != nullptr)
+      swapInterval(0);
+#else
+   Display *display = glXGetCurrentDisplay();
+   const char *extensions = display != nullptr ? glXQueryExtensionsString(display, DefaultScreen(display)) : nullptr;
+   if (extensions != nullptr && std::strstr(extensions, "GLX_EXT_swap_control") != nullptr)
+   {
+      using SwapIntervalFunction = void (*)(Display *display, GLXDrawable drawable, int interval);
+      SwapIntervalFunction swapInterval = reinterpret_cast<SwapIntervalFunction>(glXGetProcAddressARB(reinterpret_cast<const GLubyte *>("glXSwapIntervalEXT")));
+      if (swapInterval != nullptr)
+         swapInterval(display, glXGetCurrentDrawable(), 0);
+   }
+#endif
 
    FreeImage_Initialise();
 

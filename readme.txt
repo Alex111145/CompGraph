@@ -25,6 +25,7 @@ Another 3D file can be given on the command line: client <file>
 Window
 ------
 1280 x 900 pixels (resizable). The key legend is drawn top left, the frame rate (FPS) top right.
+The frame rate is not limited: V-Sync is switched off (unless the graphics driver settings force it on).
 
 Keys and mouse
 --------------
