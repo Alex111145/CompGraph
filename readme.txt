@@ -29,14 +29,13 @@ Window
 Keys and mouse
 --------------
 F                 wireframe / solid
-G                 smooth (Gouraud) / flat shading
 C                 next camera: free (perspective), top, front, left (orthographic)
 R                 reset the view (free camera position and zoom)
 W A S D           move the free camera forward, left, back, right
 E Q               move the free camera up, down
 LEFT RIGHT        turn the free camera left, right
 left mouse drag   look around with the free camera
-8 9 mouse wheel    zoom in (8) / out (9) (free camera: field of view; fixed cameras: size of the view)
+8 9               zoom in (8) / out (9) (free camera: field of view; fixed cameras: size of the view)
 I J K L U O       move the dynamic light (the glowing sphere): I K forward / back,
                   J L left / right, U O up / down
 1 2               lamp light, sphere light on / off

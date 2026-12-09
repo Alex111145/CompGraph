@@ -7,6 +7,5 @@ var searchData=
   ['instances_4',['instances',['../class_eng_1_1_list.html#acc9a74dc92b2e55b74335b9261bd8ad8',1,'Eng::List']]],
   ['isenabled_5',['isEnabled',['../class_eng_1_1_light.html#a9e36869aafa11cc16c5e9fdba87118b0',1,'Eng::Light']]],
   ['isrunning_6',['isRunning',['../class_eng_1_1_base.html#adbcb70de3e4528a68c3e5f891ecf1686',1,'Eng::Base']]],
-  ['issmoothshading_7',['isSmoothShading',['../class_eng_1_1_base.html#afdeee355bf997618deb528d1b244c7ef',1,'Eng::Base']]],
-  ['iswireframe_8',['isWireframe',['../class_eng_1_1_base.html#a0161b3227601a96867528fc126fcd5c8',1,'Eng::Base']]]
+  ['iswireframe_7',['isWireframe',['../class_eng_1_1_base.html#a0161b3227601a96867528fc126fcd5c8',1,'Eng::Base']]]
 ];

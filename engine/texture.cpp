@@ -29,6 +29,7 @@
 // BODY OF CLASS Texture //
 ///////////////////////////
 
+// Const/dest:
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
  * Constructor: creates and configures the texture, without an image (load() puts the image into it). Texture
@@ -59,6 +60,7 @@ ENG_API Eng::Texture::~Texture()
 }
 
 
+// Image:
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
  * Reads an image from a file with FreeImage (PNG, JPEG, TGA, BMP, DDS, ...) and loads it into the texture. This is done
@@ -126,6 +128,7 @@ bool ENG_API Eng::Texture::load(const std::string &fileName)
 }
 
 
+// Rendering:
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
  * Passes the material properties to OpenGL, then binds the texture and enables texture mapping, so that the faces

@@ -62,36 +62,47 @@
 // GLOBALS //
 /////////////
 
+   // Scene:
    const std::string defaultFileName = "bedroom_furniture_set_-_game_ready.gltf";   ///< 3D file loaded when none is given on the command line, looked for in the folder of the executable (glTF with the texture images in separate files, read with FreeImage): model "Bedroom Furniture Set - Game Ready" by General of Thailand (CC BY 4.0), taken from https://sketchfab.com/, with a desk lamp, a glowing sphere in front of the bed and their two lights added
+   glm::vec3 sceneCenter(0.0f);   ///< Center of the bounding box of the loaded scene, in world coordinates
+   float sceneRadius = 1.0f;   ///< Half the diagonal of the bounding box of the loaded scene: distances and speeds are proportional to it, so any scene size fits the window
+
+   // Lights:
    SwitchableLight lampLight;   ///< Light inside the desk lamp (LampLight in the file) with its bulb and shade, switched on and off with key 1
    SwitchableLight ceilingLight;   ///< Light inside the sphere in front of the bed (CeilingLight in the file) with the sphere, switched on and off with key 2
    Eng::Material offMaterial("switched off");   ///< Material without emission given to the glowing meshes while their light is off
    Eng::Node *dynamicLightNode = nullptr;   ///< Node moved by the user to move the dynamic light: the sphere with its light, or the default light
+   const float lightSpeed = 0.45f;   ///< Speed of the dynamic light while a key I, J, K, L, U, O is held down, in scene radii per second
+
+   // Cameras:
    std::vector<ViewCamera> viewCameras;   ///< Cameras selected in turn with key C: the free camera first, then the fixed ones
    size_t currentCamera = 0;   ///< Index in viewCameras of the camera in use
-   glm::vec3 sceneCenter(0.0f);   ///< Center of the bounding box of the loaded scene, in world coordinates
-   float sceneRadius = 1.0f;   ///< Half the diagonal of the bounding box of the loaded scene: distances and speeds are proportional to it, so any scene size fits the window
    glm::mat4 freeCameraStartMatrix(1.0f);   ///< Starting matrix of the free camera, restored with key R
    float freeCameraPitch = 0.0f;   ///< Current up/down angle of the free camera, in degrees
    const float maxPitch = 89.0f;   ///< Largest up/down angle of the free camera, in degrees (it never turns upside down)
+   const float cameraSpeed = 0.6f;   ///< Camera speed while a movement key is held down, in scene radii per second
+   const float turnSpeed = 45.0f;   ///< Camera turning speed while an arrow key is held down, in degrees per second
+   const float zoomStep = 1.25f;   ///< Zoom factor of one step (key 8 or 9)
+   const float maxFrameSeconds = 0.1f;   ///< Longest frame time used for the movement, so the camera does not jump after the window was blocked
+
+   // Keyboard and mouse:
+   bool heldKeys[256] = {};   ///< True for each key held down (index = lowercase key)
+   bool heldSpecialKeys[256] = {};   ///< True for each special key held down (index = Eng::Base::KEY_LEFT, KEY_RIGHT)
    bool mouseLooking = false;   ///< True while the left mouse button is held down (the free camera looks around)
    int lastMouseX = 0;   ///< Mouse x position at the previous mouse event, in pixels
    int lastMouseY = 0;   ///< Mouse y position at the previous mouse event, in pixels
    const float mouseSensitivity = 0.25f;   ///< Rotation of the free camera for each pixel moved by the mouse, in degrees
-   const float cameraSpeed = 0.6f;   ///< Camera speed while a movement key is held down, in scene radii per second
-   const float lightSpeed = 0.45f;   ///< Speed of the dynamic light while a key I, J, K, L, U, O is held down, in scene radii per second
-   const float maxFrameSeconds = 0.1f;   ///< Longest frame time used for the movement, so the camera does not jump after the window was blocked
-   const float turnSpeed = 45.0f;   ///< Camera turning speed while an arrow key is held down, in degrees per second
-   const float zoomStep = 1.25f;   ///< Zoom factor of one step (key 8 or 9 or mouse wheel)
-   bool heldKeys[256] = {};   ///< True for each key held down (index = lowercase key)
-   bool heldSpecialKeys[256] = {};   ///< True for each special key held down (index = Eng::Base::KEY_LEFT, KEY_RIGHT)
-   const std::string legend = "F = wireframe / solid\nG = smooth / flat shading\nC = next camera (free, top, front, left)\nR = reset the view\nW, A, S, D, E, Q = move the free camera\nLEFT, RIGHT arrows or mouse drag = look around\n8, 9 or mouse wheel = zoom in / out\nI, J, K, L, U, O = move the dynamic light (sphere)\n1, 2 = lamp light, sphere light on / off";   ///< Mini legend of the keys, drawn in the window
+
+   // Legend:
+   const std::string legend = "F = wireframe / solid\nC = next camera (free, top, front, left)\nR = reset the view\nW, A, S, D, E, Q = move the free camera\nLEFT, RIGHT arrows or mouse drag = look around\n8, 9 = zoom in / out\nI, J, K, L, U, O = move the dynamic light (sphere)\n1, 2 = lamp light, sphere light on / off";   ///< Mini legend of the keys, drawn in the window
 
 
 
 ///////////////
 // FUNCTIONS //
 ///////////////
+
+// Lights:
 
 /**
  * Looks up in the scene a light of the file and the meshes that glow around it, and remembers their own materials.
@@ -116,6 +127,25 @@ SwitchableLight findSwitchableLight(Eng::Node *scene, const std::string &lightNa
    return switchable;
 }
 
+
+/**
+ * Switches a light on or off. Switched on, its glowing meshes get back their own material; switched off, they get
+ * offMaterial (no emission), so they do not look lit any more.
+ * @param switchable light to switch, with its glowing meshes
+ */
+void switchLight(SwitchableLight &switchable)
+{
+   if (switchable.light == nullptr)
+      return;
+
+   bool on = !switchable.light->isEnabled();
+   switchable.light->setEnabled(on);
+   for (size_t i = 0; i < switchable.glowMeshes.size(); i++)
+      switchable.glowMeshes[i]->setMaterial(on ? switchable.glowMaterials[i] : &offMaterial);
+}
+
+
+// Cameras:
 
 /**
  * Grows a box, in world coordinates, until it contains the bounding boxes of all the meshes under a node (the node itself
@@ -174,23 +204,6 @@ void placeCameras(const Eng::Node *scene)
 
 
 /**
- * Switches a light on or off. Switched on, its glowing meshes get back their own material; switched off, they get
- * offMaterial (no emission), so they do not look lit any more.
- * @param switchable light to switch, with its glowing meshes
- */
-void switchLight(SwitchableLight &switchable)
-{
-   if (switchable.light == nullptr)
-      return;
-
-   bool on = !switchable.light->isEnabled();
-   switchable.light->setEnabled(on);
-   for (size_t i = 0; i < switchable.glowMeshes.size(); i++)
-      switchable.glowMeshes[i]->setMaterial(on ? switchable.glowMaterials[i] : &offMaterial);
-}
-
-
-/**
  * Zooms the camera in use: the free camera narrows or widens its field of view (from 90 to 10 degrees), a fixed camera
  * shows a smaller or larger part of the scene.
  * @param factor zoom factor (greater than 1 = closer, smaller than 1 = farther)
@@ -221,9 +234,11 @@ void resetView()
 }
 
 
+// Keyboard and mouse callbacks:
+
 /**
- * Keyboard callback: F switches between wireframe and solid mode, G between smooth and flat shading, C selects the next
- * camera, R resets the view, 8 zooms in and 9 zooms out, 1 and 2 switch the lamp light and the sphere light on and off.
+ * Keyboard callback: F switches between wireframe and solid mode, C selects the next camera,
+ * R resets the view, 8 zooms in and 9 zooms out, 1 and 2 switch the lamp light and the sphere light on and off.
  * W, A, S, D, E, Q (free camera) and I, J, K, L, U, O (dynamic light) start a movement that lasts while the key is held down.
  * @param key pressed key
  * @param mouseX mouse x position, in pixels
@@ -235,8 +250,6 @@ void keyboardCallback(unsigned char key, int mouseX, int mouseY)
    int lowerKey = std::tolower(key);
    if (lowerKey == 'f')
       eng.setWireframe(!eng.isWireframe());
-   if (lowerKey == 'g')
-      eng.setSmoothShading(!eng.isSmoothShading());
    if (lowerKey == 'c')
       currentCamera = (currentCamera + 1) % viewCameras.size();
    if (lowerKey == 'r')
@@ -331,19 +344,6 @@ void mouseMotionCallback(int mouseX, int mouseY)
 }
 
 
-/**
- * Mouse wheel callback: zooms the camera in use.
- * @param wheel wheel number
- * @param direction +1 = wheel forward (closer), -1 = wheel backward (farther)
- * @param mouseX mouse x position, in pixels
- * @param mouseY mouse y position, in pixels
- */
-void mouseWheelCallback(int wheel, int direction, int mouseX, int mouseY)
-{
-   zoomCamera(direction > 0 ? zoomStep : 1.0f / zoomStep);
-}
-
-
 
 //////////
 // MAIN //
@@ -378,7 +378,6 @@ int main(int argc, char *argv[])
    eng.setSpecialKeyUpCallback(specialKeyUpCallback);
    eng.setMouseButtonCallback(mouseButtonCallback);
    eng.setMouseMotionCallback(mouseMotionCallback);
-   eng.setMouseWheelCallback(mouseWheelCallback);
    eng.setBackgroundColor(glm::vec3(0.2f, 0.2f, 0.7f));
 
    Eng::Node root("root");
@@ -464,7 +463,7 @@ int main(int argc, char *argv[])
 
       eng.clearWindow();
       eng.render(*view.camera, list);
-      eng.drawText(legend + "\n\ncamera: " + view.name + (eng.isSmoothShading() ? "   shading: smooth" : "   shading: flat"), 10, 20, glm::vec3(1.0f, 1.0f, 1.0f));
+      eng.drawText(legend + "\n\ncamera: " + view.name, 10, 20, glm::vec3(1.0f, 1.0f, 1.0f));
       eng.drawText(fpsText, eng.getWindowWidth() - 10 - 8 * static_cast<int>(fpsText.size()), 20, glm::vec3(1.0f, 1.0f, 0.0f));
       eng.swapBuffers();
    }

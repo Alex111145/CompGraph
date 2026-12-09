@@ -18,6 +18,5 @@ var searchData=
   ['mouselooking_15',['mouseLooking',['../main_8cpp.html#a582123efef37cacbf8f8ae97dadf9528',1,'main.cpp']]],
   ['mousemotioncallback_16',['mouseMotionCallback',['../main_8cpp.html#af27d094699fd737cebdd2ec280646d8a',1,'main.cpp']]],
   ['mousesensitivity_17',['mouseSensitivity',['../main_8cpp.html#ae020bfd2e0bf0e7e74a399db2acc8e98',1,'main.cpp']]],
-  ['mousewheelcallback_18',['mouseWheelCallback',['../main_8cpp.html#adaf074ea90fb7f7067b92cc06d98a1c4',1,'main.cpp']]],
-  ['move_19',['move',['../class_eng_1_1_camera.html#a62c0498ba82fdf8e195843ac5f7d8cf6',1,'Eng::Camera']]]
+  ['move_18',['move',['../class_eng_1_1_camera.html#a62c0498ba82fdf8e195843ac5f7d8cf6',1,'Eng::Camera']]]
 ];

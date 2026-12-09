@@ -112,14 +112,14 @@ Collaboration diagram for Eng::Base::Reserved:</div>
 <div class="dyncontent">
 <div class="center"><img src="struct_eng_1_1_base_1_1_reserved__coll__graph.png" border="0" usemap="#a_eng_1_1_base_1_1_reserved_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="a_eng_1_1_base_1_1_reserved_coll__map" id="a_eng_1_1_base_1_1_reserved_coll__map">
-<area shape="rect" title="Base class reserved structure (using PIMPL/Bridge design pattern https://en.wikipedia...." alt="" coords="5,252,152,278"/>
-<area shape="rect" href="class_eng_1_1_light.html" title="Scene graph node that emits light. Its position and direction come from its matrix: the light sits at..." alt="" coords="38,155,119,181"/>
-<area shape="poly" title=" " alt="" coords="81,195,81,252,76,251,76,198"/>
-<area shape="rect" href="class_eng_1_1_node.html" title="Scene graph node: has its own matrix (relative to the parent), one parent and a list of children...." alt="" coords="37,80,120,106"/>
-<area shape="poly" title=" " alt="" coords="79,119,81,156,76,155,78,124"/>
-<area shape="poly" title=" " alt="" coords="135,85,147,93,138,101,122,103,120,98,136,96,142,93,136,90"/>
-<area shape="rect" href="class_eng_1_1_object.html" title="Abstract base class: gives every object a unique id and a name, and declares the render method." alt="" coords="33,5,124,31"/>
-<area shape="poly" title=" " alt="" coords="79,44,81,80,76,80,78,49"/>
+<area shape="rect" title="Base class reserved structure (using PIMPL/Bridge design pattern https://en.wikipedia...." alt="" coords="5,256,152,283"/>
+<area shape="rect" href="class_eng_1_1_light.html" title="Scene graph node that emits light. Its position and direction come from its matrix: the light sits at..." alt="" coords="38,157,119,184"/>
+<area shape="poly" title=" " alt="" coords="81,198,81,256,76,255,76,201"/>
+<area shape="rect" href="class_eng_1_1_node.html" title="Scene graph node: has its own matrix (relative to the parent), one parent and a list of children...." alt="" coords="37,81,120,108"/>
+<area shape="poly" title=" " alt="" coords="79,121,81,157,76,156,78,126"/>
+<area shape="poly" title=" " alt="" coords="135,86,147,95,138,102,122,104,120,99,136,97,142,95,136,92"/>
+<area shape="rect" href="class_eng_1_1_object.html" title="Abstract base class: gives every object a unique id and a name, and declares the render method." alt="" coords="33,5,124,32"/>
+<area shape="poly" title=" " alt="" coords="79,44,81,81,76,81,78,50"/>
 </map>
 <center><span class="legend">[<a href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
@@ -141,8 +141,6 @@ Public Attributes</h2></td></tr>
 <tr class="memdesc:a6f6e89386d17a3d0c06c38ddd5154040"><td class="mdescLeft">&#160;</td><td class="mdescRight">True until the window is closed.  <br /></td></tr>
 <tr class="memitem:aa04d31b97b1a39cae0e8c5d432c6f5f6" id="r_aa04d31b97b1a39cae0e8c5d432c6f5f6"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aa04d31b97b1a39cae0e8c5d432c6f5f6">wireframe</a></td></tr>
 <tr class="memdesc:aa04d31b97b1a39cae0e8c5d432c6f5f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when polygons are drawn as lines.  <br /></td></tr>
-<tr class="memitem:a34f0006a5fa13c3fa2476cc21f3cfc46" id="r_a34f0006a5fa13c3fa2476cc21f3cfc46"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a34f0006a5fa13c3fa2476cc21f3cfc46">smoothShading</a></td></tr>
-<tr class="memdesc:a34f0006a5fa13c3fa2476cc21f3cfc46"><td class="mdescLeft">&#160;</td><td class="mdescRight">True for Gouraud shading (GL_SMOOTH), false for flat shading (GL_FLAT).  <br /></td></tr>
 <tr class="memitem:aec1290dfab99db02f583810931ee057b" id="r_aec1290dfab99db02f583810931ee057b"><td class="memItemLeft">const <a class="el" href="class_eng_1_1_light.html">Light</a> *&#160;</td><td class="memItemRight"><a class="el" href="#aec1290dfab99db02f583810931ee057b">shadowLight</a></td></tr>
 <tr class="memdesc:aec1290dfab99db02f583810931ee057b"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="class_eng_1_1_light.html" title="Scene graph node that emits light. Its position and direction come from its matrix: the light sits at...">Light</a> that casts the shadows on the floor (nullptr = no shadows).  <br /></td></tr>
 <tr class="memitem:ab5d5cbe00e88f65b01da60b323f9cb7e" id="r_ab5d5cbe00e88f65b01da60b323f9cb7e"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ab5d5cbe00e88f65b01da60b323f9cb7e">width</a></td></tr>
@@ -417,22 +415,6 @@ template&lt;typename T&gt; </div>
 </div><div class="memdoc">
 
 <p><a class="el" href="class_eng_1_1_light.html" title="Scene graph node that emits light. Its position and direction come from its matrix: the light sits at...">Light</a> that casts the shadows on the floor (nullptr = no shadows). </p>
-
-</div>
-</div>
-<a id="a34f0006a5fa13c3fa2476cc21f3cfc46" name="a34f0006a5fa13c3fa2476cc21f3cfc46"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a34f0006a5fa13c3fa2476cc21f3cfc46">&#9670;&#160;</a></span>smoothShading</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool Eng::Base::Reserved::smoothShading</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>True for Gouraud shading (GL_SMOOTH), false for flat shading (GL_FLAT). </p>
 
 </div>
 </div>

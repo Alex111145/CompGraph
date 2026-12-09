@@ -50,6 +50,7 @@ public: //
 private: //
 ///////////
 
+   // Projection:
    glm::mat4 projectionMatrix;   ///< Projection matrix (perspective or orthographic)
 };
 

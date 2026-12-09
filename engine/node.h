@@ -55,7 +55,10 @@ public: //
 private: //
 ///////////
 
+   // Matrix:
    glm::mat4 matrix;              ///< Matrix relative to the parent node
+
+   // Hierarchy:
    Node *parent;                  ///< Parent node (nullptr for the root)
    /**
     * Child nodes.

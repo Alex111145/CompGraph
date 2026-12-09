@@ -61,8 +61,11 @@ protected: //
 private: //
 ///////////
 
+   // Get/set:
    unsigned int id;              ///< Unique id
    std::string name;             ///< Name
+
+   // Ids:
    static unsigned int nextId;   ///< Id given to the next object created
 };
 

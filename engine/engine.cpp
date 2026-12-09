@@ -50,7 +50,6 @@ struct Eng::Base::Reserved
    bool initFlag;    ///< True between init() and free()
    bool running;     ///< True until the window is closed
    bool wireframe;   ///< True when polygons are drawn as lines
-   bool smoothShading;   ///< True for Gouraud shading (GL_SMOOTH), false for flat shading (GL_FLAT)
 
    // Shadows:
    const Light *shadowLight;   ///< Light that casts the shadows on the floor (nullptr = no shadows)
@@ -63,13 +62,15 @@ struct Eng::Base::Reserved
    std::vector<std::unique_ptr<Object>> loadedObjects;   ///< Nodes, meshes, lights, materials and textures created by load(), released by free()
 
 
+   // Const/dest:
    /**
     * Constructor.
     */
-   Reserved() : initFlag{ false }, running{ false }, wireframe{ false }, smoothShading{ true }, shadowLight{ nullptr },
+   Reserved() : initFlag{ false }, running{ false }, wireframe{ false }, shadowLight{ nullptr },
       width{ 0 }, height{ 1 }
    {}
 
+   // Loaded scenes:
    /**
     * Keeps an object created by load(), so that free() can release it.
     * @param object new object
@@ -95,6 +96,7 @@ struct Eng::Base::Reserved
 // BODY OF STRUCT Base::Reserved //
 ///////////////////////////////////
 
+// Loading:
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
  * Converts a material of the file into an engine material. If the material of the file has a diffuse (base color)
@@ -293,6 +295,7 @@ Eng::Node *Eng::Base::Reserved::loadNode(const aiScene *fileScene, const aiNode 
 // BODY OF CLASS Base //
 ////////////////////////
 
+// Const/dest:
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
  * Constructor.
@@ -317,6 +320,7 @@ ENG_API Eng::Base::~Base()
 }
 
 
+// Singleton:
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
  * Gets a reference to the (unique) singleton instance.
@@ -329,6 +333,7 @@ Eng::Base ENG_API &Eng::Base::getInstance()
 }
 
 
+// Init/free:
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
  * Init internal components: creates the window and the OpenGL context (with a stencil buffer, used by the shadows),
@@ -412,6 +417,7 @@ bool ENG_API Eng::Base::free()
 }
 
 
+// Callbacks:
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
  * Sets the function called when a key is pressed. Using it is optional: the client decides.
@@ -519,24 +525,7 @@ void ENG_API Eng::Base::setMouseMotionCallback(void (*callback)(int mouseX, int 
 }
 
 
-/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-/**
- * Sets the function called when the mouse wheel turns. Using it is optional.
- * @param callback function receiving the wheel number, the direction (+1 or -1) and the mouse position, in pixels
- * (nullptr = no mouse wheel callback)
- */
-void ENG_API Eng::Base::setMouseWheelCallback(void (*callback)(int wheel, int direction, int mouseX, int mouseY))
-{
-   if (!reserved->initFlag)
-   {
-      std::cout << "ERROR: engine not initialized" << std::endl;
-      return;
-   }
-
-   glutMouseWheelFunc(callback);
-}
-
-
+// Window:
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
  * Sets the color used by clearWindow().
@@ -617,6 +606,7 @@ int ENG_API Eng::Base::getWindowWidth() const
 }
 
 
+// Assets:
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
  * Loads a whole 3D scene from a file (glTF/GLB or any other format read by Assimp) and converts it into engine objects:
@@ -658,6 +648,7 @@ Eng::Node ENG_API *Eng::Base::load(const std::string &fileName)
 }
 
 
+// Rendering:
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
  * Switches between wireframe and solid mode.
@@ -681,33 +672,6 @@ void ENG_API Eng::Base::setWireframe(bool enabled)
 bool ENG_API Eng::Base::isWireframe() const
 {
    return reserved->wireframe;
-}
-
-
-/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-/**
- * Switches between Gouraud shading (the colors computed at the vertices are interpolated across each face) and flat
- * shading (each face has one color).
- * @param enabled true for Gouraud shading (GL_SMOOTH), false for flat shading (GL_FLAT)
- */
-void ENG_API Eng::Base::setSmoothShading(bool enabled)
-{
-   if (!reserved->running)
-      return;
-
-   glShadeModel(enabled ? GL_SMOOTH : GL_FLAT);
-   reserved->smoothShading = enabled;
-}
-
-
-/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-/**
- * Tells whether Gouraud shading is active.
- * @return TF (false = flat shading)
- */
-bool ENG_API Eng::Base::isSmoothShading() const
-{
-   return reserved->smoothShading;
 }
 
 
@@ -782,6 +746,7 @@ void ENG_API Eng::Base::drawText(const std::string &text, int x, int y, const gl
 }
 
 
+// FreeGLUT callbacks:
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
  * Display callback required by FreeGLUT. Empty: the client draws inside its own loop.

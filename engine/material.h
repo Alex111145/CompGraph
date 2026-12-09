@@ -47,6 +47,7 @@ public: //
 private: //
 ///////////
 
+   // Properties:
    glm::vec4 emission;   ///< Emissive color (RGBA)
    glm::vec4 ambient;    ///< Ambient color (RGBA)
    glm::vec4 diffuse;    ///< Diffuse color (RGBA)

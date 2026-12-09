@@ -111,14 +111,15 @@ public: //
    bool init(const std::string &title, int width, int height);
    bool free();
 
-   // Window:
+   // Callbacks:
    void setKeyboardCallback(void (*callback)(unsigned char key, int mouseX, int mouseY));
    void setKeyboardUpCallback(void (*callback)(unsigned char key, int mouseX, int mouseY));
    void setSpecialKeyCallback(void (*callback)(int key, int mouseX, int mouseY));
    void setSpecialKeyUpCallback(void (*callback)(int key, int mouseX, int mouseY));
    void setMouseButtonCallback(void (*callback)(int button, int state, int mouseX, int mouseY));
    void setMouseMotionCallback(void (*callback)(int mouseX, int mouseY));
-   void setMouseWheelCallback(void (*callback)(int wheel, int direction, int mouseX, int mouseY));
+
+   // Window:
    void setBackgroundColor(const glm::vec3 &color);
    bool isRunning();
    void clearWindow();
@@ -132,8 +133,6 @@ public: //
    // Rendering:
    void setWireframe(bool enabled);
    bool isWireframe() const;
-   void setSmoothShading(bool enabled);
-   bool isSmoothShading() const;
    void setShadowLight(const Light *light);
    void render(const Camera &camera, const List &list);
    void drawText(const std::string &text, int x, int y, const glm::vec3 &color);

@@ -46,6 +46,7 @@ public: //
 private: //
 ///////////
 
+   // Instances:
    /**
     * @brief One node to render.
     */

@@ -59,6 +59,7 @@ public: //
 private: //
 ///////////
 
+   // Properties:
    Type type;                         ///< Type of light
    int lightNumber;                   ///< OpenGL light used, from 0 to 7 (-1 = no light left)
    glm::vec4 diffuse;                 ///< Diffuse color (RGBA)
@@ -66,6 +67,8 @@ private: //
    float cutoff;                      ///< Half angle of the cone, in degrees (spot light only)
    glm::vec3 attenuation;             ///< Constant, linear and quadratic attenuation factors (omni and spot lights only)
    bool enabled;                      ///< True when the light is switched on
+
+   // OpenGL lights:
    static int nextLightNumber;        ///< OpenGL light given to the next light created
 };
 

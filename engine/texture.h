@@ -46,6 +46,7 @@ public: //
 private: //
 ///////////
 
+   // Image:
    unsigned int texId;   ///< Name (identifier) of the OpenGL texture object
    bool transparent;     ///< True if the image has an alpha channel with at least one pixel that is not fully opaque
 };

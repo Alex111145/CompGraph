@@ -55,11 +55,16 @@ public: //
 private: //
 ///////////
 
+   // Geometry:
    std::vector<glm::vec3> positions;   ///< Vertex list: position of each vertex
    std::vector<glm::vec3> normals;     ///< Normal of each vertex (same index as in positions)
    std::vector<glm::vec2> texCoords;   ///< Texture coordinates (s, t) of each vertex (same index as in positions)
    std::vector<glm::uvec3> faces;      ///< Face list: each face is a triangle, given by the indices of its 3 vertices
+
+   // Material:
    const Material *material;           ///< Material used, also a Texture (nullptr = OpenGL default material)
+
+   // Bounding box:
    glm::vec3 boxMinimum;               ///< Smallest x, y and z of the vertices (bounding box), in object coordinates
    glm::vec3 boxMaximum;               ///< Largest x, y and z of the vertices (bounding box), in object coordinates
 };
