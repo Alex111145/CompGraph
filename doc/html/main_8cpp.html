@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Gervasini Project: F:/CG_Grafica/progetto/Progetto_CompGraph/client/main.cpp File Reference</title>
+<title>Gervasini Project: client/main.cpp File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -112,55 +112,61 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <code>#include &lt;algorithm&gt;</code><br />
 <code>#include &lt;cctype&gt;</code><br />
 <code>#include &lt;chrono&gt;</code><br />
+<code>#include &lt;filesystem&gt;</code><br />
 <code>#include &lt;iostream&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
 <code>#include &lt;memory&gt;</code><br />
 <code>#include &lt;string&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for main.cpp:</div>
 <div class="dyncontent">
-<div class="center"><img src="main_8cpp__incl.png" border="0" usemap="#a_f_1_2_c_g___grafica_2progetto_2_progetto___comp_graph_2client_2main_8cpp" loading="lazy" alt=""/></div>
-<map name="a_f_1_2_c_g___grafica_2progetto_2_progetto___comp_graph_2client_2main_8cpp" id="a_f_1_2_c_g___grafica_2progetto_2_progetto___comp_graph_2client_2main_8cpp">
-<area shape="rect" title="Client application (that uses the graphics engine)." alt="" coords="469,5,655,64"/>
-<area shape="rect" href="engine_8h.html" title="Graphics engine main include file." alt="" coords="372,112,443,139"/>
-<area shape="poly" title=" " alt="" coords="514,64,444,106,442,102,509,65"/>
-<area shape="rect" title=" " alt="" coords="5,187,74,213"/>
-<area shape="poly" title=" " alt="" coords="466,54,358,81,239,115,152,148,78,182,76,177,150,143,237,109,357,76,471,52"/>
-<area shape="rect" title=" " alt="" coords="98,187,152,213"/>
-<area shape="poly" title=" " alt="" coords="466,60,388,86,304,114,228,148,162,181,160,177,225,143,303,110,387,80,471,59"/>
-<area shape="rect" title=" " alt="" coords="176,187,234,213"/>
-<area shape="poly" title=" " alt="" coords="481,64,362,114,296,148,239,181,237,176,293,143,360,110,476,65"/>
-<area shape="rect" title=" " alt="" coords="466,112,658,139"/>
-<area shape="poly" title=" " alt="" coords="564,62,564,98,560,95,560,66"/>
-<area shape="rect" title=" " alt="" coords="682,112,757,139"/>
-<area shape="poly" title=" " alt="" coords="614,62,686,104,681,104,613,67"/>
-<area shape="rect" title=" " alt="" coords="781,112,842,139"/>
-<area shape="poly" title=" " alt="" coords="643,62,770,108,764,108,643,67"/>
-<area shape="rect" title=" " alt="" coords="865,112,926,139"/>
-<area shape="poly" title=" " alt="" coords="656,57,853,111,848,111,655,62"/>
-<area shape="rect" title=" " alt="" coords="949,112,1020,139"/>
-<area shape="poly" title=" " alt="" coords="656,51,937,111,932,112,656,56"/>
-<area shape="poly" title=" " alt="" coords="369,133,251,156,90,189,88,184,250,151,374,132"/>
-<area shape="poly" title=" " alt="" coords="373,137,167,189,166,184,371,132"/>
-<area shape="poly" title=" " alt="" coords="375,139,249,186,247,181,370,140"/>
-<area shape="rect" title=" " alt="" coords="257,187,350,213"/>
-<area shape="poly" title=" " alt="" coords="392,138,335,180,333,175,387,140"/>
-<area shape="rect" href="object_8h.html" title="Base class of every engine object." alt="" coords="374,187,441,213"/>
-<area shape="poly" title=" " alt="" coords="409,137,410,173,405,169,406,141"/>
-<area shape="rect" href="node_8h.html" title="Scene graph node." alt="" coords="465,187,526,213"/>
-<area shape="poly" title=" " alt="" coords="424,137,471,177,466,176,422,142"/>
-<area shape="rect" href="material_8h.html" title="Material (emission, ambient, diffuse, specular, shininess)." alt="" coords="550,187,628,213"/>
-<area shape="poly" title=" " alt="" coords="440,137,546,180,540,180,439,142"/>
-<area shape="rect" href="texture_8h.html" title="2D texture (material painted with an image)" alt="" coords="653,187,725,213"/>
-<area shape="poly" title=" " alt="" coords="443,133,455,136,640,185,635,186,454,141,443,139"/>
-<area shape="rect" href="mesh_8h.html" title="Mesh made of triangles (vertex list + face list)." alt="" coords="749,187,813,213"/>
-<area shape="poly" title=" " alt="" coords="443,133,455,136,593,159,736,186,731,186,592,165,454,141,443,139"/>
-<area shape="rect" href="light_8h.html" title="Light source (directional, omnidirectional or spot)." alt="" coords="837,187,893,213"/>
-<area shape="poly" title=" " alt="" coords="443,134,455,136,556,152,637,159,718,166,824,186,819,186,718,172,636,164,555,157,454,141,443,139"/>
-<area shape="rect" href="camera_8h.html" title="Camera (perspective or orthographic, chosen by the user)." alt="" coords="916,187,992,213"/>
-<area shape="poly" title=" " alt="" coords="443,134,455,136,578,154,676,161,775,167,904,186,898,186,775,172,676,166,578,159,454,141,443,139"/>
-<area shape="rect" href="list_8h.html" title="List of the nodes to render." alt="" coords="1016,187,1066,213"/>
-<area shape="poly" title=" " alt="" coords="443,134,455,136,536,148,606,154,726,158,847,162,918,170,1003,187,998,187,918,176,847,168,726,163,605,159,535,153,454,141,443,139"/>
+<div class="center"><img src="main_8cpp__incl.png" border="0" usemap="#aclient_2main_8cpp" loading="lazy" alt=""/></div>
+<map name="aclient_2main_8cpp" id="aclient_2main_8cpp">
+<area shape="rect" title="Client application (that uses the graphics engine)." alt="" coords="665,5,774,31"/>
+<area shape="rect" href="engine_8h.html" title="Graphics engine main include file." alt="" coords="372,79,443,105"/>
+<area shape="poly" title=" " alt="" coords="667,31,458,81,457,76,662,32"/>
+<area shape="rect" title=" " alt="" coords="5,153,74,178"/>
+<area shape="poly" title=" " alt="" coords="662,21,579,28,469,38,348,55,228,82,144,113,75,147,72,143,142,108,227,76,347,50,469,32,579,22,667,20"/>
+<area shape="rect" title=" " alt="" coords="98,153,152,178"/>
+<area shape="poly" title=" " alt="" coords="662,22,590,30,498,40,397,57,298,82,222,113,158,147,156,142,219,108,296,76,396,51,497,35,590,24,667,21"/>
+<area shape="rect" title=" " alt="" coords="176,153,234,178"/>
+<area shape="poly" title=" " alt="" coords="662,23,525,42,443,59,362,82,293,112,236,146,234,141,291,108,360,76,441,53,524,37,667,22"/>
+<area shape="rect" title=" " alt="" coords="466,79,658,105"/>
+<area shape="poly" title=" " alt="" coords="695,31,604,75,602,70,690,32"/>
+<area shape="rect" title=" " alt="" coords="682,79,757,105"/>
+<area shape="poly" title=" " alt="" coords="721,29,722,65,717,62,718,33"/>
+<area shape="rect" title=" " alt="" coords="781,79,842,105"/>
+<area shape="poly" title=" " alt="" coords="736,29,787,70,782,69,734,34"/>
+<area shape="rect" title=" " alt="" coords="865,79,926,105"/>
+<area shape="poly" title=" " alt="" coords="750,29,854,73,849,73,749,34"/>
+<area shape="rect" title=" " alt="" coords="950,79,1031,105"/>
+<area shape="poly" title=" " alt="" coords="766,29,937,76,932,76,765,34"/>
+<area shape="rect" title=" " alt="" coords="1054,79,1126,105"/>
+<area shape="poly" title=" " alt="" coords="775,26,1042,78,1037,78,775,31"/>
+<area shape="rect" title=" " alt="" coords="1149,79,1202,105"/>
+<area shape="poly" title=" " alt="" coords="775,22,933,41,1032,56,1137,78,1131,78,1031,61,932,46,775,27"/>
+<area shape="poly" title=" " alt="" coords="369,100,251,123,90,155,88,150,250,118,374,98"/>
+<area shape="poly" title=" " alt="" coords="373,104,167,155,166,150,371,99"/>
+<area shape="poly" title=" " alt="" coords="376,105,249,151,248,146,370,106"/>
+<area shape="rect" title=" " alt="" coords="257,153,350,178"/>
+<area shape="poly" title=" " alt="" coords="392,104,335,146,332,141,387,106"/>
+<area shape="rect" href="object_8h.html" title="Base class of every engine object." alt="" coords="374,153,441,178"/>
+<area shape="poly" title=" " alt="" coords="409,103,410,138,405,135,406,107"/>
+<area shape="rect" href="node_8h.html" title="Scene graph node." alt="" coords="465,153,526,178"/>
+<area shape="poly" title=" " alt="" coords="423,103,472,143,466,142,422,108"/>
+<area shape="rect" href="material_8h.html" title="Material (emission, ambient, diffuse, specular, shininess)." alt="" coords="550,153,628,178"/>
+<area shape="poly" title=" " alt="" coords="439,103,546,147,541,146,438,108"/>
+<area shape="rect" href="texture_8h.html" title="2D texture (material painted with an image)" alt="" coords="653,153,725,178"/>
+<area shape="poly" title=" " alt="" coords="443,100,640,151,635,152,443,105"/>
+<area shape="rect" href="mesh_8h.html" title="Mesh made of triangles (vertex list + face list)." alt="" coords="749,153,813,178"/>
+<area shape="poly" title=" " alt="" coords="443,100,455,102,593,125,736,152,731,152,592,131,454,107,443,105"/>
+<area shape="rect" href="light_8h.html" title="Light source (directional, omnidirectional or spot)." alt="" coords="837,153,893,178"/>
+<area shape="poly" title=" " alt="" coords="443,100,455,102,556,117,637,125,718,133,824,152,818,152,718,138,636,130,555,123,454,107,443,105"/>
+<area shape="rect" href="camera_8h.html" title="Camera (perspective or orthographic, chosen by the user)." alt="" coords="916,153,992,178"/>
+<area shape="poly" title=" " alt="" coords="443,100,455,102,578,119,676,126,775,133,904,152,898,152,775,139,676,132,578,125,454,107,443,105"/>
+<area shape="rect" href="list_8h.html" title="List of the nodes to render." alt="" coords="1016,153,1066,178"/>
+<area shape="poly" title=" " alt="" coords="443,100,455,102,536,113,606,120,726,124,847,129,918,137,1003,153,998,153,918,142,847,134,726,129,606,125,536,119,454,107,443,105"/>
 </map>
 </div>
 </div><table class="memberdecls">
@@ -173,9 +179,13 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
+<tr class="memitem:ae235842a81fddee0e75b1b6263095c0f" id="r_ae235842a81fddee0e75b1b6263095c0f"><td class="memItemLeft">glm::vec3&#160;</td><td class="memItemRight"><a class="el" href="#ae235842a81fddee0e75b1b6263095c0f">sceneCenter</a> (0.0f)</td></tr>
+<tr class="memdesc:ae235842a81fddee0e75b1b6263095c0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Center of the bounding box of the loaded scene, in world coordinates.  <br /></td></tr>
 <tr class="memitem:a06cbbf5721b2883275280cd8fafee7c5" id="r_a06cbbf5721b2883275280cd8fafee7c5"><td class="memItemLeft">glm::mat4&#160;</td><td class="memItemRight"><a class="el" href="#a06cbbf5721b2883275280cd8fafee7c5">freeCameraStartMatrix</a> (1.0f)</td></tr>
 <tr class="memdesc:a06cbbf5721b2883275280cd8fafee7c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starting matrix of the free camera, restored with key R.  <br /></td></tr>
 <tr class="memitem:a1dc7ae14259b540b97b85828c826fd9e" id="r_a1dc7ae14259b540b97b85828c826fd9e"><td class="memItemLeft"><a class="el" href="struct_switchable_light.html">SwitchableLight</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1dc7ae14259b540b97b85828c826fd9e">findSwitchableLight</a> (<a class="el" href="class_eng_1_1_node.html">Eng::Node</a> *scene, const std::string &amp;lightName, const std::vector&lt; std::string &gt; &amp;glowMeshNames)</td></tr>
+<tr class="memitem:ad9907c8b79f39bcae0f7ca63d6e34a91" id="r_ad9907c8b79f39bcae0f7ca63d6e34a91"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad9907c8b79f39bcae0f7ca63d6e34a91">growSceneBox</a> (const <a class="el" href="class_eng_1_1_node.html">Eng::Node</a> *node, glm::vec3 &amp;boxMinimum, glm::vec3 &amp;boxMaximum)</td></tr>
+<tr class="memitem:ada556ef83baf17bd7d0bab4ab2817a1e" id="r_ada556ef83baf17bd7d0bab4ab2817a1e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ada556ef83baf17bd7d0bab4ab2817a1e">placeCameras</a> (const <a class="el" href="class_eng_1_1_node.html">Eng::Node</a> *scene)</td></tr>
 <tr class="memitem:a212d88eaf4f82e918e3c091dfe4c266f" id="r_a212d88eaf4f82e918e3c091dfe4c266f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a212d88eaf4f82e918e3c091dfe4c266f">switchLight</a> (<a class="el" href="struct_switchable_light.html">SwitchableLight</a> &amp;switchable)</td></tr>
 <tr class="memitem:a75aa6ef9c64b9f6c3be880b46d799507" id="r_a75aa6ef9c64b9f6c3be880b46d799507"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a75aa6ef9c64b9f6c3be880b46d799507">zoomCamera</a> (float factor)</td></tr>
 <tr class="memitem:a0ca9011af09843d4bcfb7b68c0530101" id="r_a0ca9011af09843d4bcfb7b68c0530101"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0ca9011af09843d4bcfb7b68c0530101">resetView</a> ()</td></tr>
@@ -191,7 +201,7 @@ Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:abf9891a4c86338f17914f2df40688971" id="r_abf9891a4c86338f17914f2df40688971"><td class="memItemLeft">const std::string&#160;</td><td class="memItemRight"><a class="el" href="#abf9891a4c86338f17914f2df40688971">defaultFileName</a> = &quot;bedroom_furniture_set_-_game_ready.gltf&quot;</td></tr>
-<tr class="memdesc:abf9891a4c86338f17914f2df40688971"><td class="mdescLeft">&#160;</td><td class="mdescRight">3D file loaded when none is given on the command line (glTF with the texture images in separate files, read with FreeImage): model "Bedroom Furniture Set - Game Ready" by General of Thailand (CC BY 4.0), taken from <a href="https://sketchfab.com/">https://sketchfab.com/</a>, with a desk lamp, a glowing sphere in front of the bed and their two lights added  <br /></td></tr>
+<tr class="memdesc:abf9891a4c86338f17914f2df40688971"><td class="mdescLeft">&#160;</td><td class="mdescRight">3D file loaded when none is given on the command line, looked for in the folder of the executable (glTF with the texture images in separate files, read with FreeImage): model "Bedroom Furniture Set - Game Ready" by General of Thailand (CC BY 4.0), taken from <a href="https://sketchfab.com/">https://sketchfab.com/</a>, with a desk lamp, a glowing sphere in front of the bed and their two lights added  <br /></td></tr>
 <tr class="memitem:ab9eec6b841674ed74d0f09981a486ee6" id="r_ab9eec6b841674ed74d0f09981a486ee6"><td class="memItemLeft"><a class="el" href="struct_switchable_light.html">SwitchableLight</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab9eec6b841674ed74d0f09981a486ee6">lampLight</a></td></tr>
 <tr class="memdesc:ab9eec6b841674ed74d0f09981a486ee6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Light inside the desk lamp (LampLight in the file) with its bulb and shade, switched on and off with key 1.  <br /></td></tr>
 <tr class="memitem:a85824f15ae387fe332e867b0b27fe935" id="r_a85824f15ae387fe332e867b0b27fe935"><td class="memItemLeft"><a class="el" href="struct_switchable_light.html">SwitchableLight</a>&#160;</td><td class="memItemRight"><a class="el" href="#a85824f15ae387fe332e867b0b27fe935">ceilingLight</a></td></tr>
@@ -204,6 +214,8 @@ Variables</h2></td></tr>
 <tr class="memdesc:ad5cd62d873cc8869efae64eacf0d60e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cameras selected in turn with key C: the free camera first, then the fixed ones.  <br /></td></tr>
 <tr class="memitem:ad2843eb756ce73772249ad6d8e7b39e1" id="r_ad2843eb756ce73772249ad6d8e7b39e1"><td class="memItemLeft">size_t&#160;</td><td class="memItemRight"><a class="el" href="#ad2843eb756ce73772249ad6d8e7b39e1">currentCamera</a> = 0</td></tr>
 <tr class="memdesc:ad2843eb756ce73772249ad6d8e7b39e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Index in viewCameras of the camera in use.  <br /></td></tr>
+<tr class="memitem:a51d7a91a7350395c24b5d83a3e74dbfa" id="r_a51d7a91a7350395c24b5d83a3e74dbfa"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a51d7a91a7350395c24b5d83a3e74dbfa">sceneRadius</a> = 1.0f</td></tr>
+<tr class="memdesc:a51d7a91a7350395c24b5d83a3e74dbfa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Half the diagonal of the bounding box of the loaded scene: distances and speeds are proportional to it, so any scene size fits the window.  <br /></td></tr>
 <tr class="memitem:a9cc617101f4ca31b4ed63109802383d5" id="r_a9cc617101f4ca31b4ed63109802383d5"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a9cc617101f4ca31b4ed63109802383d5">freeCameraPitch</a> = 0.0f</td></tr>
 <tr class="memdesc:a9cc617101f4ca31b4ed63109802383d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current up/down angle of the free camera, in degrees.  <br /></td></tr>
 <tr class="memitem:a364b05180c05da86169aa230274d086c" id="r_a364b05180c05da86169aa230274d086c"><td class="memItemLeft">const float&#160;</td><td class="memItemRight"><a class="el" href="#a364b05180c05da86169aa230274d086c">maxPitch</a> = 89.0f</td></tr>
@@ -216,10 +228,10 @@ Variables</h2></td></tr>
 <tr class="memdesc:ac2f8c3e4d684eb70ff04d48977f771a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mouse y position at the previous mouse event, in pixels.  <br /></td></tr>
 <tr class="memitem:ae020bfd2e0bf0e7e74a399db2acc8e98" id="r_ae020bfd2e0bf0e7e74a399db2acc8e98"><td class="memItemLeft">const float&#160;</td><td class="memItemRight"><a class="el" href="#ae020bfd2e0bf0e7e74a399db2acc8e98">mouseSensitivity</a> = 0.25f</td></tr>
 <tr class="memdesc:ae020bfd2e0bf0e7e74a399db2acc8e98"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rotation of the free camera for each pixel moved by the mouse, in degrees.  <br /></td></tr>
-<tr class="memitem:a7fa7fc835390ef9d7bcbbcd645abe50b" id="r_a7fa7fc835390ef9d7bcbbcd645abe50b"><td class="memItemLeft">const float&#160;</td><td class="memItemRight"><a class="el" href="#a7fa7fc835390ef9d7bcbbcd645abe50b">cameraSpeed</a> = 2.0f</td></tr>
-<tr class="memdesc:a7fa7fc835390ef9d7bcbbcd645abe50b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Camera speed while a movement key is held down, in units per second.  <br /></td></tr>
-<tr class="memitem:ade8cf48c42e7287d76e924d30dcf6a3d" id="r_ade8cf48c42e7287d76e924d30dcf6a3d"><td class="memItemLeft">const float&#160;</td><td class="memItemRight"><a class="el" href="#ade8cf48c42e7287d76e924d30dcf6a3d">lightSpeed</a> = 1.5f</td></tr>
-<tr class="memdesc:ade8cf48c42e7287d76e924d30dcf6a3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Speed of the dynamic light while a key I, J, K, L, U, O is held down, in units per second.  <br /></td></tr>
+<tr class="memitem:a7fa7fc835390ef9d7bcbbcd645abe50b" id="r_a7fa7fc835390ef9d7bcbbcd645abe50b"><td class="memItemLeft">const float&#160;</td><td class="memItemRight"><a class="el" href="#a7fa7fc835390ef9d7bcbbcd645abe50b">cameraSpeed</a> = 0.6f</td></tr>
+<tr class="memdesc:a7fa7fc835390ef9d7bcbbcd645abe50b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Camera speed while a movement key is held down, in scene radii per second.  <br /></td></tr>
+<tr class="memitem:ade8cf48c42e7287d76e924d30dcf6a3d" id="r_ade8cf48c42e7287d76e924d30dcf6a3d"><td class="memItemLeft">const float&#160;</td><td class="memItemRight"><a class="el" href="#ade8cf48c42e7287d76e924d30dcf6a3d">lightSpeed</a> = 0.45f</td></tr>
+<tr class="memdesc:ade8cf48c42e7287d76e924d30dcf6a3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Speed of the dynamic light while a key I, J, K, L, U, O is held down, in scene radii per second.  <br /></td></tr>
 <tr class="memitem:a3ad84b17449d9c77c3f87b257d0cabe2" id="r_a3ad84b17449d9c77c3f87b257d0cabe2"><td class="memItemLeft">const float&#160;</td><td class="memItemRight"><a class="el" href="#a3ad84b17449d9c77c3f87b257d0cabe2">maxFrameSeconds</a> = 0.1f</td></tr>
 <tr class="memdesc:a3ad84b17449d9c77c3f87b257d0cabe2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Longest frame time used for the movement, so the camera does not jump after the window was blocked.  <br /></td></tr>
 <tr class="memitem:a81907dff98ebe30913be0ca3664b828d" id="r_a81907dff98ebe30913be0ca3664b828d"><td class="memItemLeft">const float&#160;</td><td class="memItemRight"><a class="el" href="#a81907dff98ebe30913be0ca3664b828d">turnSpeed</a> = 45.0f</td></tr>
@@ -288,6 +300,40 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Starting matrix of the free camera, restored with key R. </p>
+
+</div>
+</div>
+<a id="ad9907c8b79f39bcae0f7ca63d6e34a91" name="ad9907c8b79f39bcae0f7ca63d6e34a91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9907c8b79f39bcae0f7ca63d6e34a91">&#9670;&#160;</a></span>growSceneBox()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void growSceneBox </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_eng_1_1_node.html">Eng::Node</a> *</td>          <td class="paramname"><span class="paramname"><em>node</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">glm::vec3 &amp;</td>          <td class="paramname"><span class="paramname"><em>boxMinimum</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">glm::vec3 &amp;</td>          <td class="paramname"><span class="paramname"><em>boxMaximum</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Grows a box, in world coordinates, until it contains the bounding boxes of all the meshes under a node (the node itself included). The 8 corners of the bounding box of each mesh are brought into world coordinates with its world matrix. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">node</td><td>node where the search starts </td></tr>
+    <tr><td class="paramname">boxMinimum</td><td>smallest x, y and z found so far, updated </td></tr>
+    <tr><td class="paramname">boxMaximum</td><td>largest x, y and z found so far, updated </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -377,7 +423,7 @@ Variables</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Application entry point: loads a 3D scene from a file (defaultFileName, or the file given on the command line), puts it in a scene graph with a free camera and three fixed cameras (top, front, left) and renders it through a list until the window is closed. The lights come from the file: the light of the desk lamp and the light of the sphere in front of the bed are looked up by name, with the meshes that glow around them, to switch them on and off. The sphere with its light is the dynamic light (Series 5: omni light moved with the keyboard, with a little sphere at the same place): the user moves it and it casts the shadows of the scene on the floor. If the file has no such light, a default omni light is created instead, so the viewer always has a dynamic light. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Application entry point: loads a 3D scene from a file (defaultFileName from the folder of the executable, or the file given on the command line), puts it in a scene graph with a free camera and three fixed cameras (top, front, left) placed around the scene from its bounding box, and renders it through a list until the window is closed. The lights come from the file: the light of the desk lamp and the light of the sphere in front of the bed are looked up by name, with the meshes that glow around them, to switch them on and off. The sphere with its light is the dynamic light (Series 5: omni light moved with the keyboard, with a little sphere at the same place): the user moves it and it casts the shadows of the scene on the floor. If the file has no such light, a default omni light is created instead, so the viewer always has a dynamic light. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">argc</td><td>number of command-line arguments passed </td></tr>
     <tr><td class="paramname">argv</td><td>array containing up to argc passed arguments </td></tr>
@@ -496,6 +542,29 @@ Variables</h2></td></tr>
 
 </div>
 </div>
+<a id="ada556ef83baf17bd7d0bab4ab2817a1e" name="ada556ef83baf17bd7d0bab4ab2817a1e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada556ef83baf17bd7d0bab4ab2817a1e">&#9670;&#160;</a></span>placeCameras()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void placeCameras </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_eng_1_1_node.html">Eng::Node</a> *</td>          <td class="paramname"><span class="paramname"><em>scene</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Places the cameras around the loaded scene, using the center and the size of its bounding box: the free camera looks at the middle of the floor from above and in front, the fixed cameras look at the center from the top, the front and the left. A scene without meshes gets a box of radius 1 around the origin. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">scene</td><td>root of the loaded scene </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a0ca9011af09843d4bcfb7b68c0530101" name="a0ca9011af09843d4bcfb7b68c0530101"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0ca9011af09843d4bcfb7b68c0530101">&#9670;&#160;</a></span>resetView()</h2>
 
@@ -511,6 +580,25 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Brings the view back to the start: the free camera goes back to its starting position and orientation and all the cameras lose their zoom. </p>
+
+</div>
+</div>
+<a id="ae235842a81fddee0e75b1b6263095c0f" name="ae235842a81fddee0e75b1b6263095c0f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae235842a81fddee0e75b1b6263095c0f">&#9670;&#160;</a></span>sceneCenter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">glm::vec3 sceneCenter </td>
+          <td>(</td>
+          <td class="paramtype">0.</td>          <td class="paramname"><span class="paramname"><em>0f</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Center of the bounding box of the loaded scene, in world coordinates. </p>
 
 </div>
 </div>
@@ -636,12 +724,12 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const float cameraSpeed = 2.0f</td>
+          <td class="memname">const float cameraSpeed = 0.6f</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Camera speed while a movement key is held down, in units per second. </p>
+<p>Camera speed while a movement key is held down, in scene radii per second. </p>
 
 </div>
 </div>
@@ -689,7 +777,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>3D file loaded when none is given on the command line (glTF with the texture images in separate files, read with FreeImage): model "Bedroom Furniture Set - Game Ready" by General of Thailand (CC BY 4.0), taken from <a href="https://sketchfab.com/">https://sketchfab.com/</a>, with a desk lamp, a glowing sphere in front of the bed and their two lights added </p>
+<p>3D file loaded when none is given on the command line, looked for in the folder of the executable (glTF with the texture images in separate files, read with FreeImage): model "Bedroom Furniture Set - Game Ready" by General of Thailand (CC BY 4.0), taken from <a href="https://sketchfab.com/">https://sketchfab.com/</a>, with a desk lamp, a glowing sphere in front of the bed and their two lights added </p>
 
 </div>
 </div>
@@ -828,12 +916,12 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const float lightSpeed = 1.5f</td>
+          <td class="memname">const float lightSpeed = 0.45f</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Speed of the dynamic light while a key I, J, K, L, U, O is held down, in units per second. </p>
+<p>Speed of the dynamic light while a key I, J, K, L, U, O is held down, in scene radii per second. </p>
 
 </div>
 </div>
@@ -917,6 +1005,22 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Material without emission given to the glowing meshes while their light is off. </p>
+
+</div>
+</div>
+<a id="a51d7a91a7350395c24b5d83a3e74dbfa" name="a51d7a91a7350395c24b5d83a3e74dbfa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51d7a91a7350395c24b5d83a3e74dbfa">&#9670;&#160;</a></span>sceneRadius</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float sceneRadius = 1.0f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Half the diagonal of the bounding box of the loaded scene: distances and speeds are proportional to it, so any scene size fits the window. </p>
 
 </div>
 </div>

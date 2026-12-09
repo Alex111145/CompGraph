@@ -46,7 +46,7 @@ Lights and textures
 Directional, point (omni) and spot lights are read from the file, with their colors, intensity and attenuation.
 Any other type of light (e.g. ambient or area) is loaded as an omni light (fallback type), with a warning.
 Textures: RGB and RGBA images through FreeImage, linear filtering when enlarged and trilinear filtering
-(mipmaps) when reduced.
+(mipmaps) when reduced. The transparent pixels of RGBA images are not drawn (alpha test).
 
 Shadows
 -------
@@ -68,9 +68,14 @@ cd client/bin/Release && LD_LIBRARY_PATH=../../../engine/bin/Release ./client
 Ready-made executables
 ----------------------
 executable/windows/client.exe   (all DLLs included, Visual C++ runtime too)
-                                from the command line: cd executable\windows
-                                                       client.exe bedroom_furniture_set_-_game_ready.gltf
-executable/linux/run.sh         (Ubuntu 24.04: sudo apt install libglut3.12 libglu1-mesa libassimp5 libfreeimage3)
+sh executable/linux/run.sh      (Ubuntu 24.04: sudo apt install libglut3.12 libglu1-mesa libassimp5 libfreeimage3)
+
+Both can be started from any folder, e.g. by double-clicking client.exe or from the command line:
+  executable\windows\client.exe                        the scene next to the executable
+  executable\windows\client.exe C:\scenes\room.gltf     any 3D file: absolute path, or relative to the current folder
+  sh executable/linux/run.sh models/bedroom_furniture_set_-_game_ready.gltf
+The textures are looked for in the folder of the 3D file. The cameras, their speed and the default light adapt to the
+size of the loaded scene.
 
 Folders
 -------

@@ -129,7 +129,7 @@ const glm::vec3 ENG_API &Eng::Mesh::getBoxMaximum() const
  * Loads the modelview matrix, applies the material and draws the faces. Starting from the vertex list and the face list,
  * the coordinates of each face are rebuilt inside one glBegin(GL_TRIANGLES) / glEnd() block: for each corner of the face,
  * its normal, its texture coordinates and its position are taken from the vertex list through the index stored in the face.
- * Without a material, texture mapping is disabled.
+ * Without a material, texture mapping and the alpha test are disabled.
  * @param modelViewMatrix matrix that brings the object coordinates into eye coordinates
  */
 void ENG_API Eng::Mesh::render(const glm::mat4 &modelViewMatrix) const
@@ -139,7 +139,10 @@ void ENG_API Eng::Mesh::render(const glm::mat4 &modelViewMatrix) const
    if (material != nullptr)
       material->render(modelViewMatrix);
    else
+   {
       glDisable(GL_TEXTURE_2D);
+      glDisable(GL_ALPHA_TEST);
+   }
 
    glBegin(GL_TRIANGLES);
    for (const glm::uvec3 &face : faces)

@@ -99,7 +99,9 @@ struct Eng::Base::Reserved
 /**
  * Converts a material of the file into an engine material. If the material of the file has a diffuse (base color)
  * texture, a Texture is created instead, and its image is loaded once here from the image file named in the material
- * (path relative to the folder of the 3D file). Diffuse, specular and emission colors and shininess are copied when the
+ * (path relative to the folder of the 3D file). If that file does not exist (e.g. the 3D file stores the absolute path of
+ * the computer where it was exported), only the file name is kept and the image is looked for in the folder of the 3D
+ * file. Diffuse, specular and emission colors and shininess are copied when the
  * file has them (otherwise the default values of Material stay).
  * Ambient: the color of the file if there is one, otherwise 0.2 times the diffuse color (glTF has no ambient color).
  * @param fileMaterial material read by Assimp
@@ -114,7 +116,11 @@ Eng::Material *Eng::Base::Reserved::loadMaterial(const aiMaterial *fileMaterial,
    if (fileMaterial->GetTexture(aiTextureType_DIFFUSE, 0, &textureFileName) == AI_SUCCESS)
    {
       Texture *texture = keep(std::make_unique<Texture>(name));
-      texture->load((folder / textureFileName.C_Str()).string());
+      std::string textureName = textureFileName.C_Str();
+      std::filesystem::path texturePath = folder / textureName;
+      if (!std::filesystem::exists(texturePath))
+         texturePath = folder / textureName.substr(textureName.find_last_of("/\\") + 1);
+      texture->load(texturePath.string());
       material = texture;
    }
    else
@@ -152,7 +158,8 @@ Eng::Material *Eng::Base::Reserved::loadMaterial(const aiMaterial *fileMaterial,
  * multiplied by the intensity: they are divided by their brightest component (scale, at least 1), so that they stay
  * between 0 and 1. For omni and spot lights the attenuation factors of the file (constant, linear, quadratic; no
  * attenuation if they are all 0) are divided by the same scale: color / (attenuation) does not change, so the intensity
- * of the file is kept.
+ * of the file is kept. The cutoff of a spot light is the outer cone of the file; if it is wider than 90 degrees (the
+ * largest cutoff of OpenGL, e.g. Collada spots with a soft edge), the inner cone is used instead.
  * No ambient color is set: glTF lights have no ambient term, so the OpenGL default (black) stays and the scene ambient
  * is the global one of OpenGL.
  * @param fileLight light read by Assimp
@@ -182,7 +189,12 @@ Eng::Light *Eng::Base::Reserved::loadLight(const aiLight *fileLight)
    light->setSpecular(glm::vec4(specular / scale, 1.0f));
 
    if (type == Light::Type::SPOT)
-      light->setCutoff(glm::degrees(fileLight->mAngleOuterCone));
+   {
+      float cutoff = glm::degrees(fileLight->mAngleOuterCone);
+      if (cutoff > 90.0f)
+         cutoff = std::min(glm::degrees(fileLight->mAngleInnerCone), 90.0f);
+      light->setCutoff(cutoff);
+   }
 
    glm::vec3 attenuation(fileLight->mAttenuationConstant, fileLight->mAttenuationLinear, fileLight->mAttenuationQuadratic);
    if (attenuation.x + attenuation.y + attenuation.z <= 0.0f)
@@ -375,8 +387,9 @@ bool ENG_API Eng::Base::init(const std::string &title, int width, int height)
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
- * Free internal components: deletes the objects created by load() (the textures release their images while the OpenGL
- * context still exists), releases FreeImage, then closes the window and releases FreeGLUT.
+ * Free internal components: deletes the objects created by load(), releases FreeImage, then closes the window and releases
+ * FreeGLUT. If the window is still open, the textures release their images from the graphics card; if the user already
+ * closed it, the OpenGL context is gone together with all its textures, and deleting them again does nothing.
  * @return TF
  */
 bool ENG_API Eng::Base::free()
@@ -741,7 +754,7 @@ void ENG_API Eng::Base::render(const Camera &camera, const List &list)
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
  * Draws a 2D text over the rendered scene (e.g. a legend of the keys), with the text function of FreeGLUT.
- * Call it after render() and before swapBuffers(). Lighting, depth test and texture mapping are off while drawing the text.
+ * Call it after render() and before swapBuffers(). Lighting, depth test, texture mapping and alpha test are off while drawing the text.
  * @param text text to draw (a newline character starts a new line)
  * @param x distance from the left border of the window, in pixels
  * @param y distance from the top border of the window to the first line, in pixels
@@ -760,6 +773,7 @@ void ENG_API Eng::Base::drawText(const std::string &text, int x, int y, const gl
    glDisable(GL_LIGHTING);
    glDisable(GL_DEPTH_TEST);
    glDisable(GL_TEXTURE_2D);
+   glDisable(GL_ALPHA_TEST);
    glColor3f(color.r, color.g, color.b);
    glRasterPos2i(x, reserved->height - y);
    glutBitmapString(GLUT_BITMAP_8_BY_13, reinterpret_cast<const unsigned char *>(text.c_str()));

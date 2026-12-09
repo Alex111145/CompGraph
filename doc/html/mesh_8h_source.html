@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Gervasini Project: mesh.h Source File</title>
+<title>Gervasini Project: engine/mesh.h Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -72,8 +72,6 @@ document.addEventListener('DOMContentLoaded', codefold.init);
     </li>
   </ul>
 </div><!-- main-nav -->
-</div><!-- top -->
-<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow">
 </div>
@@ -92,6 +90,12 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 </div>
 </div>
 
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a href="dir_996f45160da62e1a3d7f6046fad68f51.html">engine</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
 <div class="header">
   <div class="headertitle"><div class="title">mesh.h</div></div>
 </div><!--header-->
@@ -150,7 +154,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="ttc" id="aclass_eng_1_1_material_html"><div class="ttname"><a href="class_eng_1_1_material.html">Eng::Material</a></div><div class="ttdoc">Material properties of the lighting model, passed to OpenGL when a mesh is drawn.</div><div class="ttdef"><b>Definition</b> material.h:27</div></div>
 <div class="ttc" id="aclass_eng_1_1_mesh_html_a022fd4a3e10b2651b8848c8be518f131"><div class="ttname"><a href="class_eng_1_1_mesh.html#a022fd4a3e10b2651b8848c8be518f131">Eng::Mesh::Mesh</a></div><div class="ttdeci">Mesh(const std::string &amp;name)</div><div class="ttdef"><b>Definition</b> mesh.cpp:38</div></div>
 <div class="ttc" id="aclass_eng_1_1_mesh_html_a0b090ee9fffb92b6d4acb91795614a8d"><div class="ttname"><a href="class_eng_1_1_mesh.html#a0b090ee9fffb92b6d4acb91795614a8d">Eng::Mesh::boxMinimum</a></div><div class="ttdeci">glm::vec3 boxMinimum</div><div class="ttdoc">Smallest x, y and z of the vertices (bounding box), in object coordinates.</div><div class="ttdef"><b>Definition</b> mesh.h:63</div></div>
-<div class="ttc" id="aclass_eng_1_1_mesh_html_a18f4f0a2c15fe7fb9137f6737d1d845e"><div class="ttname"><a href="class_eng_1_1_mesh.html#a18f4f0a2c15fe7fb9137f6737d1d845e">Eng::Mesh::renderGeometry</a></div><div class="ttdeci">void renderGeometry(const glm::mat4 &amp;modelViewMatrix) const</div><div class="ttdef"><b>Definition</b> mesh.cpp:162</div></div>
+<div class="ttc" id="aclass_eng_1_1_mesh_html_a18f4f0a2c15fe7fb9137f6737d1d845e"><div class="ttname"><a href="class_eng_1_1_mesh.html#a18f4f0a2c15fe7fb9137f6737d1d845e">Eng::Mesh::renderGeometry</a></div><div class="ttdeci">void renderGeometry(const glm::mat4 &amp;modelViewMatrix) const</div><div class="ttdef"><b>Definition</b> mesh.cpp:165</div></div>
 <div class="ttc" id="aclass_eng_1_1_mesh_html_a29feed0187b0145e83e2c4740055524e"><div class="ttname"><a href="class_eng_1_1_mesh.html#a29feed0187b0145e83e2c4740055524e">Eng::Mesh::render</a></div><div class="ttdeci">void render(const glm::mat4 &amp;modelViewMatrix) const override</div><div class="ttdef"><b>Definition</b> mesh.cpp:135</div></div>
 <div class="ttc" id="aclass_eng_1_1_mesh_html_a36060c063382f9b3684ea18353a13db7"><div class="ttname"><a href="class_eng_1_1_mesh.html#a36060c063382f9b3684ea18353a13db7">Eng::Mesh::normals</a></div><div class="ttdeci">std::vector&lt; glm::vec3 &gt; normals</div><div class="ttdoc">Normal of each vertex (same index as in positions).</div><div class="ttdef"><b>Definition</b> mesh.h:59</div></div>
 <div class="ttc" id="aclass_eng_1_1_mesh_html_a410ff497a6e38618d7f0910cbd488f24"><div class="ttname"><a href="class_eng_1_1_mesh.html#a410ff497a6e38618d7f0910cbd488f24">Eng::Mesh::getBoxMaximum</a></div><div class="ttdeci">const glm::vec3 &amp; getBoxMaximum() const</div><div class="ttdef"><b>Definition</b> mesh.cpp:121</div></div>
@@ -165,7 +169,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="ttc" id="aclass_eng_1_1_mesh_html_ae21887899364ad0d1782ef5af1a1fb08"><div class="ttname"><a href="class_eng_1_1_mesh.html#ae21887899364ad0d1782ef5af1a1fb08">Eng::Mesh::addVertex</a></div><div class="ttdeci">void addVertex(const glm::vec3 &amp;position, const glm::vec3 &amp;normal, const glm::vec2 &amp;texCoord)</div><div class="ttdef"><b>Definition</b> mesh.cpp:51</div></div>
 <div class="ttc" id="aclass_eng_1_1_mesh_html_ae42f04c73d2ba124a99774e7b1b95a58"><div class="ttname"><a href="class_eng_1_1_mesh.html#ae42f04c73d2ba124a99774e7b1b95a58">Eng::Mesh::addFace</a></div><div class="ttdeci">bool addFace(unsigned int vertex0, unsigned int vertex1, unsigned int vertex2)</div><div class="ttdef"><b>Definition</b> mesh.cpp:70</div></div>
 <div class="ttc" id="aclass_eng_1_1_node_html_ab0109a135a403f9e7ff7abba75657188"><div class="ttname"><a href="class_eng_1_1_node.html#ab0109a135a403f9e7ff7abba75657188">Eng::Node::Node</a></div><div class="ttdeci">Node(const std::string &amp;name)</div><div class="ttdef"><b>Definition</b> node.cpp:37</div></div>
-<div class="ttc" id="aclass_eng_1_1_object_html_a8a16efa83bc60805bb7e0cda25becc28"><div class="ttname"><a href="class_eng_1_1_object.html#a8a16efa83bc60805bb7e0cda25becc28">Eng::Object::name</a></div><div class="ttdeci">std::string name</div><div class="ttdoc">Name.</div><div class="ttdef"><b>Definition</b> object.h:62</div></div>
+<div class="ttc" id="aclass_eng_1_1_object_html_a8a16efa83bc60805bb7e0cda25becc28"><div class="ttname"><a href="class_eng_1_1_object.html#a8a16efa83bc60805bb7e0cda25becc28">Eng::Object::name</a></div><div class="ttdeci">std::string name</div><div class="ttdoc">Name.</div><div class="ttdef"><b>Definition</b> object.h:65</div></div>
 <div class="ttc" id="aengine_8h_html_a2ef14742296b6d1fdaf5e70dfdd60996"><div class="ttname"><a href="engine_8h.html#a2ef14742296b6d1fdaf5e70dfdd60996">ENG_API</a></div><div class="ttdeci">#define ENG_API</div><div class="ttdef"><b>Definition</b> engine.h:49</div></div>
 <div class="ttc" id="anamespace_eng_html"><div class="ttname"><a href="namespace_eng.html">Eng</a></div><div class="ttdef"><b>Definition</b> camera.h:15</div></div>
 </div><!-- fragment --></div><!-- contents -->

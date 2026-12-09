@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Gervasini Project: texture.h Source File</title>
+<title>Gervasini Project: engine/texture.h Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
@@ -72,8 +72,6 @@ document.addEventListener('DOMContentLoaded', codefold.init);
     </li>
   </ul>
 </div><!-- main-nav -->
-</div><!-- top -->
-<div id="doc-content">
 <!-- window showing the filter options -->
 <div id="MSearchSelectWindow">
 </div>
@@ -92,6 +90,12 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 </div>
 </div>
 
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a href="dir_996f45160da62e1a3d7f6046fad68f51.html">engine</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
 <div class="header">
   <div class="headertitle"><div class="title">texture.h</div></div>
 </div><!--header-->
@@ -128,14 +132,16 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="keyword">private</span>: <span class="comment">//</span></div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="class_eng_1_1_texture.html#ab54c8b79bf21e637355514507d020913">   49</a></span>   <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> <a class="code hl_variable" href="class_eng_1_1_texture.html#ab54c8b79bf21e637355514507d020913">texId</a>;   </div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>};</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="class_eng_1_1_texture.html#a80f9e41184de7401d47ae7ab261663ed">   50</a></span>   <span class="keywordtype">bool</span> <a class="code hl_variable" href="class_eng_1_1_texture.html#a80f9e41184de7401d47ae7ab261663ed">transparent</a>;     </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>};</div>
 </div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>}; <span class="comment">// end of namespace Eng::</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>}; <span class="comment">// end of namespace Eng::</span></div>
 <div class="ttc" id="aclass_eng_1_1_material_html_ab6958016e95689abe34240cc62aa27c2"><div class="ttname"><a href="class_eng_1_1_material.html#ab6958016e95689abe34240cc62aa27c2">Eng::Material::Material</a></div><div class="ttdeci">Material(const std::string &amp;name)</div><div class="ttdef"><b>Definition</b> material.cpp:34</div></div>
-<div class="ttc" id="aclass_eng_1_1_object_html_a8a16efa83bc60805bb7e0cda25becc28"><div class="ttname"><a href="class_eng_1_1_object.html#a8a16efa83bc60805bb7e0cda25becc28">Eng::Object::name</a></div><div class="ttdeci">std::string name</div><div class="ttdoc">Name.</div><div class="ttdef"><b>Definition</b> object.h:62</div></div>
-<div class="ttc" id="aclass_eng_1_1_texture_html_a0f3188c0e009a3dce3784fad1af1faca"><div class="ttname"><a href="class_eng_1_1_texture.html#a0f3188c0e009a3dce3784fad1af1faca">Eng::Texture::load</a></div><div class="ttdeci">bool load(const std::string &amp;fileName)</div><div class="ttdef"><b>Definition</b> texture.cpp:72</div></div>
-<div class="ttc" id="aclass_eng_1_1_texture_html_a4638bb580c1d070c28a59457398eed82"><div class="ttname"><a href="class_eng_1_1_texture.html#a4638bb580c1d070c28a59457398eed82">Eng::Texture::render</a></div><div class="ttdeci">void render(const glm::mat4 &amp;modelViewMatrix) const override</div><div class="ttdef"><b>Definition</b> texture.cpp:125</div></div>
+<div class="ttc" id="aclass_eng_1_1_object_html_a8a16efa83bc60805bb7e0cda25becc28"><div class="ttname"><a href="class_eng_1_1_object.html#a8a16efa83bc60805bb7e0cda25becc28">Eng::Object::name</a></div><div class="ttdeci">std::string name</div><div class="ttdoc">Name.</div><div class="ttdef"><b>Definition</b> object.h:65</div></div>
+<div class="ttc" id="aclass_eng_1_1_texture_html_a0f3188c0e009a3dce3784fad1af1faca"><div class="ttname"><a href="class_eng_1_1_texture.html#a0f3188c0e009a3dce3784fad1af1faca">Eng::Texture::load</a></div><div class="ttdeci">bool load(const std::string &amp;fileName)</div><div class="ttdef"><b>Definition</b> texture.cpp:73</div></div>
+<div class="ttc" id="aclass_eng_1_1_texture_html_a4638bb580c1d070c28a59457398eed82"><div class="ttname"><a href="class_eng_1_1_texture.html#a4638bb580c1d070c28a59457398eed82">Eng::Texture::render</a></div><div class="ttdeci">void render(const glm::mat4 &amp;modelViewMatrix) const override</div><div class="ttdef"><b>Definition</b> texture.cpp:136</div></div>
+<div class="ttc" id="aclass_eng_1_1_texture_html_a80f9e41184de7401d47ae7ab261663ed"><div class="ttname"><a href="class_eng_1_1_texture.html#a80f9e41184de7401d47ae7ab261663ed">Eng::Texture::transparent</a></div><div class="ttdeci">bool transparent</div><div class="ttdoc">True if the image has an alpha channel with at least one pixel that is not fully opaque.</div><div class="ttdef"><b>Definition</b> texture.h:50</div></div>
 <div class="ttc" id="aclass_eng_1_1_texture_html_ab54c8b79bf21e637355514507d020913"><div class="ttname"><a href="class_eng_1_1_texture.html#ab54c8b79bf21e637355514507d020913">Eng::Texture::texId</a></div><div class="ttdeci">unsigned int texId</div><div class="ttdoc">Name (identifier) of the OpenGL texture object.</div><div class="ttdef"><b>Definition</b> texture.h:49</div></div>
 <div class="ttc" id="aclass_eng_1_1_texture_html_abb3d713c11d6378254e4f0731c69cb32"><div class="ttname"><a href="class_eng_1_1_texture.html#abb3d713c11d6378254e4f0731c69cb32">Eng::Texture::Texture</a></div><div class="ttdeci">Texture(const std::string &amp;name)</div><div class="ttdef"><b>Definition</b> texture.cpp:39</div></div>
 <div class="ttc" id="aengine_8h_html_a2ef14742296b6d1fdaf5e70dfdd60996"><div class="ttname"><a href="engine_8h.html#a2ef14742296b6d1fdaf5e70dfdd60996">ENG_API</a></div><div class="ttdeci">#define ENG_API</div><div class="ttdef"><b>Definition</b> engine.h:49</div></div>

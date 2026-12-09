@@ -21,7 +21,9 @@
    #include <algorithm>
    #include <cctype>
    #include <chrono>
+   #include <filesystem>
    #include <iostream>
+   #include <limits>
    #include <memory>
    #include <string>
    #include <vector>
@@ -60,13 +62,15 @@
 // GLOBALS //
 /////////////
 
-   const std::string defaultFileName = "bedroom_furniture_set_-_game_ready.gltf";   ///< 3D file loaded when none is given on the command line (glTF with the texture images in separate files, read with FreeImage): model "Bedroom Furniture Set - Game Ready" by General of Thailand (CC BY 4.0), taken from https://sketchfab.com/, with a desk lamp, a glowing sphere in front of the bed and their two lights added
+   const std::string defaultFileName = "bedroom_furniture_set_-_game_ready.gltf";   ///< 3D file loaded when none is given on the command line, looked for in the folder of the executable (glTF with the texture images in separate files, read with FreeImage): model "Bedroom Furniture Set - Game Ready" by General of Thailand (CC BY 4.0), taken from https://sketchfab.com/, with a desk lamp, a glowing sphere in front of the bed and their two lights added
    SwitchableLight lampLight;   ///< Light inside the desk lamp (LampLight in the file) with its bulb and shade, switched on and off with key 1
    SwitchableLight ceilingLight;   ///< Light inside the sphere in front of the bed (CeilingLight in the file) with the sphere, switched on and off with key 2
    Eng::Material offMaterial("switched off");   ///< Material without emission given to the glowing meshes while their light is off
    Eng::Node *dynamicLightNode = nullptr;   ///< Node moved by the user to move the dynamic light: the sphere with its light, or the default light
    std::vector<ViewCamera> viewCameras;   ///< Cameras selected in turn with key C: the free camera first, then the fixed ones
    size_t currentCamera = 0;   ///< Index in viewCameras of the camera in use
+   glm::vec3 sceneCenter(0.0f);   ///< Center of the bounding box of the loaded scene, in world coordinates
+   float sceneRadius = 1.0f;   ///< Half the diagonal of the bounding box of the loaded scene: distances and speeds are proportional to it, so any scene size fits the window
    glm::mat4 freeCameraStartMatrix(1.0f);   ///< Starting matrix of the free camera, restored with key R
    float freeCameraPitch = 0.0f;   ///< Current up/down angle of the free camera, in degrees
    const float maxPitch = 89.0f;   ///< Largest up/down angle of the free camera, in degrees (it never turns upside down)
@@ -74,8 +78,8 @@
    int lastMouseX = 0;   ///< Mouse x position at the previous mouse event, in pixels
    int lastMouseY = 0;   ///< Mouse y position at the previous mouse event, in pixels
    const float mouseSensitivity = 0.25f;   ///< Rotation of the free camera for each pixel moved by the mouse, in degrees
-   const float cameraSpeed = 2.0f;   ///< Camera speed while a movement key is held down, in units per second
-   const float lightSpeed = 1.5f;   ///< Speed of the dynamic light while a key I, J, K, L, U, O is held down, in units per second
+   const float cameraSpeed = 0.6f;   ///< Camera speed while a movement key is held down, in scene radii per second
+   const float lightSpeed = 0.45f;   ///< Speed of the dynamic light while a key I, J, K, L, U, O is held down, in scene radii per second
    const float maxFrameSeconds = 0.1f;   ///< Longest frame time used for the movement, so the camera does not jump after the window was blocked
    const float turnSpeed = 45.0f;   ///< Camera turning speed while an arrow key is held down, in degrees per second
    const float zoomStep = 1.25f;   ///< Zoom factor of one step (key 8 or 9 or mouse wheel)
@@ -110,6 +114,62 @@ SwitchableLight findSwitchableLight(Eng::Node *scene, const std::string &lightNa
       }
    }
    return switchable;
+}
+
+
+/**
+ * Grows a box, in world coordinates, until it contains the bounding boxes of all the meshes under a node (the node itself
+ * included). The 8 corners of the bounding box of each mesh are brought into world coordinates with its world matrix.
+ * @param node node where the search starts
+ * @param boxMinimum smallest x, y and z found so far, updated
+ * @param boxMaximum largest x, y and z found so far, updated
+ */
+void growSceneBox(const Eng::Node *node, glm::vec3 &boxMinimum, glm::vec3 &boxMaximum)
+{
+   const Eng::Mesh *mesh = dynamic_cast<const Eng::Mesh *>(node);
+   if (mesh != nullptr && mesh->getBoxMinimum().x <= mesh->getBoxMaximum().x)
+   {
+      glm::mat4 worldMatrix = mesh->getWorldMatrix();
+      for (int corner = 0; corner < 8; corner++)
+      {
+         glm::vec3 point((corner & 1) ? mesh->getBoxMaximum().x : mesh->getBoxMinimum().x,
+                         (corner & 2) ? mesh->getBoxMaximum().y : mesh->getBoxMinimum().y,
+                         (corner & 4) ? mesh->getBoxMaximum().z : mesh->getBoxMinimum().z);
+         glm::vec3 worldPoint = glm::vec3(worldMatrix * glm::vec4(point, 1.0f));
+         boxMinimum = glm::min(boxMinimum, worldPoint);
+         boxMaximum = glm::max(boxMaximum, worldPoint);
+      }
+   }
+   for (unsigned int i = 0; i < node->getNumberOfChildren(); i++)
+      growSceneBox(node->getChild(i), boxMinimum, boxMaximum);
+}
+
+
+/**
+ * Places the cameras around the loaded scene, using the center and the size of its bounding box: the free camera looks at
+ * the middle of the floor from above and in front, the fixed cameras look at the center from the top, the front and the
+ * left. A scene without meshes gets a box of radius 1 around the origin.
+ * @param scene root of the loaded scene
+ */
+void placeCameras(const Eng::Node *scene)
+{
+   glm::vec3 boxMinimum(std::numeric_limits<float>::max());
+   glm::vec3 boxMaximum(-std::numeric_limits<float>::max());
+   growSceneBox(scene, boxMinimum, boxMaximum);
+   if (boxMinimum.x > boxMaximum.x)
+   {
+      boxMinimum = glm::vec3(-1.0f);
+      boxMaximum = glm::vec3(1.0f);
+   }
+   sceneCenter = (boxMinimum + boxMaximum) * 0.5f;
+   sceneRadius = std::max(glm::length(boxMaximum - boxMinimum) * 0.5f, 0.001f);
+
+   glm::vec3 floorCenter(sceneCenter.x, boxMinimum.y, sceneCenter.z);
+   freeCameraStartMatrix = glm::inverse(glm::lookAt(floorCenter + glm::vec3(-1.0f, 1.12f, 1.71f) * sceneRadius, floorCenter, glm::vec3(0.0f, 1.0f, 0.0f)));
+   viewCameras[0].camera->setMatrix(freeCameraStartMatrix);
+   viewCameras[1].camera->setMatrix(glm::inverse(glm::lookAt(sceneCenter + glm::vec3(0.0f, 3.0f * sceneRadius, 0.0f), sceneCenter, glm::vec3(0.0f, 0.0f, -1.0f))));
+   viewCameras[2].camera->setMatrix(glm::inverse(glm::lookAt(sceneCenter + glm::vec3(0.0f, 0.0f, 3.0f * sceneRadius), sceneCenter, glm::vec3(0.0f, 1.0f, 0.0f))));
+   viewCameras[3].camera->setMatrix(glm::inverse(glm::lookAt(sceneCenter + glm::vec3(-3.0f * sceneRadius, 0.0f, 0.0f), sceneCenter, glm::vec3(0.0f, 1.0f, 0.0f))));
 }
 
 
@@ -290,9 +350,9 @@ void mouseWheelCallback(int wheel, int direction, int mouseX, int mouseY)
 //////////
 
 /**
- * Application entry point: loads a 3D scene from a file (defaultFileName, or the file given on the command line), puts it
- * in a scene graph with a free camera and three fixed cameras (top, front, left) and renders it through a list until the
- * window is closed. The lights come from the file: the light of the desk lamp and the light of the sphere in front of the
+ * Application entry point: loads a 3D scene from a file (defaultFileName from the folder of the executable, or the file
+ * given on the command line), puts it in a scene graph with a free camera and three fixed cameras (top, front, left) placed
+ * around the scene from its bounding box, and renders it through a list until the window is closed. The lights come from the file: the light of the desk lamp and the light of the sphere in front of the
  * bed are looked up by name, with the meshes that glow around them, to switch them on and off. The sphere with its light is
  * the dynamic light (Series 5: omni light moved with the keyboard, with a little sphere at the same place): the user moves
  * it and it casts the shadows of the scene on the floor. If the file has no such light, a default omni light is created
@@ -307,7 +367,7 @@ int main(int argc, char *argv[])
    std::cout << legend << std::endl;
    std::cout << std::endl;
 
-   std::string fileName = argc > 1 ? argv[1] : defaultFileName;
+   std::string fileName = argc > 1 ? argv[1] : (std::filesystem::path(argv[0]).parent_path() / defaultFileName).string();
 
    Eng::Base &eng = Eng::Base::getInstance();
    if (!eng.init("3D scene loaded from file", 1280, 900))
@@ -326,11 +386,6 @@ int main(int argc, char *argv[])
    Eng::Camera topCamera("top camera");
    Eng::Camera frontCamera("front camera");
    Eng::Camera leftCamera("left camera");
-   freeCameraStartMatrix = glm::inverse(glm::lookAt(glm::vec3(-3.0f, 3.6f, 5.5f), glm::vec3(0.2f, 0.0f, 0.0f), glm::vec3(0.0f, 1.0f, 0.0f)));
-   freeCamera.setMatrix(freeCameraStartMatrix);
-   topCamera.setMatrix(glm::inverse(glm::lookAt(glm::vec3(0.0f, 20.0f, 0.0f), glm::vec3(0.0f), glm::vec3(0.0f, 0.0f, -1.0f))));
-   frontCamera.setMatrix(glm::inverse(glm::lookAt(glm::vec3(0.0f, 1.0f, 20.0f), glm::vec3(0.0f, 1.0f, 0.0f), glm::vec3(0.0f, 1.0f, 0.0f))));
-   leftCamera.setMatrix(glm::inverse(glm::lookAt(glm::vec3(-20.0f, 1.0f, 0.0f), glm::vec3(0.0f, 1.0f, 0.0f), glm::vec3(0.0f, 1.0f, 0.0f))));
    root.addChild(&freeCamera);
    root.addChild(&topCamera);
    root.addChild(&frontCamera);
@@ -344,6 +399,7 @@ int main(int argc, char *argv[])
       return 1;
    }
    root.addChild(scene);
+   placeCameras(scene);
    lampLight = findSwitchableLight(scene, "LampLight", { "LampBulb", "LampShade" });
    ceilingLight = findSwitchableLight(scene, "CeilingLight", { "CeilingSphere" });
 
@@ -354,7 +410,7 @@ int main(int argc, char *argv[])
    else
    {
       defaultLight = std::make_unique<Eng::Light>("default light", Eng::Light::Type::OMNI);
-      defaultLight->setMatrix(glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 2.0f, 2.0f)));
+      defaultLight->setMatrix(glm::translate(glm::mat4(1.0f), sceneCenter + glm::vec3(0.0f, 1.0f, 0.5f) * sceneRadius));
       root.addChild(defaultLight.get());
       dynamicLight = defaultLight.get();
       dynamicLightNode = dynamicLight;
@@ -386,7 +442,7 @@ int main(int argc, char *argv[])
       {
          glm::vec3 direction = glm::vec3(float(heldKeys['d']) - float(heldKeys['a']), float(heldKeys['e']) - float(heldKeys['q']), float(heldKeys['s']) - float(heldKeys['w']));
          if (glm::length(direction) > 0.0f)
-            view.camera->move(glm::normalize(direction) * cameraSpeed * elapsedSeconds);
+            view.camera->move(glm::normalize(direction) * cameraSpeed * sceneRadius * elapsedSeconds);
          float turning = float(heldSpecialKeys[Eng::Base::KEY_LEFT]) - float(heldSpecialKeys[Eng::Base::KEY_RIGHT]);
          if (turning != 0.0f)
             view.camera->turn(turning * turnSpeed * elapsedSeconds);
@@ -394,14 +450,14 @@ int main(int argc, char *argv[])
 
       glm::vec3 lightDirection = glm::vec3(float(heldKeys['l']) - float(heldKeys['j']), float(heldKeys['u']) - float(heldKeys['o']), float(heldKeys['k']) - float(heldKeys['i']));
       if (glm::length(lightDirection) > 0.0f)
-         dynamicLightNode->setMatrix(glm::translate(glm::mat4(1.0f), glm::normalize(lightDirection) * lightSpeed * elapsedSeconds) * dynamicLightNode->getMatrix());
+         dynamicLightNode->setMatrix(glm::translate(glm::mat4(1.0f), glm::normalize(lightDirection) * lightSpeed * sceneRadius * elapsedSeconds) * dynamicLightNode->getMatrix());
 
       float aspectRatio = eng.getAspectRatio();
-      float halfHeight = 2.6f / view.zoom;
+      float halfHeight = 0.81f * sceneRadius / view.zoom;
       if (view.free)
-         view.camera->setProjectionMatrix(glm::perspective(glm::radians(45.0f / view.zoom), aspectRatio, 0.1f, 100.0f));
+         view.camera->setProjectionMatrix(glm::perspective(glm::radians(45.0f / view.zoom), aspectRatio, 0.03f * sceneRadius, 30.0f * sceneRadius));
       else
-         view.camera->setProjectionMatrix(glm::ortho(-halfHeight * aspectRatio, halfHeight * aspectRatio, -halfHeight, halfHeight, 0.1f, 100.0f));
+         view.camera->setProjectionMatrix(glm::ortho(-halfHeight * aspectRatio, halfHeight * aspectRatio, -halfHeight, halfHeight, 0.03f * sceneRadius, 30.0f * sceneRadius));
 
       list.clear();
       list.pass(&root);

@@ -94,8 +94,8 @@ void ENG_API Eng::Material::setShininess(float shininess)
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
- * Passes the material properties to OpenGL and disables texture mapping (a material without a texture paints its faces
- * only with its colors).
+ * Passes the material properties to OpenGL and disables texture mapping and the alpha test (a material without a texture
+ * paints its faces only with its colors).
  * @param modelViewMatrix not used: a material has no position
  */
 void ENG_API Eng::Material::render(const glm::mat4 &modelViewMatrix) const
@@ -107,4 +107,5 @@ void ENG_API Eng::Material::render(const glm::mat4 &modelViewMatrix) const
    glMaterialf(GL_FRONT_AND_BACK, GL_SHININESS, shininess);
 
    glDisable(GL_TEXTURE_2D);
+   glDisable(GL_ALPHA_TEST);
 }

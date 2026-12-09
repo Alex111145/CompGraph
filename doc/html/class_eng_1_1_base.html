@@ -349,7 +349,7 @@ Private Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Draws a 2D text over the rendered scene (e.g. a legend of the keys), with the text function of FreeGLUT. Call it after <a class="el" href="#a1dce6b6e19ae98c455322e6cba3be884">render()</a> and before <a class="el" href="#a97a4fd8cd48e6222fbd5f8921ad2cb8f">swapBuffers()</a>. Lighting, depth test and texture mapping are off while drawing the text. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Draws a 2D text over the rendered scene (e.g. a legend of the keys), with the text function of FreeGLUT. Call it after <a class="el" href="#a1dce6b6e19ae98c455322e6cba3be884">render()</a> and before <a class="el" href="#a97a4fd8cd48e6222fbd5f8921ad2cb8f">swapBuffers()</a>. Lighting, depth test, texture mapping and alpha test are off while drawing the text. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">text</td><td>text to draw (a newline character starts a new line) </td></tr>
     <tr><td class="paramname">x</td><td>distance from the left border of the window, in pixels </td></tr>
@@ -375,7 +375,7 @@ Private Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Free internal components: deletes the objects created by <a class="el" href="#a5cd6c6a85479e8dd3433281b4b7e7737">load()</a> (the textures release their images while the OpenGL context still exists), releases FreeImage, then closes the window and releases FreeGLUT. </p><dl class="section return"><dt>Returns</dt><dd>TF </dd></dl>
+<p>Free internal components: deletes the objects created by <a class="el" href="#a5cd6c6a85479e8dd3433281b4b7e7737">load()</a>, releases FreeImage, then closes the window and releases FreeGLUT. If the window is still open, the textures release their images from the graphics card; if the user already closed it, the OpenGL context is gone together with all its textures, and deleting them again does nothing. </p><dl class="section return"><dt>Returns</dt><dd>TF </dd></dl>
 
 </div>
 </div>
@@ -1034,8 +1034,8 @@ Private Attributes</h2></td></tr>
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following files:<ul>
-<li><a class="el" href="engine_8h_source.html">engine.h</a></li>
-<li><a class="el" href="engine_8cpp.html">engine.cpp</a></li>
+<li>engine/<a class="el" href="engine_8h_source.html">engine.h</a></li>
+<li>engine/<a class="el" href="engine_8cpp.html">engine.cpp</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->

@@ -37,7 +37,7 @@
  * @param name texture name
  */
 ENG_API Eng::Texture::Texture(const std::string &name) : Material(name),
-   texId{ 0 }
+   texId{ 0 }, transparent{ false }
 {
    glGenTextures(1, &texId);
    glBindTexture(GL_TEXTURE_2D, texId);
@@ -66,6 +66,7 @@ ENG_API Eng::Texture::~Texture()
  * loaded as RGB, 32-bit images as RGBA; images with another depth are converted to 32 bits first. FreeImage stores the
  * pixels in BGR(A) order. DDS images are stored upside down, so they are flipped vertically first. The mipmaps (the
  * same image at smaller and smaller sizes, used for the trilinear filtering) are built by gluBuild2DMipmaps().
+ * An RGBA image with at least one pixel that is not fully opaque makes the texture transparent (see render()).
  * @param fileName name of the image file
  * @return TF
  */
@@ -103,14 +104,23 @@ bool ENG_API Eng::Texture::load(const std::string &fileName)
       FreeImage_FlipVertical(bitmap);
 
    bool alpha = FreeImage_GetBPP(bitmap) == 32;
+   unsigned int width = FreeImage_GetWidth(bitmap);
+   unsigned int height = FreeImage_GetHeight(bitmap);
+   transparent = false;
+   for (unsigned int y = 0; alpha && y < height && !transparent; y++)
+   {
+      const BYTE *pixel = FreeImage_GetScanLine(bitmap, y);
+      for (unsigned int x = 0; x < width && !transparent; x++, pixel += 4)
+         transparent = pixel[FI_RGBA_ALPHA] < 255;
+   }
+
    glBindTexture(GL_TEXTURE_2D, texId);
-   gluBuild2DMipmaps(GL_TEXTURE_2D, alpha ? GL_RGBA : GL_RGB,
-                     FreeImage_GetWidth(bitmap), FreeImage_GetHeight(bitmap),
+   gluBuild2DMipmaps(GL_TEXTURE_2D, alpha ? GL_RGBA : GL_RGB, width, height,
                      alpha ? GL_BGRA_EXT : GL_BGR_EXT, GL_UNSIGNED_BYTE,
                      (void *) FreeImage_GetBits(bitmap));
 
-   std::cout << "[>] " << fileName << " loaded: " << FreeImage_GetWidth(bitmap) << " x " << FreeImage_GetHeight(bitmap)
-             << ", " << FreeImage_GetBPP(bitmap) << " bit" << std::endl;
+   std::cout << "[>] " << fileName << " loaded: " << width << " x " << height << ", " << FreeImage_GetBPP(bitmap) << " bit"
+             << (transparent ? ", transparent" : "") << std::endl;
    FreeImage_Unload(bitmap);
    return true;
 }
@@ -119,7 +129,8 @@ bool ENG_API Eng::Texture::load(const std::string &fileName)
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
  * Passes the material properties to OpenGL, then binds the texture and enables texture mapping, so that the faces
- * drawn next are painted with the image.
+ * drawn next are painted with the image. If the texture is transparent, the alpha test is enabled too: the pixels whose
+ * alpha is not greater than 0.5 are not drawn, so the faces show holes where the image is transparent.
  * @param modelViewMatrix not used: a texture has no position
  */
 void ENG_API Eng::Texture::render(const glm::mat4 &modelViewMatrix) const
@@ -128,4 +139,9 @@ void ENG_API Eng::Texture::render(const glm::mat4 &modelViewMatrix) const
 
    glBindTexture(GL_TEXTURE_2D, texId);
    glEnable(GL_TEXTURE_2D);
+   if (transparent)
+   {
+      glAlphaFunc(GL_GREATER, 0.5f);
+      glEnable(GL_ALPHA_TEST);
+   }
 }
