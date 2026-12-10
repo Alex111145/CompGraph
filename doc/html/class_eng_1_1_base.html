@@ -632,7 +632,7 @@ Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Reshape callback: updates the viewport and the size used for the aspect ratio. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Reshape callback: updates the viewport and the size used for the aspect ratio. The size is kept at least 1 x 1 pixel (a minimized window has size 0), so the aspect ratio is never 0 or infinite. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">width</td><td>new window width, in pixels </td></tr>
     <tr><td class="paramname">height</td><td>new window height, in pixels </td></tr>

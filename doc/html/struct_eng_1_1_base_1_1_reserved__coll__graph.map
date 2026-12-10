@@ -1,10 +1,10 @@
 <map id="Eng::Base::Reserved" name="Eng::Base::Reserved">
-<area shape="rect" id="Node000001" title="Base class reserved structure (using PIMPL/Bridge design pattern https://en.wikipedia...." alt="" coords="5,256,152,283"/>
-<area shape="rect" id="Node000002" href="$class_eng_1_1_light.html" title="Scene graph node that emits light. Its position and direction come from its matrix: the light sits at..." alt="" coords="38,157,119,184"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="81,198,81,256,76,255,76,201"/>
-<area shape="rect" id="Node000003" href="$class_eng_1_1_node.html" title="Scene graph node: has its own matrix (relative to the parent), one parent and a list of children...." alt="" coords="37,81,120,108"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="79,121,81,157,76,156,78,126"/>
-<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="135,86,147,95,138,102,122,104,120,99,136,97,142,95,136,92"/>
-<area shape="rect" id="Node000004" href="$class_eng_1_1_object.html" title="Abstract base class: gives every object a unique id and a name, and declares the render method." alt="" coords="33,5,124,32"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="79,44,81,81,76,81,78,50"/>
+<area shape="rect" id="Node000001" title="Base class reserved structure (using PIMPL/Bridge design pattern https://en.wikipedia...." alt="" coords="5,252,152,278"/>
+<area shape="rect" id="Node000002" href="$class_eng_1_1_light.html" title="Scene graph node that emits light. Its position and direction come from its matrix: the light sits at..." alt="" coords="38,155,119,181"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="81,195,81,252,76,251,76,198"/>
+<area shape="rect" id="Node000003" href="$class_eng_1_1_node.html" title="Scene graph node: has its own matrix (relative to the parent), one parent and a list of children...." alt="" coords="37,80,120,106"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="79,119,81,156,76,155,78,124"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="135,85,147,93,138,101,122,103,120,98,136,96,142,93,136,90"/>
+<area shape="rect" id="Node000004" href="$class_eng_1_1_object.html" title="Abstract base class: gives every object a unique id and a name, and declares the render method." alt="" coords="33,5,124,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="79,44,81,80,76,80,78,49"/>
 </map>

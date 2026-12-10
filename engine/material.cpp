@@ -101,7 +101,7 @@ void ENG_API Eng::Material::setShininess(float shininess)
  * paints its faces only with its colors).
  * @param modelViewMatrix not used: a material has no position
  */
-void ENG_API Eng::Material::render(const glm::mat4 &modelViewMatrix) const
+void ENG_API Eng::Material::render([[maybe_unused]] const glm::mat4 &modelViewMatrix) const
 {
    glMaterialfv(GL_FRONT_AND_BACK, GL_EMISSION, glm::value_ptr(emission));
    glMaterialfv(GL_FRONT_AND_BACK, GL_AMBIENT, glm::value_ptr(ambient));

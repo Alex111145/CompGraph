@@ -70,7 +70,7 @@ ENG_API Eng::Texture::~Texture()
  * same image at smaller and smaller sizes, used for the trilinear filtering) are built by gluBuild2DMipmaps().
  * An RGBA image with at least one pixel that is not fully opaque makes the texture transparent (see render()).
  * @param fileName name of the image file
- * @return TF
+ * @return TF (false if the image cannot be read or loaded into the texture)
  */
 bool ENG_API Eng::Texture::load(const std::string &fileName)
 {
@@ -117,9 +117,13 @@ bool ENG_API Eng::Texture::load(const std::string &fileName)
    }
 
    glBindTexture(GL_TEXTURE_2D, texId);
-   gluBuild2DMipmaps(GL_TEXTURE_2D, alpha ? GL_RGBA : GL_RGB, width, height,
-                     alpha ? GL_BGRA_EXT : GL_BGR_EXT, GL_UNSIGNED_BYTE,
-                     (void *) FreeImage_GetBits(bitmap));
+   if (gluBuild2DMipmaps(GL_TEXTURE_2D, alpha ? GL_RGBA : GL_RGB, width, height,
+                         alpha ? GL_BGRA_EXT : GL_BGR_EXT, GL_UNSIGNED_BYTE, FreeImage_GetBits(bitmap)) != 0)
+   {
+      std::cout << "ERROR: unable to load image " << fileName << " into the texture" << std::endl;
+      FreeImage_Unload(bitmap);
+      return false;
+   }
 
    std::cout << "[>] " << fileName << " loaded: " << width << " x " << height << ", " << FreeImage_GetBPP(bitmap) << " bit"
              << (transparent ? ", transparent" : "") << std::endl;

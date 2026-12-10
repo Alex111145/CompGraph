@@ -112,14 +112,14 @@ Collaboration diagram for Eng::Base::Reserved:</div>
 <div class="dyncontent">
 <div class="center"><img src="struct_eng_1_1_base_1_1_reserved__coll__graph.png" border="0" usemap="#a_eng_1_1_base_1_1_reserved_coll__map" loading="lazy" alt="Collaboration graph"/></div>
 <map name="a_eng_1_1_base_1_1_reserved_coll__map" id="a_eng_1_1_base_1_1_reserved_coll__map">
-<area shape="rect" title="Base class reserved structure (using PIMPL/Bridge design pattern https://en.wikipedia...." alt="" coords="5,256,152,283"/>
-<area shape="rect" href="class_eng_1_1_light.html" title="Scene graph node that emits light. Its position and direction come from its matrix: the light sits at..." alt="" coords="38,157,119,184"/>
-<area shape="poly" title=" " alt="" coords="81,198,81,256,76,255,76,201"/>
-<area shape="rect" href="class_eng_1_1_node.html" title="Scene graph node: has its own matrix (relative to the parent), one parent and a list of children...." alt="" coords="37,81,120,108"/>
-<area shape="poly" title=" " alt="" coords="79,121,81,157,76,156,78,126"/>
-<area shape="poly" title=" " alt="" coords="135,86,147,95,138,102,122,104,120,99,136,97,142,95,136,92"/>
-<area shape="rect" href="class_eng_1_1_object.html" title="Abstract base class: gives every object a unique id and a name, and declares the render method." alt="" coords="33,5,124,32"/>
-<area shape="poly" title=" " alt="" coords="79,44,81,81,76,81,78,50"/>
+<area shape="rect" title="Base class reserved structure (using PIMPL/Bridge design pattern https://en.wikipedia...." alt="" coords="5,252,152,278"/>
+<area shape="rect" href="class_eng_1_1_light.html" title="Scene graph node that emits light. Its position and direction come from its matrix: the light sits at..." alt="" coords="38,155,119,181"/>
+<area shape="poly" title=" " alt="" coords="81,195,81,252,76,251,76,198"/>
+<area shape="rect" href="class_eng_1_1_node.html" title="Scene graph node: has its own matrix (relative to the parent), one parent and a list of children...." alt="" coords="37,80,120,106"/>
+<area shape="poly" title=" " alt="" coords="79,119,81,156,76,155,78,124"/>
+<area shape="poly" title=" " alt="" coords="135,85,147,93,138,101,122,103,120,98,136,96,142,93,136,90"/>
+<area shape="rect" href="class_eng_1_1_object.html" title="Abstract base class: gives every object a unique id and a name, and declares the render method." alt="" coords="33,5,124,31"/>
+<area shape="poly" title=" " alt="" coords="79,44,81,80,76,80,78,49"/>
 </map>
 <center><span class="legend">[<a href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
@@ -258,7 +258,7 @@ template&lt;typename T&gt; </div>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Converts a material of the file into an engine material. If the material of the file has a diffuse (base color) texture, a <a class="el" href="class_eng_1_1_texture.html" title="Material painted with a 2D image. The image is read from a file with FreeImage and loaded only once i...">Texture</a> is created instead, and its image is loaded once here from the image file named in the material (path relative to the folder of the 3D file). If that file does not exist (e.g. the 3D file stores the absolute path of the computer where it was exported), only the file name is kept and the image is looked for in the folder of the 3D file. Diffuse, specular and emission colors and shininess are copied when the file has them (otherwise the default values of <a class="el" href="class_eng_1_1_material.html" title="Material properties of the lighting model, passed to OpenGL when a mesh is drawn.">Material</a> stay). Ambient: the color of the file if there is one, otherwise 0.2 times the diffuse color (glTF has no ambient color). </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Converts a material of the file into an engine material. If the material of the file has a diffuse (base color) texture, a <a class="el" href="class_eng_1_1_texture.html" title="Material painted with a 2D image. The image is read from a file with FreeImage and loaded only once i...">Texture</a> is created instead, and its image is loaded once here from the image file named in the material (path relative to the folder of the 3D file). If that file does not exist (e.g. the 3D file stores the absolute path of the computer where it was exported), only the file name is kept and the image is looked for in the folder of the 3D file. If the image cannot be read, a plain <a class="el" href="class_eng_1_1_material.html" title="Material properties of the lighting model, passed to OpenGL when a mesh is drawn.">Material</a> is used instead. Diffuse, specular and emission colors and shininess are copied when the file has them (otherwise the default values of <a class="el" href="class_eng_1_1_material.html" title="Material properties of the lighting model, passed to OpenGL when a mesh is drawn.">Material</a> stay). Ambient: the color of the file if there is one, otherwise 0.2 times the diffuse color (glTF has no ambient color). </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">fileMaterial</td><td>material read by Assimp </td></tr>
     <tr><td class="paramname">folder</td><td>folder of the 3D file </td></tr>

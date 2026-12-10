@@ -110,8 +110,8 @@ struct Eng::Base::Reserved
  * texture, a Texture is created instead, and its image is loaded once here from the image file named in the material
  * (path relative to the folder of the 3D file). If that file does not exist (e.g. the 3D file stores the absolute path of
  * the computer where it was exported), only the file name is kept and the image is looked for in the folder of the 3D
- * file. Diffuse, specular and emission colors and shininess are copied when the
- * file has them (otherwise the default values of Material stay).
+ * file. If the image cannot be read, a plain Material is used instead. Diffuse, specular and emission colors and
+ * shininess are copied when the file has them (otherwise the default values of Material stay).
  * Ambient: the color of the file if there is one, otherwise 0.2 times the diffuse color (glTF has no ambient color).
  * @param fileMaterial material read by Assimp
  * @param folder folder of the 3D file
@@ -124,15 +124,15 @@ Eng::Material *Eng::Base::Reserved::loadMaterial(const aiMaterial *fileMaterial,
    aiString textureFileName;
    if (fileMaterial->GetTexture(aiTextureType_DIFFUSE, 0, &textureFileName) == AI_SUCCESS)
    {
-      Texture *texture = keep(std::make_unique<Texture>(name));
+      std::unique_ptr<Texture> texture = std::make_unique<Texture>(name);
       std::string textureName = textureFileName.C_Str();
       std::filesystem::path texturePath = folder / textureName;
       if (!std::filesystem::exists(texturePath))
          texturePath = folder / textureName.substr(textureName.find_last_of("/\\") + 1);
-      texture->load(texturePath.string());
-      material = texture;
+      if (texture->load(texturePath.string()))
+         material = keep(std::move(texture));
    }
-   else
+   if (material == nullptr)
       material = keep(std::make_unique<Material>(name));
 
    aiColor4D color;
@@ -273,9 +273,9 @@ Eng::Node *Eng::Base::Reserved::loadNode(const aiScene *fileScene, const aiNode 
          glm::vec3 direction(fileLight->mDirection.x, fileLight->mDirection.y, fileLight->mDirection.z);
          glm::vec3 up(fileLight->mUp.x, fileLight->mUp.y, fileLight->mUp.z);
          node = loadLight(fileLight);
-         if (node != nullptr && glm::length(glm::cross(direction, up)) > 0.0f)
+         if (glm::length(glm::cross(direction, up)) > 0.0f)
             matrix = matrix * glm::inverse(glm::lookAt(position, position + direction, up));
-         else if (node != nullptr)
+         else
             matrix = matrix * glm::translate(glm::mat4(1.0f), position);
       }
 
@@ -818,14 +818,15 @@ void ENG_API Eng::Base::displayCallback()
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
- * Reshape callback: updates the viewport and the size used for the aspect ratio.
+ * Reshape callback: updates the viewport and the size used for the aspect ratio. The size is kept at least 1 x 1
+ * pixel (a minimized window has size 0), so the aspect ratio is never 0 or infinite.
  * @param width new window width, in pixels
  * @param height new window height, in pixels
  */
 void ENG_API Eng::Base::reshapeCallback(int width, int height)
 {
    Base &eng = getInstance();
-   eng.reserved->width = width;
+   eng.reserved->width = width > 0 ? width : 1;
    eng.reserved->height = height > 0 ? height : 1;
    glViewport(0, 0, width, height);
 }

@@ -244,7 +244,7 @@ void resetView()
  * @param mouseX mouse x position, in pixels
  * @param mouseY mouse y position, in pixels
  */
-void keyboardCallback(unsigned char key, int mouseX, int mouseY)
+void keyboardCallback(unsigned char key, [[maybe_unused]] int mouseX, [[maybe_unused]] int mouseY)
 {
    Eng::Base &eng = Eng::Base::getInstance();
    int lowerKey = std::tolower(key);
@@ -274,7 +274,7 @@ void keyboardCallback(unsigned char key, int mouseX, int mouseY)
  * @param mouseX mouse x position, in pixels
  * @param mouseY mouse y position, in pixels
  */
-void keyboardUpCallback(unsigned char key, int mouseX, int mouseY)
+void keyboardUpCallback(unsigned char key, [[maybe_unused]] int mouseX, [[maybe_unused]] int mouseY)
 {
    heldKeys[std::tolower(key)] = false;
 }
@@ -286,7 +286,7 @@ void keyboardUpCallback(unsigned char key, int mouseX, int mouseY)
  * @param mouseX mouse x position, in pixels
  * @param mouseY mouse y position, in pixels
  */
-void specialKeyCallback(int key, int mouseX, int mouseY)
+void specialKeyCallback(int key, [[maybe_unused]] int mouseX, [[maybe_unused]] int mouseY)
 {
    if (key >= 0 && key < 256)
       heldSpecialKeys[key] = true;
@@ -299,7 +299,7 @@ void specialKeyCallback(int key, int mouseX, int mouseY)
  * @param mouseX mouse x position, in pixels
  * @param mouseY mouse y position, in pixels
  */
-void specialKeyUpCallback(int key, int mouseX, int mouseY)
+void specialKeyUpCallback(int key, [[maybe_unused]] int mouseX, [[maybe_unused]] int mouseY)
 {
    if (key >= 0 && key < 256)
       heldSpecialKeys[key] = false;
@@ -454,11 +454,13 @@ int main(int argc, char *argv[])
          dynamicLightNode->setMatrix(glm::translate(glm::mat4(1.0f), glm::normalize(lightDirection) * lightSpeed * sceneRadius * elapsedSeconds) * dynamicLightNode->getMatrix());
 
       float aspectRatio = eng.getAspectRatio();
-      float halfHeight = 0.81f * sceneRadius / view.zoom;
       if (view.free)
          view.camera->setProjectionMatrix(glm::perspective(glm::radians(45.0f / view.zoom), aspectRatio, 0.03f * sceneRadius, 30.0f * sceneRadius));
       else
+      {
+         float halfHeight = 0.81f * sceneRadius / view.zoom;
          view.camera->setProjectionMatrix(glm::ortho(-halfHeight * aspectRatio, halfHeight * aspectRatio, -halfHeight, halfHeight, 0.03f * sceneRadius, 30.0f * sceneRadius));
+      }
 
       list.clear();
       list.pass(&root);
@@ -470,6 +472,7 @@ int main(int argc, char *argv[])
       eng.swapBuffers();
    }
 
+   defaultLight.reset();
    eng.free();
 
    std::cout << "\n[application terminated]" << std::endl;

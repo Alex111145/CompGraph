@@ -32,7 +32,6 @@
 #else
    #define LIB_NAME      "Gervasini Project v0.1a"   ///< Library credits
 #endif
-   #define LIB_VERSION   10                           ///< Library version (divide by 10)
 
    // Export API:
 #ifdef _WINDOWS

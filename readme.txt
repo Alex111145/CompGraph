@@ -32,7 +32,7 @@ Keys and mouse
 F                 wireframe / solid
 G                 smooth (Gouraud) / flat shading
 C                 next camera: free (perspective), top, front, left (orthographic)
-R                 reset the view (free camera position and zoom)
+R                 reset the view (free camera position and the zoom of all the cameras)
 W A S D           move the free camera forward, left, back, right
 E Q               move the free camera up, down
 LEFT RIGHT        turn the free camera left, right
@@ -91,5 +91,5 @@ executable/    pre-built executables for Windows and Linux
 
 Documentation
 -------------
-doc/html/index.html   Doxygen documentation of the engine
+doc/html/index.html   Doxygen documentation of the engine and the client
 doc/uml/uml_classi.png  UML class diagram

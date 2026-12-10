@@ -33,7 +33,7 @@ public: //
 
    // Const/dest:
    explicit Texture(const std::string &name);
-   ~Texture();
+   ~Texture() override;
 
    // Image:
    bool load(const std::string &fileName);

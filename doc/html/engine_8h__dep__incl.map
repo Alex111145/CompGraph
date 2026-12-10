@@ -1,23 +1,23 @@
 <map id="engine/engine.h" name="engine/engine.h">
-<area shape="rect" id="Node000001" title="Graphics engine main include file." alt="" coords="650,5,763,32"/>
-<area shape="rect" id="Node000002" href="$main_8cpp.html" title="Client application (that uses the graphics engine)." alt="" coords="5,80,115,107"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="632,26,408,49,127,83,116,84,115,79,126,77,408,44,638,25"/>
-<area shape="rect" id="Node000003" href="$camera_8cpp.html" title="Camera (perspective or orthographic, chosen by the user)." alt="" coords="138,80,270,107"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="636,32,283,83,270,85,270,79,282,77,634,27"/>
-<area shape="rect" id="Node000004" href="$engine_8cpp.html" title="Graphics engine main file." alt="" coords="294,80,420,107"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="638,35,419,82,418,77,633,35"/>
-<area shape="rect" id="Node000005" href="$light_8cpp.html" title="Light source (directional, omnidirectional or spot)." alt="" coords="445,80,558,107"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="659,37,538,82,537,77,654,38"/>
-<area shape="rect" id="Node000006" href="$list_8cpp.html" title="List of the nodes to render." alt="" coords="582,80,687,107"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="686,42,648,82,646,77,681,44"/>
-<area shape="rect" id="Node000007" href="$material_8cpp.html" title="Material (emission, ambient, diffuse, specular, shininess)." alt="" coords="712,80,846,107"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="731,41,769,80,764,79,729,46"/>
-<area shape="rect" id="Node000008" href="$mesh_8cpp.html" title="Mesh made of triangles (vertex list + face list)." alt="" coords="870,80,991,107"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="760,34,894,80,889,79,759,40"/>
-<area shape="rect" id="Node000009" href="$node_8cpp.html" title="Scene graph node." alt="" coords="1015,80,1132,107"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="778,31,1018,81,1012,81,778,37"/>
-<area shape="rect" id="Node000010" href="$object_8cpp.html" title="Base class of every engine object." alt="" coords="1156,80,1279,107"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="778,27,1144,77,1158,82,1153,82,1144,83,778,32"/>
-<area shape="rect" id="Node000011" href="$texture_8cpp.html" title="2D texture (material painted with an image read from a file)" alt="" coords="1302,80,1431,107"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="778,23,1007,45,1291,77,1305,82,1299,81,1290,83,1007,50,778,29"/>
+<area shape="rect" id="Node000001" title="Graphics engine main include file." alt="" coords="650,5,763,31"/>
+<area shape="rect" id="Node000002" href="$main_8cpp.html" title="Client application (that uses the graphics engine)." alt="" coords="5,79,115,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="632,26,408,49,127,82,116,83,115,78,126,76,408,44,638,25"/>
+<area shape="rect" id="Node000003" href="$camera_8cpp.html" title="Camera (perspective or orthographic, chosen by the user)." alt="" coords="138,79,270,105"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="636,32,283,82,270,83,270,78,282,76,634,27"/>
+<area shape="rect" id="Node000004" href="$engine_8cpp.html" title="Graphics engine main file." alt="" coords="294,79,420,105"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="638,34,417,81,416,76,633,34"/>
+<area shape="rect" id="Node000005" href="$light_8cpp.html" title="Light source (directional, omnidirectional or spot)." alt="" coords="445,79,558,105"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="660,36,537,81,536,76,655,37"/>
+<area shape="rect" id="Node000006" href="$list_8cpp.html" title="List of the nodes to render." alt="" coords="582,79,687,105"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="686,41,648,81,646,76,681,43"/>
+<area shape="rect" id="Node000007" href="$material_8cpp.html" title="Material (emission, ambient, diffuse, specular, shininess)." alt="" coords="712,79,846,105"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="730,39,769,79,764,78,728,44"/>
+<area shape="rect" id="Node000008" href="$mesh_8cpp.html" title="Mesh made of triangles (vertex list + face list)." alt="" coords="870,79,991,105"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="759,33,895,79,890,78,759,39"/>
+<area shape="rect" id="Node000009" href="$node_8cpp.html" title="Scene graph node." alt="" coords="1015,79,1132,105"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="778,31,1018,79,1012,79,778,36"/>
+<area shape="rect" id="Node000010" href="$object_8cpp.html" title="Base class of every engine object." alt="" coords="1156,79,1279,105"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="778,26,1144,76,1158,81,1153,81,1144,82,778,31"/>
+<area shape="rect" id="Node000011" href="$texture_8cpp.html" title="2D texture (material painted with an image read from a file)" alt="" coords="1302,79,1431,105"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="778,23,1007,45,1291,76,1305,81,1299,80,1290,82,1006,50,778,28"/>
 </map>
