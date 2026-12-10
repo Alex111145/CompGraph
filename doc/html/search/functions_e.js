@@ -23,8 +23,8 @@ var searchData=
   ['setspecialkeyupcallback_20',['setSpecialKeyUpCallback',['../class_eng_1_1_base.html#ab8188a63ffa520dd09703622369c9e88',1,'Eng::Base']]],
   ['setspecular_21',['setSpecular',['../class_eng_1_1_light.html#a9a5d79a948f9a64cac385a53443c0fd6',1,'Eng::Light::setSpecular()'],['../class_eng_1_1_material.html#a7119e44aac21d101c0e507e0eea7480c',1,'Eng::Material::setSpecular()']]],
   ['setwireframe_22',['setWireframe',['../class_eng_1_1_base.html#a4589b5975200d4f5994e4a4e5e9f7fa3',1,'Eng::Base']]],
-  ['specialkeycallback_23',['specialKeyCallback',['../main_8cpp.html#a00c942e7aeee5359ac51b21c4d443502',1,'main.cpp']]],
-  ['specialkeyupcallback_24',['specialKeyUpCallback',['../main_8cpp.html#af1c44d6debc27b8f11bc9748248ff73b',1,'main.cpp']]],
+  ['specialkeycallback_23',['specialKeyCallback',['../main_8cpp.html#a3da6ffd27c94dac2f7c04623fe7047af',1,'main.cpp']]],
+  ['specialkeyupcallback_24',['specialKeyUpCallback',['../main_8cpp.html#ae7dca42d0c09f042586f674dee3ffac4',1,'main.cpp']]],
   ['swapbuffers_25',['swapBuffers',['../class_eng_1_1_base.html#a97a4fd8cd48e6222fbd5f8921ad2cb8f',1,'Eng::Base']]],
   ['switchlight_26',['switchLight',['../main_8cpp.html#a212d88eaf4f82e918e3c091dfe4c266f',1,'main.cpp']]]
 ];

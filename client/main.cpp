@@ -241,10 +241,9 @@ void resetView()
  * camera, R resets the view, 8 zooms in and 9 zooms out, 1 and 2 switch the lamp light and the sphere light on and off.
  * W, A, S, D, E, Q (free camera) and I, J, K, L, U, O (dynamic light) start a movement that lasts while the key is held down.
  * @param key pressed key
- * @param mouseX mouse x position, in pixels
- * @param mouseY mouse y position, in pixels
+ * The two int parameters (mouse position) are required by the FreeGLUT callback type and not used.
  */
-void keyboardCallback(unsigned char key, [[maybe_unused]] int mouseX, [[maybe_unused]] int mouseY)
+void keyboardCallback(unsigned char key, int, int)
 {
    Eng::Base &eng = Eng::Base::getInstance();
    int lowerKey = std::tolower(key);
@@ -271,10 +270,9 @@ void keyboardCallback(unsigned char key, [[maybe_unused]] int mouseX, [[maybe_un
 /**
  * Key release callback: releasing a movement key stops that movement.
  * @param key released key
- * @param mouseX mouse x position, in pixels
- * @param mouseY mouse y position, in pixels
+ * The two int parameters (mouse position) are required by the FreeGLUT callback type and not used.
  */
-void keyboardUpCallback(unsigned char key, [[maybe_unused]] int mouseX, [[maybe_unused]] int mouseY)
+void keyboardUpCallback(unsigned char key, int, int)
 {
    heldKeys[std::tolower(key)] = false;
 }
@@ -283,10 +281,9 @@ void keyboardUpCallback(unsigned char key, [[maybe_unused]] int mouseX, [[maybe_
 /**
  * Special key callback: the left and right arrows start turning the free camera (it keeps turning while the key is held down).
  * @param key pressed special key
- * @param mouseX mouse x position, in pixels
- * @param mouseY mouse y position, in pixels
+ * The two int parameters (mouse position) are required by the FreeGLUT callback type and not used.
  */
-void specialKeyCallback(int key, [[maybe_unused]] int mouseX, [[maybe_unused]] int mouseY)
+void specialKeyCallback(int key, int, int)
 {
    if (key >= 0 && key < 256)
       heldSpecialKeys[key] = true;
@@ -296,10 +293,9 @@ void specialKeyCallback(int key, [[maybe_unused]] int mouseX, [[maybe_unused]] i
 /**
  * Special key release callback: releasing an arrow stops the camera turning.
  * @param key released special key
- * @param mouseX mouse x position, in pixels
- * @param mouseY mouse y position, in pixels
+ * The two int parameters (mouse position) are required by the FreeGLUT callback type and not used.
  */
-void specialKeyUpCallback(int key, [[maybe_unused]] int mouseX, [[maybe_unused]] int mouseY)
+void specialKeyUpCallback(int key, int, int)
 {
    if (key >= 0 && key < 256)
       heldSpecialKeys[key] = false;
