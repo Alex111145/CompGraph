@@ -80,6 +80,7 @@ struct Eng::Base::Reserved
    // Loaded scenes:
    /**
     * Keeps an object created by load(), so that free() can release it.
+    * @tparam T type of the object (Node, Mesh, Light, Material or Texture)
     * @param object new object
     * @return pointer to the object
     */

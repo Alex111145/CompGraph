@@ -206,7 +206,13 @@ template&lt;typename T&gt; </div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Keeps an object created by <a class="el" href="class_eng_1_1_base.html#a5cd6c6a85479e8dd3433281b4b7e7737">load()</a>, so that <a class="el" href="class_eng_1_1_base.html#afd7e1923deb411907695c0b27114f62a">free()</a> can release it. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Keeps an object created by <a class="el" href="class_eng_1_1_base.html#a5cd6c6a85479e8dd3433281b4b7e7737">load()</a>, so that <a class="el" href="class_eng_1_1_base.html#afd7e1923deb411907695c0b27114f62a">free()</a> can release it. </p><dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>type of the object (<a class="el" href="class_eng_1_1_node.html" title="Scene graph node: has its own matrix (relative to the parent), one parent and a list of children....">Node</a>, <a class="el" href="class_eng_1_1_mesh.html" title="Scene graph node that draws a triangle mesh with a material. The geometry is stored as in most 3D fil...">Mesh</a>, <a class="el" href="class_eng_1_1_light.html" title="Scene graph node that emits light. Its position and direction come from its matrix: the light sits at...">Light</a>, <a class="el" href="class_eng_1_1_material.html" title="Material properties of the lighting model, passed to OpenGL when a mesh is drawn.">Material</a> or <a class="el" href="class_eng_1_1_texture.html" title="Material painted with a 2D image. The image is read from a file with FreeImage and loaded only once i...">Texture</a>) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">object</td><td>new object </td></tr>
   </table>
