@@ -58,7 +58,7 @@ and stencil buffer, so the shadows stay on the floor and never get darker twice)
 
 Build on Windows (Visual Studio 2022, x64)
 ------------------------------------------
-Open baseline.sln, choose Debug or Release x64, build and run (client is the startup project).
+Open cg_Gervasini_Alessio.sln, choose Debug or Release x64, build and run (client is the startup project).
 The output goes to x64/Debug or x64/Release, with the DLLs and the scene next to client.exe.
 
 Build on Linux (Ubuntu)
@@ -66,7 +66,7 @@ Build on Linux (Ubuntu)
 sudo apt install g++ make freeglut3-dev libglu1-mesa-dev libassimp-dev libfreeimage-dev
 make
 cd client/bin/Release && LD_LIBRARY_PATH=../../../engine/bin/Release ./client
-(Code::Blocks: open baseline.workspace)
+(Code::Blocks: open cg_Gervasini_Alessio.workspace)
 
 Ready-made executables
 ----------------------
