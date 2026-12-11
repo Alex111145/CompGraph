@@ -60,13 +60,17 @@ Build on Windows (Visual Studio 2022, x64)
 ------------------------------------------
 Open cg_Gervasini_Alessio.sln, choose Debug or Release x64, build and run (client is the startup project).
 The output goes to x64/Debug or x64/Release, with the DLLs and the scene next to client.exe.
+The include, library and copy paths of the projects are absolute, built from $(ProjectDir), so the solution
+builds from any folder. In Release the linker writes only the file name of the .pdb (client.pdb, engine.pdb)
+into client.exe and engine.dll (/PDBALTPATH:%_PDB%), never the folder where they were built.
 
 Build on Linux (Ubuntu)
 -----------------------
 sudo apt install g++ make freeglut3-dev libglu1-mesa-dev libassimp-dev libfreeimage-dev
 make
-cd client/bin/Release && LD_LIBRARY_PATH=../../../engine/bin/Release ./client
-(Code::Blocks: open cg_Gervasini_Alessio.workspace)
+LD_LIBRARY_PATH="$PWD/engine/bin/Release" "$PWD/client/bin/Release/client"
+The Makefiles use absolute paths (from the folder of each Makefile), so make -f <folder>/Makefile works from any folder.
+(Code::Blocks: open cg_Gervasini_Alessio.workspace; the include and library folders use $(PROJECT_DIR))
 
 Ready-made executables
 ----------------------
@@ -77,7 +81,8 @@ Both can be started from any folder, e.g. by double-clicking client.exe or from 
   executable\windows\client.exe                        the scene next to the executable
   executable\windows\client.exe C:\scenes\room.gltf     any 3D file: absolute path, or relative to the current folder
   sh executable/linux/run.sh models/bedroom_furniture_set_-_game_ready.gltf
-The textures are looked for in the folder of the 3D file. The cameras, their speed and the default light adapt to the
+A relative path is turned into an absolute one (from the current folder) before loading: the messages show the
+absolute path of the 3D file and of each texture. The textures are looked for in the folder of the 3D file. The cameras, their speed and the default light adapt to the
 size of the loaded scene.
 
 Folders

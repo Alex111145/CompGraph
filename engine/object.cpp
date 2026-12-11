@@ -62,14 +62,3 @@ const std::string ENG_API &Eng::Object::getName() const
 {
    return name;
 }
-
-
-/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-/**
- * Sets the name.
- * @param name new object name
- */
-void ENG_API Eng::Object::setName(const std::string &name)
-{
-   this->name = name;
-}

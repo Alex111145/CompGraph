@@ -63,7 +63,7 @@
 /////////////
 
    // Scene:
-   const std::string defaultFileName = "bedroom_furniture_set_-_game_ready.gltf";   ///< 3D file loaded when none is given on the command line, looked for in the folder of the executable (glTF with the texture images in separate files, read with FreeImage): model "Bedroom Furniture Set - Game Ready" by General of Thailand (CC BY 4.0), taken from https://sketchfab.com/, with a desk lamp, a glowing sphere in front of the bed and their two lights added
+   const std::string defaultFileName = "bedroom_furniture_set_-_game_ready.gltf";   ///< 3D file loaded when none is given on the command line, looked for in the folder of the executable (absolute path) (glTF with the texture images in separate files, read with FreeImage): model "Bedroom Furniture Set - Game Ready" by General of Thailand (CC BY 4.0), taken from https://sketchfab.com/, with a desk lamp, a glowing sphere in front of the bed and their two lights added
    glm::vec3 sceneCenter(0.0f);   ///< Center of the bounding box of the loaded scene, in world coordinates
    float sceneRadius = 1.0f;   ///< Half the diagonal of the bounding box of the loaded scene: distances and speeds are proportional to it, so any scene size fits the window
 
@@ -349,7 +349,7 @@ void mouseMotionCallback(int mouseX, int mouseY)
 
 /**
  * Application entry point: loads a 3D scene from a file (defaultFileName from the folder of the executable, or the file
- * given on the command line), puts it in a scene graph with a free camera and three fixed cameras (top, front, left) placed
+ * given on the command line; a relative path is turned into an absolute one, from the current folder), puts it in a scene graph with a free camera and three fixed cameras (top, front, left) placed
  * around the scene from its bounding box, and renders it through a list until the window is closed. The lights come from the file: the light of the desk lamp and the light of the sphere in front of the
  * bed are looked up by name, with the meshes that glow around them, to switch them on and off. The sphere with its light is
  * the dynamic light (Series 5: omni light moved with the keyboard, with a little sphere at the same place): the user moves
@@ -365,7 +365,8 @@ int main(int argc, char *argv[])
    std::cout << legend << std::endl;
    std::cout << std::endl;
 
-   std::string fileName = argc > 1 ? argv[1] : (std::filesystem::path(argv[0]).parent_path() / defaultFileName).string();
+   std::filesystem::path filePath = argc > 1 ? std::filesystem::path(argv[1]) : std::filesystem::absolute(argv[0]).parent_path() / defaultFileName;
+   std::string fileName = std::filesystem::absolute(filePath).lexically_normal().string();
 
    Eng::Base &eng = Eng::Base::getInstance();
    if (!eng.init("3D scene loaded from file", 1280, 900))

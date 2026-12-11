@@ -17,7 +17,7 @@
 					<Add option="-D_DEBUG" />
 				</Compiler>
 				<Linker>
-					<Add directory="../engine/bin/Debug" />
+					<Add directory="$(PROJECT_DIR)../engine/bin/Debug" />
 				</Linker>
 			</Target>
 			<Target title="Release">
@@ -31,7 +31,7 @@
 				</Compiler>
 				<Linker>
 					<Add option="-s" />
-					<Add directory="../engine/bin/Release" />
+					<Add directory="$(PROJECT_DIR)../engine/bin/Release" />
 				</Linker>
 			</Target>
 		</Build>
@@ -39,14 +39,14 @@
 			<Add option="-Wall" />
 			<Add option="-std=c++20" />
 			<Add option="-fexceptions" />
-			<Add directory="../engine" />
-			<Add directory="../dependencies/glm" />
+			<Add directory="$(PROJECT_DIR)../engine" />
+			<Add directory="$(PROJECT_DIR)../dependencies/glm" />
 		</Compiler>
 		<Linker>
 			<Add library="engine" />
 		</Linker>
 		<ExtraCommands>
-			<Add after="cp ../models/* $(TARGET_OUTPUT_DIR)" />
+			<Add after="cp $(PROJECT_DIR)../models/* $(TARGET_OUTPUT_DIR)" />
 		</ExtraCommands>
 		<Unit filename="main.cpp" />
 		<Extensions />

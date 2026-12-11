@@ -267,7 +267,7 @@ template&lt;typename T&gt; </div>
 <p>Converts a material of the file into an engine material. If the material of the file has a diffuse (base color) texture, a <a class="el" href="class_eng_1_1_texture.html" title="Material painted with a 2D image. The image is read from a file with FreeImage and loaded only once i...">Texture</a> is created instead, and its image is loaded once here from the image file named in the material (path relative to the folder of the 3D file). If that file does not exist (e.g. the 3D file stores the absolute path of the computer where it was exported), only the file name is kept and the image is looked for in the folder of the 3D file. If the image cannot be read, a plain <a class="el" href="class_eng_1_1_material.html" title="Material properties of the lighting model, passed to OpenGL when a mesh is drawn.">Material</a> is used instead. Diffuse, specular and emission colors and shininess are copied when the file has them (otherwise the default values of <a class="el" href="class_eng_1_1_material.html" title="Material properties of the lighting model, passed to OpenGL when a mesh is drawn.">Material</a> stay). Ambient: the color of the file if there is one, otherwise 0.2 times the diffuse color (glTF has no ambient color). </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">fileMaterial</td><td>material read by Assimp </td></tr>
-    <tr><td class="paramname">folder</td><td>folder of the 3D file </td></tr>
+    <tr><td class="paramname">folder</td><td>folder of the 3D file (absolute path) </td></tr>
   </table>
   </dd>
 </dl>

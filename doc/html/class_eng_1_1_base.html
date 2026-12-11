@@ -543,9 +543,9 @@ Private Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Loads a whole 3D scene from a file (glTF/GLB or any other format read by Assimp) and converts it into engine objects: scene graph (nodes and their matrices), meshes, materials, textures (images read with FreeImage) and lights. Assimp turns every polygon into triangles, removes points, lines and degenerate triangles (area 0) and computes the normals when the file has none. The objects belong to the engine and are deleted by <a class="el" href="#afd7e1923deb411907695c0b27114f62a">free()</a>. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Loads a whole 3D scene from a file (glTF/GLB or any other format read by Assimp) and converts it into engine objects: scene graph (nodes and their matrices), meshes, materials, textures (images read with FreeImage) and lights. Assimp turns every polygon into triangles, removes points, lines and degenerate triangles (area 0) and computes the normals when the file has none. The objects belong to the engine and are deleted by <a class="el" href="#afd7e1923deb411907695c0b27114f62a">free()</a>. A relative file name is turned into an absolute path (from the current folder) before loading, so the folder of the file, where the textures are looked for, is always an absolute path too. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">fileName</td><td>name of the file </td></tr>
+    <tr><td class="paramname">fileName</td><td>name of the file (absolute path, or relative to the current folder) </td></tr>
   </table>
   </dd>
 </dl>

@@ -51,18 +51,18 @@
       <PreprocessorDefinitions>_DEBUG;GRAPHICS_ENGINE_EXPORTS;_WINDOWS;_USRDLL;ASSIMP_DLL;FREEIMAGE_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>..\dependencies\glm;..\dependencies\freeglut\include;..\dependencies\assimp\include;..\dependencies\freeimage\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\dependencies\glm;$(ProjectDir)..\dependencies\freeglut\include;$(ProjectDir)..\dependencies\assimp\include;$(ProjectDir)..\dependencies\freeimage\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <EnableUAC>false</EnableUAC>
-      <AdditionalLibraryDirectories>..\dependencies\freeglut\lib\$(Platform);..\dependencies\assimp\lib\$(Platform);..\dependencies\freeimage\lib\$(Platform)\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(ProjectDir)..\dependencies\freeglut\lib\$(Platform);$(ProjectDir)..\dependencies\assimp\lib\$(Platform);$(ProjectDir)..\dependencies\freeimage\lib\$(Platform)\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalDependencies>freeglut.lib;opengl32.lib;glu32.lib;assimp-vc143-mt.lib;FreeImage.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
-      <Command>xcopy /y /d "..\dependencies\freeglut\bin\$(Platform)\freeglut.dll" "$(OutDir)"&#xD;&#xA;xcopy /y /d "..\dependencies\assimp\bin\$(Platform)\assimp-vc143-mt.dll" "$(OutDir)"</Command>
+      <Command>xcopy /y /d "$(ProjectDir)..\dependencies\freeglut\bin\$(Platform)\freeglut.dll" "$(OutDir)"&#xD;&#xA;xcopy /y /d "$(ProjectDir)..\dependencies\assimp\bin\$(Platform)\assimp-vc143-mt.dll" "$(OutDir)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -74,7 +74,7 @@
       <PreprocessorDefinitions>NDEBUG;GRAPHICS_ENGINE_EXPORTS;_WINDOWS;_USRDLL;ASSIMP_DLL;FREEIMAGE_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>..\dependencies\glm;..\dependencies\freeglut\include;..\dependencies\assimp\include;..\dependencies\freeimage\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\dependencies\glm;$(ProjectDir)..\dependencies\freeglut\include;$(ProjectDir)..\dependencies\assimp\include;$(ProjectDir)..\dependencies\freeimage\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>
@@ -83,11 +83,12 @@
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <EnableUAC>false</EnableUAC>
-      <AdditionalLibraryDirectories>..\dependencies\freeglut\lib\$(Platform);..\dependencies\assimp\lib\$(Platform);..\dependencies\freeimage\lib\$(Platform)\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>/PDBALTPATH:%_PDB% %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalLibraryDirectories>$(ProjectDir)..\dependencies\freeglut\lib\$(Platform);$(ProjectDir)..\dependencies\assimp\lib\$(Platform);$(ProjectDir)..\dependencies\freeimage\lib\$(Platform)\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalDependencies>freeglut.lib;opengl32.lib;glu32.lib;assimp-vc143-mt.lib;FreeImage.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <PostBuildEvent>
-      <Command>xcopy /y /d "..\dependencies\freeglut\bin\$(Platform)\freeglut.dll" "$(OutDir)"&#xD;&#xA;xcopy /y /d "..\dependencies\assimp\bin\$(Platform)\assimp-vc143-mt.dll" "$(OutDir)"</Command>
+      <Command>xcopy /y /d "$(ProjectDir)..\dependencies\freeglut\bin\$(Platform)\freeglut.dll" "$(OutDir)"&#xD;&#xA;xcopy /y /d "$(ProjectDir)..\dependencies\assimp\bin\$(Platform)\assimp-vc143-mt.dll" "$(OutDir)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>

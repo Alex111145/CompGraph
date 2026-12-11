@@ -115,7 +115,7 @@ struct Eng::Base::Reserved
  * shininess are copied when the file has them (otherwise the default values of Material stay).
  * Ambient: the color of the file if there is one, otherwise 0.2 times the diffuse color (glTF has no ambient color).
  * @param fileMaterial material read by Assimp
- * @param folder folder of the 3D file
+ * @param folder folder of the 3D file (absolute path)
  * @return new material (a Texture if the material of the file has a diffuse texture)
  */
 Eng::Material *Eng::Base::Reserved::loadMaterial(const aiMaterial *fileMaterial, const std::filesystem::path &folder)
@@ -648,7 +648,9 @@ int ENG_API Eng::Base::getWindowWidth() const
  * scene graph (nodes and their matrices), meshes, materials, textures (images read with FreeImage) and lights. Assimp turns every polygon into triangles,
  * removes points, lines and degenerate triangles (area 0) and computes the normals when the file has none.
  * The objects belong to the engine and are deleted by free().
- * @param fileName name of the file
+ * A relative file name is turned into an absolute path (from the current folder) before loading, so the folder of the
+ * file, where the textures are looked for, is always an absolute path too.
+ * @param fileName name of the file (absolute path, or relative to the current folder)
  * @return root node of the loaded scene, or nullptr on error
  */
 Eng::Node ENG_API *Eng::Base::load(const std::string &fileName)
@@ -659,25 +661,28 @@ Eng::Node ENG_API *Eng::Base::load(const std::string &fileName)
       return nullptr;
    }
 
+   std::filesystem::path filePath = std::filesystem::absolute(fileName).lexically_normal();
+   std::string fullName = filePath.string();
+
    Assimp::Importer importer;
    importer.SetPropertyInteger(AI_CONFIG_PP_FD_REMOVE, 1);
    importer.SetPropertyInteger(AI_CONFIG_PP_SBP_REMOVE, aiPrimitiveType_POINT | aiPrimitiveType_LINE);
-   const aiScene *fileScene = importer.ReadFile(fileName.c_str(), aiProcess_Triangulate | aiProcess_JoinIdenticalVertices |
+   const aiScene *fileScene = importer.ReadFile(fullName.c_str(), aiProcess_Triangulate | aiProcess_JoinIdenticalVertices |
       aiProcess_FindDegenerates | aiProcess_SortByPType | aiProcess_GenSmoothNormals);
    if (fileScene == nullptr || fileScene->mRootNode == nullptr)
    {
-      std::cout << "ERROR: unable to load " << fileName << " (" << importer.GetErrorString() << ")" << std::endl;
+      std::cout << "ERROR: unable to load " << fullName << " (" << importer.GetErrorString() << ")" << std::endl;
       return nullptr;
    }
 
-   std::filesystem::path folder = std::filesystem::path(fileName).parent_path();
+   std::filesystem::path folder = filePath.parent_path();
    std::vector<Material *> materials;
    for (unsigned int i = 0; i < fileScene->mNumMaterials; i++)
       materials.push_back(reserved->loadMaterial(fileScene->mMaterials[i], folder));
 
    Node *root = reserved->loadNode(fileScene, fileScene->mRootNode, materials);
 
-   std::cout << "[>] " << fileName << " loaded: " << fileScene->mNumMeshes << " meshes, " << fileScene->mNumMaterials
+   std::cout << "[>] " << fullName << " loaded: " << fileScene->mNumMeshes << " meshes, " << fileScene->mNumMaterials
              << " materials, " << fileScene->mNumLights << " lights" << std::endl;
    return root;
 }
