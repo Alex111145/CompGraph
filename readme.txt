@@ -70,6 +70,8 @@ sudo apt install g++ make freeglut3-dev libglu1-mesa-dev libassimp-dev libfreeim
 make
 LD_LIBRARY_PATH="$PWD/engine/bin/Release" "$PWD/client/bin/Release/client"
 The Makefiles use absolute paths (from the folder of each Makefile), so make -f <folder>/Makefile works from any folder.
+The Release build defines NDEBUG (as the Release of Visual Studio does): the GLM asserts are off, so no source path is
+written into client and libengine.so.
 (Code::Blocks: open cg_Gervasini_Alessio.workspace; the include and library folders use $(PROJECT_DIR))
 
 Ready-made executables
