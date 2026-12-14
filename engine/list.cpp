@@ -19,6 +19,7 @@
 
    // C/C++:
    #include <algorithm>
+   #include <cmath>
    #include <limits>
 
 
@@ -89,118 +90,222 @@ void ENG_API Eng::List::render(const glm::mat4 &cameraInverseMatrix) const
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
- * Renders the planar shadows of the meshes on the floor, lit by a point light (Superbible: projected planar shadows).
- * The floor is the plane y = h, where h is the height of the lowest flat (horizontal) mesh in world coordinates, or the
- * lowest y of all the meshes if no mesh is flat. Each mesh is drawn again,
- * flattened on the floor by the shadow matrix, in 70% opaque black. First the flat meshes lying on the floor are
- * drawn again only into the stencil buffer (value 1, no color): the shadows are then drawn only where the stencil is 1,
- * so they never go outside the floor, and each pixel gets darker only once (the stencil becomes 2), even where the
- * shadows of two meshes overlap. The polygon offset keeps the shadow in front of the floor in the depth buffer. A mesh casts no shadow if it is flat (the floor itself), if it is not completely
- * below the light or if it contains the light (e.g. the glowing sphere around it).
+ * Renders the planar shadows cast by point lights (Superbible: projected planar shadows, with the stencil buffer) on the
+ * large horizontal surfaces of the scene, such as the floor and the top of a table. A surface in the shadow of a light
+ * is drawn again without that light, so it keeps the light of the others.
+ * The receivers are found from the geometry, in world coordinates: the faces that are horizontal (their three vertices at
+ * the same height) and turned upwards are grouped by height into planes y = h, and a plane receives shadows if its area
+ * is at least 0.5% of the largest one (floor, top of the table, seat of the chair, top of the bed frame). Each bit of the stencil buffer has a meaning: bit 7 marks the pixels of the plane
+ * being processed, bit k (k = 0 to 6) the pixels in the shadow of the k-th shadow light. For each light and each plane
+ * below it, the faces of the plane are drawn into the stencil only (bit 7 set where they are visible); then the faces
+ * between the plane and the light (all three vertices not below the plane and below the light) whose shadow can fall on
+ * the plane (the rectangle in x and z around the flattened face meets the rectangle around the plane) are drawn flattened
+ * on the plane by the shadow matrix, setting bit k only where bit 7 is set, so the shadow never goes outside the surface;
+ * then bit 7 is cleared. Only these faces are projected, because the projection from a point light is valid only for
+ * the points between the light and the plane; the polygon offset keeps the flattened faces in front of the surface in
+ * the depth buffer. At the end, for each combination of shadow bits, the receiver faces are drawn again with their
+ * material, with the lights of that combination switched off, only where the stencil holds exactly that combination.
+ * The meshes that surround a light (bulb, shade, sphere) cast no shadow of that light; lights that are switched off
+ * cast no shadow; at most 7 lights cast shadows.
  * @param cameraInverseMatrix inverse of the camera matrix in world coordinates
- * @param light light that casts the shadows (no shadows if nullptr, switched off or not in the list)
+ * @param shadowLights lights that cast shadows, each one with the meshes around it
  */
-void ENG_API Eng::List::renderShadows(const glm::mat4 &cameraInverseMatrix, const Light *light) const
+void ENG_API Eng::List::renderShadows(const glm::mat4 &cameraInverseMatrix, const std::vector<ShadowLight> &shadowLights) const
 {
-   if (light == nullptr || !light->isEnabled())
+   const float flatness = 0.001f;
+   const float minimumAreaRatio = 0.005f;
+   const size_t maximumShadowLights = 7;
+   const GLuint receiverBit = 0x80;
+
+   /**
+    * @brief Shadow light switched on, with its position.
+    */
+   struct ActiveLight
+   {
+      const ShadowLight *shadowLight;   ///< Light with the meshes around it
+      glm::vec3 position;               ///< Position of the light, in world coordinates
+   };
+
+   /**
+    * @brief Horizontal plane y = height made of the horizontal faces turned upwards at that height.
+    */
+   struct ReceiverPlane
+   {
+      float height;                                   ///< Height of the plane, in world coordinates
+      float area;                                     ///< Total area of its faces
+      glm::vec2 minimum;                              ///< Smallest x and z of its faces, in world coordinates
+      glm::vec2 maximum;                              ///< Largest x and z of its faces, in world coordinates
+      std::vector<std::vector<unsigned int>> faces;   ///< Its faces, for each instance (same index as in instances)
+   };
+
+   std::vector<ActiveLight> lights;
+   for (const ShadowLight &shadowLight : shadowLights)
+   {
+      if (shadowLight.light == nullptr || !shadowLight.light->isEnabled() || shadowLight.light->getLightNumber() < 0)
+         continue;
+      for (const Instance &instance : instances)
+         if (instance.nodePtr == shadowLight.light && lights.size() < maximumShadowLights)
+            lights.push_back({ &shadowLight, glm::vec3(instance.nodeWorldMatrix[3]) });
+   }
+   if (lights.empty())
       return;
 
-   bool lightFound = false;
-   glm::vec3 lightPosition(0.0f);
-   float floorHeight = std::numeric_limits<float>::max();
-   float lowestHeight = std::numeric_limits<float>::max();
-   std::vector<glm::vec3> boxMinimum(instances.size()), boxMaximum(instances.size());
-   std::vector<bool> flat(instances.size(), false);
+   std::vector<std::vector<glm::vec3>> worldPositions(instances.size());
+   std::vector<std::vector<float>> faceLowest(instances.size()), faceHighest(instances.size());
+   std::vector<ReceiverPlane> planes;
    for (size_t i = 0; i < instances.size(); i++)
    {
-      if (instances[i].nodePtr == light)
-      {
-         lightPosition = glm::vec3(instances[i].nodeWorldMatrix[3]);
-         lightFound = true;
-      }
-
       const Mesh *mesh = dynamic_cast<const Mesh *>(instances[i].nodePtr);
-      if (mesh == nullptr || mesh->getBoxMinimum().x > mesh->getBoxMaximum().x)
+      if (mesh == nullptr)
          continue;
 
-      boxMinimum[i] = glm::vec3(std::numeric_limits<float>::max());
-      boxMaximum[i] = glm::vec3(-std::numeric_limits<float>::max());
-      for (int corner = 0; corner < 8; corner++)
+      worldPositions[i].reserve(mesh->getPositions().size());
+      for (const glm::vec3 &position : mesh->getPositions())
+         worldPositions[i].push_back(glm::vec3(instances[i].nodeWorldMatrix * glm::vec4(position, 1.0f)));
+
+      const std::vector<glm::uvec3> &faces = mesh->getFaces();
+      faceLowest[i].resize(faces.size());
+      faceHighest[i].resize(faces.size());
+      for (unsigned int f = 0; f < faces.size(); f++)
       {
-         glm::vec3 point((corner & 1) ? mesh->getBoxMaximum().x : mesh->getBoxMinimum().x,
-                         (corner & 2) ? mesh->getBoxMaximum().y : mesh->getBoxMinimum().y,
-                         (corner & 4) ? mesh->getBoxMaximum().z : mesh->getBoxMinimum().z);
-         glm::vec3 worldPoint = glm::vec3(instances[i].nodeWorldMatrix * glm::vec4(point, 1.0f));
-         boxMinimum[i] = glm::min(boxMinimum[i], worldPoint);
-         boxMaximum[i] = glm::max(boxMaximum[i], worldPoint);
+         const glm::vec3 &a = worldPositions[i][faces[f][0]];
+         const glm::vec3 &b = worldPositions[i][faces[f][1]];
+         const glm::vec3 &c = worldPositions[i][faces[f][2]];
+         faceLowest[i][f] = std::min({ a.y, b.y, c.y });
+         faceHighest[i][f] = std::max({ a.y, b.y, c.y });
+
+         glm::vec3 normal = glm::cross(b - a, c - a);
+         if (faceHighest[i][f] - faceLowest[i][f] >= flatness || normal.y <= 0.0f)
+            continue;
+         float height = (a.y + b.y + c.y) / 3.0f;
+         auto plane = std::find_if(planes.begin(), planes.end(),
+                                   [height, flatness](const ReceiverPlane &receiver) { return std::abs(receiver.height - height) < flatness; });
+         if (plane == planes.end())
+         {
+            planes.push_back({ height, 0.0f, glm::vec2(std::numeric_limits<float>::max()), glm::vec2(-std::numeric_limits<float>::max()),
+                               std::vector<std::vector<unsigned int>>(instances.size()) });
+            plane = planes.end() - 1;
+         }
+         plane->area += 0.5f * glm::length(normal);
+         for (const glm::vec3 &corner : { a, b, c })
+         {
+            plane->minimum = glm::min(plane->minimum, glm::vec2(corner.x, corner.z));
+            plane->maximum = glm::max(plane->maximum, glm::vec2(corner.x, corner.z));
+         }
+         plane->faces[i].push_back(f);
       }
-      lowestHeight = std::min(lowestHeight, boxMinimum[i].y);
-      flat[i] = boxMaximum[i].y - boxMinimum[i].y < 0.001f;
-      if (flat[i])
-         floorHeight = std::min(floorHeight, boxMinimum[i].y);
    }
-   if (floorHeight == std::numeric_limits<float>::max())
-      floorHeight = lowestHeight;
 
-   if (!lightFound || floorHeight == std::numeric_limits<float>::max() || lightPosition.y <= floorHeight)
+   float largestArea = 0.0f;
+   for (const ReceiverPlane &plane : planes)
+      largestArea = std::max(largestArea, plane.area);
+   planes.erase(std::remove_if(planes.begin(), planes.end(),
+                               [largestArea, minimumAreaRatio](const ReceiverPlane &plane) { return plane.area < minimumAreaRatio * largestArea; }),
+                planes.end());
+   if (planes.empty())
       return;
-
-   glm::vec4 plane(0.0f, 1.0f, 0.0f, -floorHeight);
-   glm::vec4 lightPoint(lightPosition, 1.0f);
-   float dot = glm::dot(plane, lightPoint);
-   glm::mat4 shadowMatrix;
-   for (int column = 0; column < 4; column++)
-      for (int row = 0; row < 4; row++)
-         shadowMatrix[column][row] = (column == row ? dot : 0.0f) - lightPoint[row] * plane[column];
 
    glDisable(GL_LIGHTING);
    glDisable(GL_TEXTURE_2D);
    glDisable(GL_ALPHA_TEST);
    glDisable(GL_CULL_FACE);
-   glEnable(GL_BLEND);
-   glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-   glColor4f(0.0f, 0.0f, 0.0f, 0.7f);
-   glEnable(GL_POLYGON_OFFSET_FILL);
-   glPolygonOffset(-1.0f, -1.0f);
-   glDepthMask(GL_FALSE);
-   glClear(GL_STENCIL_BUFFER_BIT);
-   glEnable(GL_STENCIL_TEST);
-
    glColorMask(GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE);
-   glDepthFunc(GL_LEQUAL);
-   glStencilFunc(GL_ALWAYS, 1, 0xFF);
+   glDepthMask(GL_FALSE);
+   glPolygonOffset(-1.0f, -1.0f);
+   glEnable(GL_STENCIL_TEST);
+   glClearStencil(0);
+   glStencilMask(0xFF);
+   glClear(GL_STENCIL_BUFFER_BIT);
    glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE);
-   for (size_t i = 0; i < instances.size(); i++)
+
+   for (size_t k = 0; k < lights.size(); k++)
    {
-      const Mesh *mesh = dynamic_cast<const Mesh *>(instances[i].nodePtr);
-      if (mesh == nullptr || mesh->getBoxMinimum().x > mesh->getBoxMaximum().x)
-         continue;
-      if (flat[i] && boxMaximum[i].y - floorHeight < 0.001f)
-         mesh->renderGeometry(cameraInverseMatrix * instances[i].nodeWorldMatrix);
+      const GLuint lightBit = 1u << k;
+      glm::vec4 lightPoint(lights[k].position, 1.0f);
+      for (const ReceiverPlane &plane : planes)
+      {
+         if (plane.height >= lights[k].position.y)
+            continue;
+
+         glm::vec4 planeEquation(0.0f, 1.0f, 0.0f, -plane.height);
+         float dot = glm::dot(planeEquation, lightPoint);
+         glm::mat4 shadowMatrix;
+         for (int column = 0; column < 4; column++)
+            for (int row = 0; row < 4; row++)
+               shadowMatrix[column][row] = (column == row ? dot : 0.0f) - lightPoint[row] * planeEquation[column];
+
+         glStencilMask(receiverBit);
+         glStencilFunc(GL_ALWAYS, receiverBit, receiverBit);
+         glDepthFunc(GL_LEQUAL);
+         for (size_t i = 0; i < instances.size(); i++)
+            if (!plane.faces[i].empty())
+               static_cast<const Mesh *>(instances[i].nodePtr)->renderFaceShapes(cameraInverseMatrix * instances[i].nodeWorldMatrix, plane.faces[i]);
+
+         glStencilMask(lightBit);
+         glStencilFunc(GL_EQUAL, receiverBit | lightBit, receiverBit);
+         glDepthFunc(GL_LESS);
+         glEnable(GL_POLYGON_OFFSET_FILL);
+         const std::vector<const Node *> &ignoredMeshes = lights[k].shadowLight->ignoredMeshes;
+         for (size_t i = 0; i < instances.size(); i++)
+         {
+            const Mesh *mesh = dynamic_cast<const Mesh *>(instances[i].nodePtr);
+            if (mesh == nullptr || std::find(ignoredMeshes.begin(), ignoredMeshes.end(), mesh) != ignoredMeshes.end())
+               continue;
+
+            const glm::vec3 &light = lights[k].position;
+            const std::vector<glm::uvec3> &faces = mesh->getFaces();
+            std::vector<unsigned int> casters;
+            for (unsigned int f = 0; f < faces.size(); f++)
+            {
+               if (faceLowest[i][f] <= plane.height - flatness || faceHighest[i][f] < plane.height + flatness ||
+                   faceHighest[i][f] >= light.y)
+                  continue;
+               glm::vec2 shadowMinimum(std::numeric_limits<float>::max()), shadowMaximum(-std::numeric_limits<float>::max());
+               for (int corner = 0; corner < 3; corner++)
+               {
+                  const glm::vec3 &point = worldPositions[i][faces[f][corner]];
+                  float scale = (light.y - plane.height) / (light.y - point.y);
+                  glm::vec2 shadowPoint(light.x + (point.x - light.x) * scale, light.z + (point.z - light.z) * scale);
+                  shadowMinimum = glm::min(shadowMinimum, shadowPoint);
+                  shadowMaximum = glm::max(shadowMaximum, shadowPoint);
+               }
+               if (glm::all(glm::lessThanEqual(shadowMinimum, plane.maximum)) && glm::all(glm::greaterThanEqual(shadowMaximum, plane.minimum)))
+                  casters.push_back(f);
+            }
+            if (!casters.empty())
+               mesh->renderFaceShapes(cameraInverseMatrix * shadowMatrix * instances[i].nodeWorldMatrix, casters);
+         }
+         glDisable(GL_POLYGON_OFFSET_FILL);
+
+         glStencilMask(receiverBit);
+         glClear(GL_STENCIL_BUFFER_BIT);
+      }
    }
+
    glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
-   glDepthFunc(GL_LESS);
-
-   glStencilFunc(GL_EQUAL, 1, 0xFF);
-   glStencilOp(GL_KEEP, GL_KEEP, GL_INCR);
-
-   for (size_t i = 0; i < instances.size(); i++)
+   glEnable(GL_LIGHTING);
+   glEnable(GL_CULL_FACE);
+   glDepthFunc(GL_LEQUAL);
+   glStencilMask(0x00);
+   glStencilOp(GL_KEEP, GL_KEEP, GL_KEEP);
+   const GLuint allLightBits = (1u << lights.size()) - 1u;
+   for (GLuint shadowed = 1; shadowed <= allLightBits; shadowed++)
    {
-      const Mesh *mesh = dynamic_cast<const Mesh *>(instances[i].nodePtr);
-      if (mesh == nullptr || mesh->getBoxMinimum().x > mesh->getBoxMaximum().x)
-         continue;
-      bool belowLight = boxMaximum[i].y < lightPosition.y;
-      bool containsLight = glm::all(glm::greaterThanEqual(lightPosition, boxMinimum[i])) &&
-                           glm::all(glm::lessThanEqual(lightPosition, boxMaximum[i]));
-      if (flat[i] || !belowLight || containsLight)
-         continue;
-      mesh->renderGeometry(cameraInverseMatrix * shadowMatrix * instances[i].nodeWorldMatrix);
+      for (size_t k = 0; k < lights.size(); k++)
+         if (shadowed & (1u << k))
+            glDisable(GL_LIGHT0 + lights[k].shadowLight->light->getLightNumber());
+      glStencilFunc(GL_EQUAL, shadowed, allLightBits);
+      for (const ReceiverPlane &plane : planes)
+         for (size_t i = 0; i < instances.size(); i++)
+            if (!plane.faces[i].empty())
+               static_cast<const Mesh *>(instances[i].nodePtr)->renderFaces(cameraInverseMatrix * instances[i].nodeWorldMatrix, plane.faces[i]);
+      for (size_t k = 0; k < lights.size(); k++)
+         if (shadowed & (1u << k))
+            glEnable(GL_LIGHT0 + lights[k].shadowLight->light->getLightNumber());
    }
 
    glDisable(GL_STENCIL_TEST);
+   glStencilMask(0xFF);
    glDepthMask(GL_TRUE);
-   glDisable(GL_POLYGON_OFFSET_FILL);
-   glDisable(GL_BLEND);
-   glEnable(GL_CULL_FACE);
-   glEnable(GL_LIGHTING);
+   glDepthFunc(GL_LESS);
 }

@@ -59,7 +59,7 @@ struct Eng::Base::Reserved
    bool smoothShading;   ///< True for Gouraud shading (GL_SMOOTH), false for flat shading (GL_FLAT)
 
    // Shadows:
-   const Light *shadowLight;   ///< Light that casts the shadows on the floor (nullptr = no shadows)
+   std::vector<List::ShadowLight> shadowLights;   ///< Lights that cast shadows (empty = no shadows)
 
    // Window:
    int width;        ///< Window width, in pixels
@@ -73,7 +73,7 @@ struct Eng::Base::Reserved
    /**
     * Constructor.
     */
-   Reserved() : initFlag{ false }, running{ false }, wireframe{ false }, smoothShading{ true }, shadowLight{ nullptr },
+   Reserved() : initFlag{ false }, running{ false }, wireframe{ false }, smoothShading{ true },
       width{ 0 }, height{ 1 }
    {}
 
@@ -441,7 +441,7 @@ bool ENG_API Eng::Base::free()
    }
 
    reserved->loadedObjects.clear();
-   reserved->shadowLight = nullptr;
+   reserved->shadowLights.clear();
    FreeImage_DeInitialise();
    glutExit();
    reserved->running = false;
@@ -744,10 +744,12 @@ bool ENG_API Eng::Base::isSmoothShading() const
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
- * Chooses the light that casts the shadows of the scene on the floor (see List::renderShadows()).
- * @param light light that casts the shadows (nullptr = no shadows)
+ * Adds a light that casts the shadows of the scene on the large horizontal surfaces, such as the floor and the
+ * top of a table (see List::renderShadows()).
+ * @param light light that casts the shadows (nullptr is ignored)
+ * @param ignoredMeshes meshes that surround the light (bulb, shade, sphere): they cast no shadow of their own
  */
-void ENG_API Eng::Base::setShadowLight(const Light *light)
+void ENG_API Eng::Base::addShadowLight(const Light *light, const std::vector<Mesh *> &ignoredMeshes)
 {
    if (!reserved->initFlag)
    {
@@ -755,14 +757,15 @@ void ENG_API Eng::Base::setShadowLight(const Light *light)
       return;
    }
 
-   reserved->shadowLight = light;
+   if (light != nullptr)
+      reserved->shadowLights.push_back({ light, std::vector<const Node *>(ignoredMeshes.begin(), ignoredMeshes.end()) });
 }
 
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
  * Renders a list seen from a camera: loads the projection matrix of the camera, then renders the list
- * with the inverse camera matrix and, if a shadow light is set, the shadows of the list on the floor.
+ * with the inverse camera matrix and the shadows cast by the shadow lights (see addShadowLight()).
  * @param camera camera used to look at the scene
  * @param list list of the nodes to render, already filled with List::pass()
  */
@@ -777,8 +780,7 @@ void ENG_API Eng::Base::render(const Camera &camera, const List &list)
    glMatrixMode(GL_MODELVIEW);
    glm::mat4 cameraInverseMatrix = camera.getInverseMatrix();
    list.render(cameraInverseMatrix);
-   if (reserved->shadowLight != nullptr)
-      list.renderShadows(cameraInverseMatrix, reserved->shadowLight);
+   list.renderShadows(cameraInverseMatrix, reserved->shadowLights);
 }
 
 

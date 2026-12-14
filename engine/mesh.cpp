@@ -105,6 +105,29 @@ const Eng::Material ENG_API *Eng::Mesh::getMaterial() const
 }
 
 
+// Geometry access:
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
+ * Gets the vertex list.
+ * @return position of each vertex, in object coordinates
+ */
+const std::vector<glm::vec3> ENG_API &Eng::Mesh::getPositions() const
+{
+   return positions;
+}
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
+ * Gets the face list.
+ * @return the faces, each one given by the indices of its 3 vertices in the vertex list
+ */
+const std::vector<glm::uvec3> ENG_API &Eng::Mesh::getFaces() const
+{
+   return faces;
+}
+
+
 // Bounding box:
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
@@ -162,17 +185,47 @@ void ENG_API Eng::Mesh::render(const glm::mat4 &modelViewMatrix) const
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /**
- * Loads the modelview matrix and draws only the shape of the faces, without normals, texture coordinates and material.
- * Used for the shadows: the color is the current one, set before by the caller.
+ * Like render(), but draws only some faces, with their material, normals and texture coordinates.
+ * Used for the shadows: the surfaces in shadow are drawn again with the lights that do not reach them switched off.
  * @param modelViewMatrix matrix that brings the object coordinates into eye coordinates
+ * @param faceIndices indices of the faces to draw, in the face list
  */
-void ENG_API Eng::Mesh::renderGeometry(const glm::mat4 &modelViewMatrix) const
+void ENG_API Eng::Mesh::renderFaces(const glm::mat4 &modelViewMatrix, const std::vector<unsigned int> &faceIndices) const
+{
+   Node::render(modelViewMatrix);
+
+   static const Material defaultMaterial("default material");
+   if (material != nullptr)
+      material->render(modelViewMatrix);
+   else
+      defaultMaterial.render(modelViewMatrix);
+
+   glBegin(GL_TRIANGLES);
+   for (unsigned int faceIndex : faceIndices)
+      for (int corner = 0; corner < 3; corner++)
+      {
+         glNormal3fv(glm::value_ptr(normals[faces[faceIndex][corner]]));
+         glTexCoord2fv(glm::value_ptr(texCoords[faces[faceIndex][corner]]));
+         glVertex3fv(glm::value_ptr(positions[faces[faceIndex][corner]]));
+      }
+   glEnd();
+}
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/**
+ * Loads the modelview matrix and draws only the shape of some faces, without normals, texture coordinates and material.
+ * Used for the shadows, to mark pixels in the stencil buffer.
+ * @param modelViewMatrix matrix that brings the object coordinates into eye coordinates
+ * @param faceIndices indices of the faces to draw, in the face list
+ */
+void ENG_API Eng::Mesh::renderFaceShapes(const glm::mat4 &modelViewMatrix, const std::vector<unsigned int> &faceIndices) const
 {
    Node::render(modelViewMatrix);
 
    glBegin(GL_TRIANGLES);
-   for (const glm::uvec3 &face : faces)
+   for (unsigned int faceIndex : faceIndices)
       for (int corner = 0; corner < 3; corner++)
-         glVertex3fv(glm::value_ptr(positions[face[corner]]));
+         glVertex3fv(glm::value_ptr(positions[faces[faceIndex][corner]]));
    glEnd();
 }

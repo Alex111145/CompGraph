@@ -53,8 +53,12 @@ Textures: RGB and RGBA images through FreeImage, linear filtering when enlarged 
 
 Shadows
 -------
-The sphere light casts planar shadows of the furniture on the floor (projected shadow matrix
-and stencil buffer, so the shadows stay on the floor and never get darker twice).
+The sphere light and the desk lamp light cast planar shadows (projected shadow matrix and stencil
+buffer) on the large horizontal surfaces of the scene: the floor, the top of the desk, the seat of the
+chair and the top of the bed frame. These surfaces are found from the geometry (horizontal faces turned
+upwards, grouped by height). Each bit of the stencil tells which lights are blocked at a pixel, and the
+surface is drawn again there with only those lights switched off, so it keeps the light of the others.
+The meshes around a light (bulb, shade, sphere) cast no shadow of it; a light switched off casts none.
 
 Build on Windows (Visual Studio 2022, x64)
 ------------------------------------------

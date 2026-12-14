@@ -42,13 +42,18 @@ public: //
    void setMaterial(const Material *material);
    const Material *getMaterial() const;
 
+   // Geometry access:
+   const std::vector<glm::vec3> &getPositions() const;
+   const std::vector<glm::uvec3> &getFaces() const;
+
    // Bounding box:
    const glm::vec3 &getBoxMinimum() const;
    const glm::vec3 &getBoxMaximum() const;
 
    // Rendering:
    void render(const glm::mat4 &modelViewMatrix) const override;
-   void renderGeometry(const glm::mat4 &modelViewMatrix) const;
+   void renderFaces(const glm::mat4 &modelViewMatrix, const std::vector<unsigned int> &faceIndices) const;
+   void renderFaceShapes(const glm::mat4 &modelViewMatrix, const std::vector<unsigned int> &faceIndices) const;
 
 
 ///////////

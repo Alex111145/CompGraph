@@ -1,0 +1,10 @@
+<map id="Eng::List::ShadowLight" name="Eng::List::ShadowLight">
+<area shape="rect" id="Node000001" title="Light that casts shadows, with the meshes around it that cast no shadow of their own." alt="" coords="5,252,162,278"/>
+<area shape="rect" id="Node000002" href="$class_eng_1_1_light.html" title="Scene graph node that emits light. Its position and direction come from its matrix: the light sits at..." alt="" coords="43,155,124,181"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="86,195,86,252,81,251,81,198"/>
+<area shape="rect" id="Node000003" href="$class_eng_1_1_node.html" title="Scene graph node: has its own matrix (relative to the parent), one parent and a list of children...." alt="" coords="42,80,125,106"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="84,119,86,156,81,155,83,124"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="140,85,152,93,143,101,127,103,125,98,141,96,147,93,141,90"/>
+<area shape="rect" id="Node000004" href="$class_eng_1_1_object.html" title="Abstract base class: gives every object a unique id and a name, and declares the render method." alt="" coords="38,5,129,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="84,44,86,80,81,80,83,49"/>
+</map>

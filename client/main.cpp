@@ -353,7 +353,8 @@ void mouseMotionCallback(int mouseX, int mouseY)
  * around the scene from its bounding box, and renders it through a list until the window is closed. The lights come from the file: the light of the desk lamp and the light of the sphere in front of the
  * bed are looked up by name, with the meshes that glow around them, to switch them on and off. The sphere with its light is
  * the dynamic light (Series 5: omni light moved with the keyboard, with a little sphere at the same place): the user moves
- * it and it casts the shadows of the scene on the floor. If the file has no such light, a default omni light is created
+ * it. The sphere light and the lamp light cast the shadows of the scene on the large horizontal surfaces (floor, top of
+ * the desk, seat of the chair). If the file has no such light, a default omni light is created
  * instead, so the viewer always has a dynamic light.
  * @param argc number of command-line arguments passed
  * @param argv array containing up to argc passed arguments
@@ -413,7 +414,8 @@ int main(int argc, char *argv[])
       dynamicLight = defaultLight.get();
       dynamicLightNode = dynamicLight;
    }
-   eng.setShadowLight(dynamicLight);
+   eng.addShadowLight(dynamicLight, ceilingLight.glowMeshes);
+   eng.addShadowLight(lampLight.light, lampLight.glowMeshes);
 
    Eng::List list("list");
    std::chrono::steady_clock::time_point previousTime = std::chrono::steady_clock::now();

@@ -6,7 +6,7 @@ var searchData=
   ['legend_3',['legend',['../main_8cpp.html#a5b6996fa17b3505a5c918827fc976af8',1,'main.cpp']]],
   ['lib_5fname_4',['LIB_NAME',['../engine_8h.html#a6e43beaa714b1bf01ce2271440786e38',1,'engine.h']]],
   ['light_5',['Light',['../class_eng_1_1_light.html',1,'Eng::Light'],['../class_eng_1_1_light.html#ac8108a24cd1001d3584982c722bba3cd',1,'Eng::Light::Light()']]],
-  ['light_6',['light',['../struct_switchable_light.html#aa81cba0b8e9be68f03a0d58495927250',1,'SwitchableLight']]],
+  ['light_6',['light',['../struct_eng_1_1_list_1_1_shadow_light.html#a422faa575394f28c65e8a1af1095de78',1,'Eng::List::ShadowLight::light'],['../struct_switchable_light.html#aa81cba0b8e9be68f03a0d58495927250',1,'SwitchableLight::light']]],
   ['light_2ecpp_7',['light.cpp',['../light_8cpp.html',1,'']]],
   ['light_2eh_8',['light.h',['../light_8h.html',1,'']]],
   ['lightnumber_9',['lightNumber',['../class_eng_1_1_light.html#a81e7925b0cd6245f47dfae4fc37c05ab',1,'Eng::Light']]],

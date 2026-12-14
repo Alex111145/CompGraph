@@ -51,6 +51,7 @@ public: //
    void setAttenuation(float constant, float linear, float quadratic);
    void setEnabled(bool enabled);
    bool isEnabled() const;
+   int getLightNumber() const;
 
    // Rendering:
    void render(const glm::mat4 &modelViewMatrix) const override;

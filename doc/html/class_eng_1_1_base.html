@@ -144,7 +144,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a0161b3227601a96867528fc126fcd5c8" id="r_a0161b3227601a96867528fc126fcd5c8"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a0161b3227601a96867528fc126fcd5c8">isWireframe</a> () const</td></tr>
 <tr class="memitem:a196225e974118daef97b8a7c1c831ebe" id="r_a196225e974118daef97b8a7c1c831ebe"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a196225e974118daef97b8a7c1c831ebe">setSmoothShading</a> (bool enabled)</td></tr>
 <tr class="memitem:afdeee355bf997618deb528d1b244c7ef" id="r_afdeee355bf997618deb528d1b244c7ef"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#afdeee355bf997618deb528d1b244c7ef">isSmoothShading</a> () const</td></tr>
-<tr class="memitem:a9637d841ff4805a0a4054bf8cbffd398" id="r_a9637d841ff4805a0a4054bf8cbffd398"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a9637d841ff4805a0a4054bf8cbffd398">setShadowLight</a> (const <a class="el" href="class_eng_1_1_light.html">Light</a> *light)</td></tr>
+<tr class="memitem:a28b60cd544b23d78dbfa253c0b7f3742" id="r_a28b60cd544b23d78dbfa253c0b7f3742"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a28b60cd544b23d78dbfa253c0b7f3742">addShadowLight</a> (const <a class="el" href="class_eng_1_1_light.html">Light</a> *light, const std::vector&lt; <a class="el" href="class_eng_1_1_mesh.html">Mesh</a> * &gt; &amp;ignoredMeshes={})</td></tr>
 <tr class="memitem:a1dce6b6e19ae98c455322e6cba3be884" id="r_a1dce6b6e19ae98c455322e6cba3be884"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1dce6b6e19ae98c455322e6cba3be884">render</a> (const <a class="el" href="class_eng_1_1_camera.html">Camera</a> &amp;camera, const <a class="el" href="class_eng_1_1_list.html">List</a> &amp;list)</td></tr>
 <tr class="memitem:ad2ad6927afad970ffc3a096be2a18dd6" id="r_ad2ad6927afad970ffc3a096be2a18dd6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad2ad6927afad970ffc3a096be2a18dd6">drawText</a> (const std::string &amp;text, int x, int y, const glm::vec3 &amp;color)</td></tr>
 </table><table class="memberdecls">
@@ -250,6 +250,34 @@ Private Attributes</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a28b60cd544b23d78dbfa253c0b7f3742" name="a28b60cd544b23d78dbfa253c0b7f3742"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a28b60cd544b23d78dbfa253c0b7f3742">&#9670;&#160;</a></span>addShadowLight()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="engine_8h.html#a2ef14742296b6d1fdaf5e70dfdd60996">ENG_API</a> Eng::Base::addShadowLight </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="class_eng_1_1_light.html">Light</a> *</td>          <td class="paramname"><span class="paramname"><em>light</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="class_eng_1_1_mesh.html">Mesh</a> * &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>ignoredMeshes</em></span><span class="paramdefsep"> = </span><span class="paramdefval">{}</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Adds a light that casts the shadows of the scene on the large horizontal surfaces, such as the floor and the top of a table (see <a class="el" href="class_eng_1_1_list.html#a5eb0d58ad07e4b7a523aa714b0dd8ccd">List::renderShadows()</a>). </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">light</td><td>light that casts the shadows (nullptr is ignored) </td></tr>
+    <tr><td class="paramname">ignoredMeshes</td><td>meshes that surround the light (bulb, shade, sphere): they cast no shadow of their own </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a69cfa13a646a2034902058d9f8a43714" name="a69cfa13a646a2034902058d9f8a43714"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a69cfa13a646a2034902058d9f8a43714">&#9670;&#160;</a></span>clearWindow()</h2>
 
@@ -596,7 +624,7 @@ Private Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Renders a list seen from a camera: loads the projection matrix of the camera, then renders the list with the inverse camera matrix and, if a shadow light is set, the shadows of the list on the floor. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Renders a list seen from a camera: loads the projection matrix of the camera, then renders the list with the inverse camera matrix and the shadows cast by the shadow lights (see <a class="el" href="#a28b60cd544b23d78dbfa253c0b7f3742">addShadowLight()</a>). </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">camera</td><td>camera used to look at the scene </td></tr>
     <tr><td class="paramname">list</td><td>list of the nodes to render, already filled with <a class="el" href="class_eng_1_1_list.html#ad3a5f9c2060ab39633679cde32f65d3a">List::pass()</a> </td></tr>
@@ -751,29 +779,6 @@ Private Attributes</h2></td></tr>
 <p>Sets the function called when the mouse moves while a button is held down. Using it is optional. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">callback</td><td>function receiving the mouse position, in pixels (nullptr = no mouse motion callback) </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="a9637d841ff4805a0a4054bf8cbffd398" name="a9637d841ff4805a0a4054bf8cbffd398"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9637d841ff4805a0a4054bf8cbffd398">&#9670;&#160;</a></span>setShadowLight()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void <a class="el" href="engine_8h.html#a2ef14742296b6d1fdaf5e70dfdd60996">ENG_API</a> Eng::Base::setShadowLight </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="class_eng_1_1_light.html">Light</a> *</td>          <td class="paramname"><span class="paramname"><em>light</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>Chooses the light that casts the shadows of the scene on the floor (see <a class="el" href="class_eng_1_1_list.html#a32115a961be7ad9df2d50ac8a60cbd52">List::renderShadows()</a>). </p><dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">light</td><td>light that casts the shadows (nullptr = no shadows) </td></tr>
   </table>
   </dd>
 </dl>

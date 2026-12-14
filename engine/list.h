@@ -30,6 +30,15 @@ class ENG_API List : public Object
 public: //
 //////////
 
+   /**
+    * @brief Light that casts shadows, with the meshes around it that cast no shadow of their own.
+    */
+   struct ShadowLight
+   {
+      const Light *light;                        ///< Light that casts the shadows
+      std::vector<const Node *> ignoredMeshes;   ///< Meshes that surround the light (bulb, shade, sphere)
+   };
+
    // Const/dest:
    explicit List(const std::string &name);
 
@@ -39,7 +48,7 @@ public: //
 
    // Rendering:
    void render(const glm::mat4 &cameraInverseMatrix) const override;
-   void renderShadows(const glm::mat4 &cameraInverseMatrix, const Light *light) const;
+   void renderShadows(const glm::mat4 &cameraInverseMatrix, const std::vector<ShadowLight> &shadowLights) const;
 
 
 ///////////

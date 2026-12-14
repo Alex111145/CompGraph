@@ -100,6 +100,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <h3 class="doxsection"><a id="index_a" name="index_a"></a>- a -</h3><ul>
 <li>addChild()&#160;:&#160;<a class="el" href="class_eng_1_1_node.html#ac9009f1f5acdaa797a6b42c7af879454">Eng::Node</a></li>
 <li>addFace()&#160;:&#160;<a class="el" href="class_eng_1_1_mesh.html#ae42f04c73d2ba124a99774e7b1b95a58">Eng::Mesh</a></li>
+<li>addShadowLight()&#160;:&#160;<a class="el" href="class_eng_1_1_base.html#a28b60cd544b23d78dbfa253c0b7f3742">Eng::Base</a></li>
 <li>addVertex()&#160;:&#160;<a class="el" href="class_eng_1_1_mesh.html#ae21887899364ad0d1782ef5af1a1fb08">Eng::Mesh</a></li>
 <li>ambient&#160;:&#160;<a class="el" href="class_eng_1_1_material.html#ad775138c728b8c004798c975566219a2">Eng::Material</a></li>
 <li>attenuation&#160;:&#160;<a class="el" href="class_eng_1_1_light.html#ab6f439e46b5cb3a0853241356785c445">Eng::Light</a></li>
@@ -149,14 +150,17 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <li>getBoxMaximum()&#160;:&#160;<a class="el" href="class_eng_1_1_mesh.html#a410ff497a6e38618d7f0910cbd488f24">Eng::Mesh</a></li>
 <li>getBoxMinimum()&#160;:&#160;<a class="el" href="class_eng_1_1_mesh.html#ac21d914a1a43bb1a44422e84d6e3baca">Eng::Mesh</a></li>
 <li>getChild()&#160;:&#160;<a class="el" href="class_eng_1_1_node.html#a81a5f4b56cfbe755853b9a417ee04e3c">Eng::Node</a></li>
+<li>getFaces()&#160;:&#160;<a class="el" href="class_eng_1_1_mesh.html#a00bf08b25ee62322635be684dc7f546e">Eng::Mesh</a></li>
 <li>getId()&#160;:&#160;<a class="el" href="class_eng_1_1_object.html#a1eb792c5209da22a5f539c58e0c1999f">Eng::Object</a></li>
 <li>getInstance()&#160;:&#160;<a class="el" href="class_eng_1_1_base.html#a3c21bcd7bace09d5913ced6de5b15518">Eng::Base</a></li>
 <li>getInverseMatrix()&#160;:&#160;<a class="el" href="class_eng_1_1_camera.html#affa81cb61910031eea119c0af578eeeb">Eng::Camera</a></li>
+<li>getLightNumber()&#160;:&#160;<a class="el" href="class_eng_1_1_light.html#aac44aad592d021634b8a264f8a0d44ba">Eng::Light</a></li>
 <li>getMaterial()&#160;:&#160;<a class="el" href="class_eng_1_1_mesh.html#aa479702eb0bc70a12f1ead6992aeed70">Eng::Mesh</a></li>
 <li>getMatrix()&#160;:&#160;<a class="el" href="class_eng_1_1_node.html#ad89baff817242638ac1239e894eb1fdb">Eng::Node</a></li>
 <li>getName()&#160;:&#160;<a class="el" href="class_eng_1_1_object.html#a326daf5d0de29a488912f9b6ec5f8b88">Eng::Object</a></li>
 <li>getNumberOfChildren()&#160;:&#160;<a class="el" href="class_eng_1_1_node.html#a578bf545bb62153fb8258706f57dda95">Eng::Node</a></li>
 <li>getParent()&#160;:&#160;<a class="el" href="class_eng_1_1_node.html#af4de81c3fff90dd0baace97523eb757a">Eng::Node</a></li>
+<li>getPositions()&#160;:&#160;<a class="el" href="class_eng_1_1_mesh.html#a7accb2bf3c58dea182e4729de4fc3f66">Eng::Mesh</a></li>
 <li>getProjectionMatrix()&#160;:&#160;<a class="el" href="class_eng_1_1_camera.html#a151278eeabf340c2a9e6eacca4c8ef1f">Eng::Camera</a></li>
 <li>getWindowWidth()&#160;:&#160;<a class="el" href="class_eng_1_1_base.html#a76f3556266c981af2a57f99d3b49e2aa">Eng::Base</a></li>
 <li>getWorldMatrix()&#160;:&#160;<a class="el" href="class_eng_1_1_node.html#a95be925952a1c0311d953ae3c2a08708">Eng::Node</a></li>
@@ -172,6 +176,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 
 <h3 class="doxsection"><a id="index_i" name="index_i"></a>- i -</h3><ul>
 <li>id&#160;:&#160;<a class="el" href="class_eng_1_1_object.html#a74c38cf81209160008aaf9d04235b9ac">Eng::Object</a></li>
+<li>ignoredMeshes&#160;:&#160;<a class="el" href="struct_eng_1_1_list_1_1_shadow_light.html#ac95ec3b4eb7c2d76ddc071f0b67080c6">Eng::List::ShadowLight</a></li>
 <li>init()&#160;:&#160;<a class="el" href="class_eng_1_1_base.html#a127ac22db3127dfeac25817006f2a094">Eng::Base</a></li>
 <li>initFlag&#160;:&#160;<a class="el" href="struct_eng_1_1_base_1_1_reserved.html#a0c566c4c75e7ee7d668436f942dc9ec8">Eng::Base::Reserved</a></li>
 <li>instances&#160;:&#160;<a class="el" href="class_eng_1_1_list.html#acc9a74dc92b2e55b74335b9261bd8ad8">Eng::List</a></li>
@@ -191,7 +196,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 
 <h3 class="doxsection"><a id="index_l" name="index_l"></a>- l -</h3><ul>
 <li>Light()&#160;:&#160;<a class="el" href="class_eng_1_1_light.html#ac8108a24cd1001d3584982c722bba3cd">Eng::Light</a></li>
-<li>light&#160;:&#160;<a class="el" href="struct_switchable_light.html#aa81cba0b8e9be68f03a0d58495927250">SwitchableLight</a></li>
+<li>light&#160;:&#160;<a class="el" href="struct_eng_1_1_list_1_1_shadow_light.html#a422faa575394f28c65e8a1af1095de78">Eng::List::ShadowLight</a>, <a class="el" href="struct_switchable_light.html#aa81cba0b8e9be68f03a0d58495927250">SwitchableLight</a></li>
 <li>lightNumber&#160;:&#160;<a class="el" href="class_eng_1_1_light.html#a81e7925b0cd6245f47dfae4fc37c05ab">Eng::Light</a></li>
 <li>lightNumberUsed&#160;:&#160;<a class="el" href="class_eng_1_1_light.html#aae7d60b0f68248dbd4cfb0e394bd1864">Eng::Light</a></li>
 <li>List()&#160;:&#160;<a class="el" href="class_eng_1_1_list.html#a2b203d3b0cb17a1224c239685b6c2b97">Eng::List</a></li>
@@ -244,8 +249,9 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <h3 class="doxsection"><a id="index_r" name="index_r"></a>- r -</h3><ul>
 <li>removeChild()&#160;:&#160;<a class="el" href="class_eng_1_1_node.html#a663b216c2b4f0cf117321c9c082a7cc6">Eng::Node</a></li>
 <li>render()&#160;:&#160;<a class="el" href="class_eng_1_1_base.html#a1dce6b6e19ae98c455322e6cba3be884">Eng::Base</a>, <a class="el" href="class_eng_1_1_light.html#a9f530a8d90286e1a1e1ded9c370c0688">Eng::Light</a>, <a class="el" href="class_eng_1_1_list.html#a3458337271c1e2473340c4bdfa946175">Eng::List</a>, <a class="el" href="class_eng_1_1_material.html#a4ed96bf79e67a2ef0192d992f5359bf5">Eng::Material</a>, <a class="el" href="class_eng_1_1_mesh.html#a29feed0187b0145e83e2c4740055524e">Eng::Mesh</a>, <a class="el" href="class_eng_1_1_node.html#ae268c39b64c855fda0f26e606f51168c">Eng::Node</a>, <a class="el" href="class_eng_1_1_object.html#a7a2c43ccf30593ecb87367db624b7116">Eng::Object</a>, <a class="el" href="class_eng_1_1_texture.html#a4638bb580c1d070c28a59457398eed82">Eng::Texture</a></li>
-<li>renderGeometry()&#160;:&#160;<a class="el" href="class_eng_1_1_mesh.html#a18f4f0a2c15fe7fb9137f6737d1d845e">Eng::Mesh</a></li>
-<li>renderShadows()&#160;:&#160;<a class="el" href="class_eng_1_1_list.html#a32115a961be7ad9df2d50ac8a60cbd52">Eng::List</a></li>
+<li>renderFaces()&#160;:&#160;<a class="el" href="class_eng_1_1_mesh.html#af97e9b0b75a8dde099ff57f88aaa1472">Eng::Mesh</a></li>
+<li>renderFaceShapes()&#160;:&#160;<a class="el" href="class_eng_1_1_mesh.html#a9cde3ee6dce4a73cddd4cf0d3e243ead">Eng::Mesh</a></li>
+<li>renderShadows()&#160;:&#160;<a class="el" href="class_eng_1_1_list.html#a5eb0d58ad07e4b7a523aa714b0dd8ccd">Eng::List</a></li>
 <li>Reserved()&#160;:&#160;<a class="el" href="struct_eng_1_1_base_1_1_reserved.html#a23a63ad2e2bb27c78351c21dd08e6ae1">Eng::Base::Reserved</a></li>
 <li>reserved&#160;:&#160;<a class="el" href="class_eng_1_1_base.html#a17dea5630935db11dec6d91c9fc88693">Eng::Base</a></li>
 <li>reshapeCallback()&#160;:&#160;<a class="el" href="class_eng_1_1_base.html#a926d11bf0da5398db5dcfec36d43049d">Eng::Base</a></li>
@@ -268,14 +274,13 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <li>setMouseButtonCallback()&#160;:&#160;<a class="el" href="class_eng_1_1_base.html#a385edecee246c10d8510c0a658c1ba0c">Eng::Base</a></li>
 <li>setMouseMotionCallback()&#160;:&#160;<a class="el" href="class_eng_1_1_base.html#a8a2d116d790ee2d0ef58166314b68351">Eng::Base</a></li>
 <li>setProjectionMatrix()&#160;:&#160;<a class="el" href="class_eng_1_1_camera.html#ab04fd0f8fbff1cec2facf58194323c9d">Eng::Camera</a></li>
-<li>setShadowLight()&#160;:&#160;<a class="el" href="class_eng_1_1_base.html#a9637d841ff4805a0a4054bf8cbffd398">Eng::Base</a></li>
 <li>setShininess()&#160;:&#160;<a class="el" href="class_eng_1_1_material.html#a93dda2c158171da6a0353d935fc5c9f8">Eng::Material</a></li>
 <li>setSmoothShading()&#160;:&#160;<a class="el" href="class_eng_1_1_base.html#a196225e974118daef97b8a7c1c831ebe">Eng::Base</a></li>
 <li>setSpecialKeyCallback()&#160;:&#160;<a class="el" href="class_eng_1_1_base.html#acb582bed19ee40a806b76d0ef8d74ed1">Eng::Base</a></li>
 <li>setSpecialKeyUpCallback()&#160;:&#160;<a class="el" href="class_eng_1_1_base.html#ab8188a63ffa520dd09703622369c9e88">Eng::Base</a></li>
 <li>setSpecular()&#160;:&#160;<a class="el" href="class_eng_1_1_light.html#a9a5d79a948f9a64cac385a53443c0fd6">Eng::Light</a>, <a class="el" href="class_eng_1_1_material.html#a7119e44aac21d101c0e507e0eea7480c">Eng::Material</a></li>
 <li>setWireframe()&#160;:&#160;<a class="el" href="class_eng_1_1_base.html#a4589b5975200d4f5994e4a4e5e9f7fa3">Eng::Base</a></li>
-<li>shadowLight&#160;:&#160;<a class="el" href="struct_eng_1_1_base_1_1_reserved.html#aec1290dfab99db02f583810931ee057b">Eng::Base::Reserved</a></li>
+<li>shadowLights&#160;:&#160;<a class="el" href="struct_eng_1_1_base_1_1_reserved.html#ac99adb5268e22d1d1deacf21ea8be502">Eng::Base::Reserved</a></li>
 <li>shininess&#160;:&#160;<a class="el" href="class_eng_1_1_material.html#a86e00d4dee9d65b91c1e9baa75d0f558">Eng::Material</a></li>
 <li>smoothShading&#160;:&#160;<a class="el" href="struct_eng_1_1_base_1_1_reserved.html#a34f0006a5fa13c3fa2476cc21f3cfc46">Eng::Base::Reserved</a></li>
 <li>specular&#160;:&#160;<a class="el" href="class_eng_1_1_light.html#a8e0aa6e0c1cf05214747a729b18303b4">Eng::Light</a>, <a class="el" href="class_eng_1_1_material.html#ad37bd285a7caf90ad22bb118a4e0003e">Eng::Material</a></li>
